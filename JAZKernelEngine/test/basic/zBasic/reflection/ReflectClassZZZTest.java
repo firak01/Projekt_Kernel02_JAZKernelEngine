@@ -1,8 +1,12 @@
-package basic.zBasic;
+package basic.zBasic.reflection;
 
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 
+import basic.zBasic.DummyTestObjecWithDefaultValuesZZZ;
+import basic.zBasic.DummyTestObjectZZZ;
+import basic.zBasic.ExceptionZZZ;
+import basic.zBasic.IDummyTestObjectZZZ;
 import basic.zBasic.reflection.ReflectClassZZZ;
 import basic.zBasic.util.abstractList.ArrayListUtilZZZ;
 import basic.zBasic.util.machine.EnvironmentZZZ;
@@ -62,7 +66,7 @@ public class ReflectClassZZZTest  extends TestCase{
 		 		   assertTrue(listaInstance2.contains(DummyTestObjecWithDefaultValuesZZZ.class));
 		 	   }
 		 	   
-		 	   System.out.println("test");
+		 	   System.out.println("ENDE: ReflectClassZZZTest.testGetInstanceOfList()");
 			} catch (ExceptionZZZ ez) {
 				fail("Method throws an exception." + ez.getMessageLast());
 	 		}    

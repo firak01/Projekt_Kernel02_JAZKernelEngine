@@ -1,4 +1,8 @@
-package basic.zBasic;
+package basic.zBasic.reflection;
+
+import basic.zBasic.AbstractObjectReflectableZZZ;
+import basic.zBasic.ExceptionZZZ;
+import basic.zBasic.IObjectReflectableImplementerZZZ;
 
 public class ReflectTHECodeKernelObject4TestingSubZZZ extends AbstractObjectReflectableZZZ implements IObjectReflectableImplementerZZZ{
 	//Konsturktor

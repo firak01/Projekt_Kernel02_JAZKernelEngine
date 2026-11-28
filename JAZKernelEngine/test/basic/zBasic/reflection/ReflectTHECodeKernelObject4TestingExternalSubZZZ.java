@@ -1,5 +1,7 @@
-package basic.zBasic;
+package basic.zBasic.reflection;
 
+import basic.zBasic.AbstractObjectWithFlagZZZ;
+import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.reflection.ReflectCodeKernelZZZ;
 
 public class ReflectTHECodeKernelObject4TestingExternalSubZZZ extends AbstractObjectWithFlagZZZ {

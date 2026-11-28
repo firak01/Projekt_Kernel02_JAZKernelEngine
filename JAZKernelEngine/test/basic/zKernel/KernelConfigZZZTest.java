@@ -8,7 +8,7 @@ public class KernelConfigZZZTest  extends TestCase{
 	private final String sApplicationKey = "FGL";
 	private final String sSystemNumber = "01";
 	private final String sFile = "ZKernelConfigKernel_test.ini";
-	private final String sDirectory = "";
+	private final String sDirectory = ".";
 
 	 
 	
@@ -56,6 +56,8 @@ public class KernelConfigZZZTest  extends TestCase{
 	
 	public void testReadKey(){
 		try{
+			TODOGOON20261128; z in den ParameterString 
+			
 			//##########################
 			//Objekt Ohne Argumente
 			KernelConfigZZZ objConfigInit = new KernelConfigZZZ(null);

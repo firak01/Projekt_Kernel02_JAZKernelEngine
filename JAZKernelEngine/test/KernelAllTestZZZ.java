@@ -1,10 +1,11 @@
 import junit.framework.Test;
 import junit.framework.TestSuite;
-import basic.zBasic.ReflectTHECodeKernelZZZTest;
-import basic.zBasic.ReflectTHECodeZZZTest;
-import basic.zBasic.ReflectUtilZZZTest;
-import basic.zBasic.ReflectClassZZZTest;
-import basic.zBasic.ReflectEnvironmentZZZTest;
+import basic.zBasic.reflection.ReflectClassZZZTest;
+import basic.zBasic.reflection.ReflectEnvironmentZZZTest;
+import basic.zBasic.reflection.ReflectTHECodeKernelZZZTest;
+import basic.zBasic.reflection.ReflectTHECodeZZZTest;
+import basic.zBasic.reflection.ReflectUtilZZZTest;
+import basic.zBasic.reflection.ReflectWorkspaceZZZTest;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZTest;
 import basic.zBasic.util.abstractEnum.EnumSetMappedZZZTest;
 import basic.zBasic.util.abstractList.ArrayListZZZTest;
@@ -101,6 +102,7 @@ public class KernelAllTestZZZ {
 		objReturn.addTestSuite(ReflectTHECodeKernelZZZTest.class);
 		objReturn.addTestSuite(ReflectUtilZZZTest.class);
 		objReturn.addTestSuite(ReflectClassZZZTest.class);
+		objReturn.addTestSuite(ReflectWorkspaceZZZTest.class);
 		
 		//Tests fuer das bauen eines FORMATIERTEN (ggfs. buendigen) Strings
 		objReturn.addTestSuite(basic.zBasic.util.string.formater.StringFormatManagerUtilZZZTest.class);
