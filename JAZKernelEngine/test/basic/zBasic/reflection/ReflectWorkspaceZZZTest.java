@@ -72,6 +72,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			System.out.println("sValue='" + sValue + "'");
 			assertNotNull(sValue);
 			
+			TODOGOON20261128;//weier den Test ausbauen . ziel ClassLoader für Python!!!
 			String sValueExpected = "";
 			
 			

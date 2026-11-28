@@ -13,7 +13,7 @@ import custom.zKernel.ILogZZZ;
 @SuppressWarnings("unchecked")
 public class KernelConfigZZZ extends AbstractKernelConfigZZZ{	
 	private static final long serialVersionUID = 1L;
-	private static String sDIRECTORY_CONFIG_DEFAULT = "";
+	private static String sDIRECTORY_CONFIG_DEFAULT = "."; //das aktuelle Verzeichnis
 	private static String sFILE_CONFIG_DEFAULT = "ZKernelConfigKernel_default.ini";
 	private static String sKEY_APPLICATION_DEFAULT = "ZZZ";
 	private static String sNUMBER_SYSTEM_DEFAULT= "01";
@@ -23,6 +23,11 @@ public class KernelConfigZZZ extends AbstractKernelConfigZZZ{
 	public KernelConfigZZZ() throws ExceptionZZZ{
 		super();
 	}
+	
+	public KernelConfigZZZ(String sArg) throws ExceptionZZZ{
+		super(sArg);
+	}
+	
 	public KernelConfigZZZ(String[] saArg) throws ExceptionZZZ{
 		super(saArg);
 	}
@@ -48,7 +53,7 @@ public class KernelConfigZZZ extends AbstractKernelConfigZZZ{
 	
 	@Override
 	public String getPatternStringDefault() {
-		return "k:s:f:d:lf:ld:";
+		return "k:s:f:d:lf:ld:z:";
 	}
 	@Override
 	public String getProjectNameDefault() {

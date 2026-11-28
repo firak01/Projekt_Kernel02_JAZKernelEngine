@@ -80,6 +80,13 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 		super();//20210403: Das direkte Setzen der Flags wird nun in ObjectZZZ komplett erledigt
 		AbstractKernelConfigNew_(null);
 	}
+	public AbstractKernelConfigZZZ(String sArg) throws ExceptionZZZ{
+		super(sArg);
+		
+		String[] saArg = new String[1];
+		saArg[0]=sArg;
+		AbstractKernelConfigNew_(saArg);
+	}
 	public AbstractKernelConfigZZZ(String[] saArg) throws ExceptionZZZ{
 		super((String[])saArg);//Leite die Argumente an die Elternklasse weiter //20210403: Das direkte Setzen der Flags wird nun in ObjectZZZ komplett erledigt
 		AbstractKernelConfigNew_(saArg);
@@ -98,6 +105,14 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 	private boolean AbstractKernelConfigNew_(String[] saArgIn) throws ExceptionZZZ{
 		boolean bReturn = false;
 		main:{				
+			if(this.getFlag("INIT")==true){
+				String sLog = "Skip Initializing KernelConfigObjectZZZ";				
+				System.out.println(sLog);
+				
+				bReturn = true;
+				break main; 
+			}	
+			
 			String sLog = "Initializing KernelConfigObjectZZZ";
 			//Log.printlnDateWithPosition(this, sLog); //Hier nicht das Singleton Objekt nehme, da es ggfs. noch nicht erstellt ist. Endlosschleife.			
 			//Log.protocolWithPosition(this, ILogLevelUserZZZ.LOGLEVEL.VERBOSE, sLog); //Hier ncht das Singleton Objekt nehme, da es ggfs. noch nicht erstellt ist. Endlosschleife.
@@ -106,10 +121,7 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 			//Endlosschleifengefahr, darum nur
 			System.out.println(sLog);
 			
-			if(this.getFlag("INIT")==true){
-				bReturn = true;
-				break main; 
-			}	
+			
 						
 			String[] saArg = null;
 			if(saArgIn==null || StringArrayZZZ.isEmpty(saArgIn)){

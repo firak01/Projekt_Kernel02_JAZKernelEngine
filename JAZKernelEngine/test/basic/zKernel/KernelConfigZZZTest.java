@@ -4,6 +4,7 @@ import junit.framework.TestCase;
 import basic.zBasic.ExceptionZZZ;
 
 public class KernelConfigZZZTest  extends TestCase{
+	private KernelConfigZZZ objConfigInit;
 	private KernelConfigZZZ objConfigTest;
 	private final String sApplicationKey = "FGL";
 	private final String sSystemNumber = "01";
@@ -14,6 +15,9 @@ public class KernelConfigZZZTest  extends TestCase{
 	
 	protected void setUp(){
 		try {
+			objConfigInit = new KernelConfigZZZ("init");
+			
+			
 			//objKernel= new KernelZZZ("FGL", "01", "c:\\fglKernel\\KernelTest", "ZKernelConfigKernel_test.ini",null);
 			
 		/* damit wird logObject null und der test darf nicht weitergehen
@@ -40,8 +44,8 @@ public class KernelConfigZZZTest  extends TestCase{
 		try{
 	
 			//Ohne Argumente
-			KernelConfigZZZ objConfigInit = new KernelConfigZZZ(null);
-		    assertNotNull(objConfigInit);
+			KernelConfigZZZ objConfigInit1 = new KernelConfigZZZ((String[]) null);
+		    assertNotNull(objConfigInit1);
 		
 		    //Mit leerem Argument
 		    String[] saArg ={""};
@@ -56,18 +60,17 @@ public class KernelConfigZZZTest  extends TestCase{
 	
 	public void testReadKey(){
 		try{
-			TODOGOON20261128; z in den ParameterString 
 			
 			//##########################
 			//Objekt Ohne Argumente
-			KernelConfigZZZ objConfigInit = new KernelConfigZZZ(null);
-		    assertNotNull(objConfigInit);
+			KernelConfigZZZ objConfigInit1 = new KernelConfigZZZ((String[])null);
+		    assertNotNull(objConfigInit1);
 		    
-		    String stemp = objConfigInit.readApplicationKey();
-		    assertNull("NULL erwartet. Wert ist aber '" + stemp + "'", stemp);
+		    String sValue = objConfigInit1.readApplicationKey();
+		    assertNotNull("Defaultwerte erwartet, nicht NULL",sValue);
 		    
-		    String stemp2proof = objConfigInit.getApplicationKeyDefault();
-		    assertFalse(stemp2proof.equals(stemp));
+		    String sValueExpected = objConfigInit1.getApplicationKeyDefault();
+		    assertEquals("Default ApplicationKey erwartet", sValueExpected, sValue);
 		
 		    //#########################
 		    //Objekt Mit leerem Argument
@@ -75,15 +78,20 @@ public class KernelConfigZZZTest  extends TestCase{
 		    KernelConfigZZZ objConfigInit2 = new KernelConfigZZZ(saArg);
 		    assertNotNull(objConfigInit2);
 		    
-		    stemp = objConfigInit2.readApplicationKey();
-		    stemp2proof = objConfigInit2.getApplicationKeyDefault();
-		    assertFalse(stemp2proof.equals(stemp));
+		    sValue = objConfigInit2.readApplicationKey();
+		    sValueExpected = objConfigInit2.getApplicationKeyDefault();
+		    assertEquals("Default ApplicationKey erwartet", sValueExpected, sValue);
+			
 		    
 		    //#########################
+		    //Init Object (s. setUp)
+		    sValue = objConfigInit.readApplicationKey();
+		    assertNull("Wg. init - Flag sollte kein Wert zurückkommen", sValue);
+		    
 		    //Testfixture Object (s. setUp)
-		    stemp =objConfigTest.readApplicationKey();
-		    assertNotNull(stemp);
-		    assertTrue(stemp.equals(sApplicationKey));
+		    sValue =objConfigTest.readApplicationKey();
+		    assertNotNull(sValue);
+		    assertTrue(sValue.equals(sApplicationKey));
 		    
 		    
 		    

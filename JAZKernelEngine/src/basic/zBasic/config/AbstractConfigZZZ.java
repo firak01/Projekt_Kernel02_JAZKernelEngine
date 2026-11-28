@@ -59,7 +59,15 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	
 	private boolean AbstractConfigNew_(String[] saArgIn) throws ExceptionZZZ{
 		boolean bReturn = false;
-		main:{				
+		main:{		
+			if(this.getFlag("INIT")==true){
+				bReturn = true;
+				
+				String sLog = "Skip Initializing ConfigObjectZZZ";				
+				System.out.println(sLog);
+				break main; 
+			}	
+			
 			String sLog = "Initializing ConfigObjectZZZ";
 			//Log.printlnDateWithPosition(this, sLog); //Hier nicht das Singleton Objekt nehmen, da es ggfs. noch nicht erstellt ist. Endlosschleife			
 			//Log.protocolDateWithPosition(this, ILogLevelUserZZZ.LOGLEVEL.VERBOSE, sLog);
@@ -68,10 +76,7 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 			//Endlosschleifengefahr, darum nur
 			System.out.println(sLog);
 			
-			if(this.getFlag("INIT")==true){
-				bReturn = true;
-				break main; 
-			}	
+			
 						
 			String[] saArg = null;
 			if(saArgIn==null || StringArrayZZZ.isEmpty(saArgIn)){
