@@ -266,7 +266,7 @@ public class KernelLogZZZTest extends TestCase{
 			//##############################################
 			
 			//Die aktuelle Java-Datei
-			String sClassFilePath = ReflectCodeZZZ.getClassFilePath(this);
+			String sClassFilePath = ReflectCodeZZZ.getClassFilePackagePath(this);
 			
 			
 			//#############################################
@@ -348,7 +348,7 @@ public class KernelLogZZZTest extends TestCase{
 			String sLogPosition = "testComputeLine_DEFAULT_followed_by_CUSTOM";//nicht ausrechnen, weil das ja wieder viele Logzeilen produzieren wuerde
 			
 			//Die aktuelle Java-Datei
-			String sClassFilePath = ReflectCodeZZZ.getClassFilePath(this);
+			String sClassFilePath = ReflectCodeZZZ.getClassFilePackagePath(this);
 			
 		
 			//########### Dieser zusammengesetzte Test soll keine Einflüsse von aussen haben, also newInstance().

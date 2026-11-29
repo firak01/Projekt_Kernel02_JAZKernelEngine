@@ -10,6 +10,7 @@ import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IConstantZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
+import basic.zKernel.AbstractKernelLogZZZ;
 import basic.zKernel.IKernelConfigZZZ;
 
 public class ReflectWorkspaceZZZ implements IConstantZZZ {
@@ -24,17 +25,55 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
     
       Die Verzeichnisse werden gezählt, nicht die Datei selbst.
 	 */
-	public static int computePackageDepth(String sFilePathTotal, String sProjectPath) throws ExceptionZZZ {
+	public static int computePackageDepth(Object obj) throws ExceptionZZZ {
 		int iReturn = -1;
 		main:{
-			String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspaceRunningProjectPath();
-			System.out.println(sWorkspacePath);
+			if(obj==null) {
+				ExceptionZZZ ez = new ExceptionZZZ("Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			iReturn = ReflectWorkspaceZZZ.computePackageDepth(obj.getClass());
+		}
+		return iReturn;
+	}
+	
+	public static int computePackageDepth(Class classObj) throws ExceptionZZZ {
+		int iReturn = -1;
+		main:{
+			if(classObj==null) {
+				ExceptionZZZ ez = new ExceptionZZZ("Class-Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			String sPackagePath = ReflectCodeZZZ.getPackagePath(classObj);
+			int iDirectoryDept = FileEasyZZZ.computeDirectoryDepth(sPackagePath);
+			iReturn = iDirectoryDept;
 		}
 		return iReturn;
 	}
 	
 	
 	//##############################
+	
+	public static int computeProjectDepth(IKernelConfigZZZ objConfig) throws ExceptionZZZ {
+		int iReturn = -1;
+		main:{
+			if(objConfig==null) {
+		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+		    }
+			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
+		    if(objConfig.isInJar() || objConfig.isOnServer()) break main;
+		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfig);
+		    if(StringZZZ.isEmpty(sProjectPath)) break main;
+		    
+		    iReturn = FileEasyZZZ.computeDirectoryDepth(sProjectPath);			
+		}//end main:
+		return iReturn;
+	}
+	
 	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
 	 *  Das wird aus einer KernelKonfiguration geholt.
 	 *  
@@ -84,7 +123,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	public static String computeProjectPathTotal(IKernelConfigZZZ objConfig) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
-		 if(objConfig==null) {
+			if(objConfig==null) {
 		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 		    }
@@ -140,11 +179,79 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		return sReturn;		
 	}
 	
+	public static String computeRepoFilePath(IKernelConfigZZZ objConfig, Object obj, String sSourceFolderName) throws ExceptionZZZ {
+		String sReturn = null;
+		main:{
+			if(obj==null) {
+				ExceptionZZZ ez = new ExceptionZZZ("Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+
+			sReturn = ReflectWorkspaceZZZ.computeRepoFilePath(objConfig, obj.getClass(), sSourceFolderName);
+		}//end main:
+		return sReturn;
+	}
+	
+	public static String computeRepoFilePath(IKernelConfigZZZ objConfig, Class classObj, String sSourceFolderName) throws ExceptionZZZ {
+		String sReturn = null;
+		main:{
+			 if(classObj==null) {
+					ExceptionZZZ ez = new ExceptionZZZ("Class-Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;
+				}
+
+TODOGOON20261129
+
+
+String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspaceRunningProjectPath();
+		System.out.println(sWorkspacePath);
+	    
+		String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
+		System.out.println("sProjectPath='" + sProjectPath + "'");
+		assertNotNull(sProjectPath);
+		
+		//Die Verzeichnisse werden gezählt plus die angegebene Datei selbst.
+		String sFilePathTotal = ReflectCodeZZZ.getClassFilePackagePath(this);//
+		//ReflectCodeZZZ.getClassFilePath(this.getClass());
+		
+		//C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\test\basic\zBasic\reflection\ReflectWorkspaceZZZTest.java
+			
+			
+		}//end main:
+		return sReturn;
+	}
+	
+	
+	
 	//##############################
-	public static int computeWorkspaceDepth(String sFilePathTotal, String sProjectPath) throws ExceptionZZZ {
+	public static int computeWorkspaceDepth(IKernelConfigZZZ objConfig, Object obj) throws ExceptionZZZ {
 		int iReturn = -1;
-		int iPackageDepth = ReflectWorkspaceZZZ.computePackageDepth(sFilePathTotal, sProjectPath);
-		iReturn = iPackageDepth + 1;
+		main:{
+			if(obj==null) {
+				ExceptionZZZ ez = new ExceptionZZZ("Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			iReturn = ReflectWorkspaceZZZ.computeWorkspaceDepth(objConfig, obj.getClass());
+		}
+		return iReturn;
+	}
+	
+	public static int computeWorkspaceDepth(IKernelConfigZZZ objConfig, Class classObj) throws ExceptionZZZ {
+		int iReturn = -1;
+		main:{
+			if(objConfig==null) {
+		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+		    }
+			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
+		    if(objConfig.isInJar() || objConfig.isOnServer()) break main;
+				
+			int iProjectPathDepth = ReflectWorkspaceZZZ.computeProjectDepth(objConfig); 		    
+			int iPackageDepth = ReflectWorkspaceZZZ.computePackageDepth(classObj);
+			
+			iReturn = iPackageDepth + iProjectPathDepth+1; //+1 für den Ordner src / test / tryout
+		}//end main:
 		return iReturn;
 	}
 	

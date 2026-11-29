@@ -1284,7 +1284,7 @@ public abstract class AbstractStringFormaterZZZ extends AbstractObjectWithFlagZZ
 //	                        //ALSO: Einfacher halten.
 //	                        String sFilePathTotal = sDirectory + StringZZZ.char2String(IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR) + sFileName;
 	                        
-	                        String sFilePathTotal = ReflectCodeZZZ.getClassFilePath(classObj);
+	                        String sFilePathTotal = ReflectCodeZZZ.getClassFilePackagePath(classObj);
 	                        sReturn = String.format(sFormat, sFilePathTotal);
 	                        sReturn = sPrefixSeparator + sReturn + sPostfixSeparator;
 	                    }

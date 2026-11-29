@@ -870,26 +870,26 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	//#####################################################################################
 	//####################
 	public static String  getPositionCurrentXml() throws ExceptionZZZ {
-		return ReflectCodeZZZ.getPositionCurrentXml_(null, 1);
+		return ReflectCodeZZZ.getPositionCurrentXml_(1);
 	}
 	
 	//####################
 	public static String  getPositionCallingXml() throws ExceptionZZZ {
-		return ReflectCodeZZZ.getPositionCurrentXml_(null, 1); //darin wird dann wieder calling aufgerufen und dort ist schon ein weiteres +1 enthalten
+		return ReflectCodeZZZ.getPositionCurrentXml_(1); //darin wird dann wieder calling aufgerufen und dort ist schon ein weiteres +1 enthalten
 	}
 	
 	//wie getPositionCallingXmlPlus(iLevelPlus)
 	public static String  getPositionCallingXml(int iLevel) throws ExceptionZZZ {
-		return ReflectCodeZZZ.getPositionCurrentXml_(null, 1+iLevel);  //darin wird dann wieder calling aufgerufen und dort ist schon ein weiteres +1 enthalten
+		return ReflectCodeZZZ.getPositionCurrentXml_(1+iLevel);  //darin wird dann wieder calling aufgerufen und dort ist schon ein weiteres +1 enthalten
 	}
 	
 	//wie getPositionCallingXml(iLevelPlus)
 	public static String  getPositionCallingXmlPlus(int iLevel) throws ExceptionZZZ {
-		return ReflectCodeZZZ.getPositionCurrentXml_(null, 1+iLevel);  //darin wird dann wieder calling aufgerufen und dort ist schon ein weiteres +1 enthalten
+		return ReflectCodeZZZ.getPositionCurrentXml_(1+iLevel);  //darin wird dann wieder calling aufgerufen und dort ist schon ein weiteres +1 enthalten
 	}
 	
 	public static String getPositionXml(int iLevel) throws ExceptionZZZ {
-		return ReflectCodeZZZ.getPositionCurrentXml_(null, iLevel+1); //+1 weil nicht calling, sonder current...
+		return ReflectCodeZZZ.getPositionCurrentXml_(iLevel+1); //+1 weil nicht calling, sonder current...
 	}
 	
 	/**Umgib die einzelen Elemente mit XML-Tags.
@@ -901,10 +901,10 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	 * @throws ExceptionZZZ 
 	 */
 	public static String getPositionCurrentXml(int iLevel) throws ExceptionZZZ {
-		return getPositionCurrentXml_(null, iLevel+1);
+		return getPositionCurrentXml_(iLevel+1);
 	}
 	
-	private static String getPositionCurrentXml_(Class objClass, int iLevel) throws ExceptionZZZ {
+	private static String getPositionCurrentXml_(int iLevel) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 			//WICHTIG: DEN XML BASIERTEN STRING NICHT(!!!) BUENDIG MACHEN. DA DIE TAGS DIE GRENZE GAAAANZ WEIT NACH RECHTS SCHIEBEN
@@ -980,11 +980,11 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	//#################################################################
 	//####################
 	public static String  getPositionCurrentXmlFormated() throws ExceptionZZZ {
-		return ReflectCodeZZZ.getPositionCurrentXmlFormated_(null, 1);
+		return ReflectCodeZZZ.getPositionCurrentXmlFormated_(1);
 	}
 	
 	public static String getPositionXmlFormated(int iLevel) throws ExceptionZZZ {
-		return ReflectCodeZZZ.getPositionCurrentXmlFormated_(null, iLevel+1);
+		return ReflectCodeZZZ.getPositionCurrentXmlFormated_(iLevel+1);
 	}
 		
 	/**Umgib die einzelen Elemente mit XML-Tags.
@@ -996,11 +996,11 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	 * @throws ExceptionZZZ 
 	 */
 	public static String getPositionCurrentXmlFormated(int iLevel) throws ExceptionZZZ {
-		return getPositionCurrentXmlFormated_(null, iLevel+1);
+		return getPositionCurrentXmlFormated_(iLevel+1);
 	}
 	
 	
-	private static String getPositionCurrentXmlFormated_(Class objClass, int iLevel) throws ExceptionZZZ {
+	private static String getPositionCurrentXmlFormated_(int iLevel) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 			//WICHTIG: DEN XML BASIERTEN STRING NICHT(!!!) BUENDIG MACHEN. DA DIE TAGS DIE GRENZE GAAAANZ WEIT NACH RECHTS SCHIEBEN
@@ -1148,12 +1148,15 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	 * @param obj
 	 * @return
 	 */
-	public static String getPackagePath(Class objClass)throws ExceptionZZZ {
+	public static String getPackagePath(Class classObj)throws ExceptionZZZ {
 		  String sReturn = null;
 		  main:{			 
-				  if(objClass == null) break main;
+			  if(classObj==null) {
+					ExceptionZZZ ez = new ExceptionZZZ("Class-Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;
+				}
 				  
-				  Package objPackage  = objClass.getPackage();
+				  Package objPackage  = classObj.getPackage();
 				  if(objPackage!=null) {
 					  sReturn = objPackage.getName(); //Merke: Wenn Klassen in einem JAR-File zusammengefasst werden, dann haben sie ein leeres Package
 					  sReturn =StringZZZ.replace(sReturn,  ReflectCodeZZZ.sPACKAGE_SEPERATOR, File.separator);
@@ -1174,12 +1177,15 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	 * @return
 	 * @throws ExceptionZZZ  
 	 */
-	public static String getPackagePathForConstant(Class objClass) throws ExceptionZZZ {
+	public static String getPackagePathForConstant(Class classObj) throws ExceptionZZZ {
 		  String sReturn = null;
 		  main:{			 
-				  if(objClass == null) break main;
+			  if(classObj==null) {
+					ExceptionZZZ ez = new ExceptionZZZ("Class-Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+					throw ez;
+				}
 				  
-				  Package objPackage  = objClass.getPackage();
+				  Package objPackage  = classObj.getPackage();
 				  if(objPackage!=null) {
 					  sReturn = objPackage.getName(); //Merke: Wenn Klassen in einem JAR-File zusammengefasst werden, dann haben sie ein leeres Package
 					  sReturn =StringZZZ.replace(sReturn,  ReflectCodeZZZ.sPACKAGE_SEPERATOR, File.separator);
@@ -1197,17 +1203,20 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	 * @param obj
 	 * @return
 	 */
-	public static String getPackagePathByReflection(Class objClass)throws ExceptionZZZ {
+	public static String getPackagePathByReflection(Class classObj)throws ExceptionZZZ {
 		  String sReturn = null;
 		  main:{
 			  try {
-				  if(objClass == null) break main;
+				  if(classObj==null) {
+						ExceptionZZZ ez = new ExceptionZZZ("Class-Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+						throw ez;
+					}
 				
 				//Merke: Fuer einen anderen Konstruktor, z.B. int,int,double
 				//final Myclass v = MyClass.class.getConstructor(
 				//	   int.class, int.class, double.class).newInstance(_xval1,_xval2,_pval);
 				  				  
-				  Object obj = objClass.getConstructor().newInstance();				
+				  Object obj = classObj.getConstructor().newInstance();				
 				  sReturn = ReflectCodeZZZ.getPackagePath(obj);				  
 			} catch (InstantiationException | IllegalAccessException | IllegalArgumentException
 					| InvocationTargetException | NoSuchMethodException | SecurityException e) {
@@ -1288,16 +1297,16 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	}
 	
 	
-	public static String getClassFilePath(Object obj) throws ExceptionZZZ{
+	public static String getClassFilePackagePath(Object obj) throws ExceptionZZZ{
 		String sReturn = null;
 		main:{
 			Class classObj = obj.getClass();
-			sReturn = ReflectCodeZZZ.getClassFilePath(classObj);
+			sReturn = ReflectCodeZZZ.getClassFilePackagePath(classObj);
 		}//end main:
 		return sReturn;
 	}
 	
-	public static String getClassFilePath(Class classObj) throws ExceptionZZZ{
+	public static String getClassFilePackagePath(Class classObj) throws ExceptionZZZ{
 		String sReturn = null;
 		main:{			
 			if(classObj==null) {

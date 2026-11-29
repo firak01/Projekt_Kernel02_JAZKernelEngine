@@ -814,18 +814,18 @@ public class ReflectCodeUnensuredZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 	}
 	
 	
-	public static String getClassFilePath(Object obj) {
+	public static String getClassFilePackagePath(Object obj) {
 		try {
-			return ReflectCodeZZZ.getClassFilePath(obj);
+			return ReflectCodeZZZ.getClassFilePackagePath(obj);
 		} catch (ExceptionZZZ ez) {
 			ez.printStackTrace();
 			return null;
 		}
 	}
 	
-	public static String getClassFilePath(Class classObj) {
+	public static String getClassFilePackagePath(Class classObj) {
 		try {
-			return ReflectCodeZZZ.getClassFilePath(classObj);
+			return ReflectCodeZZZ.getClassFilePackagePath(classObj);
 		} catch (ExceptionZZZ ez) {
 			ez.printStackTrace();
 			return null;

@@ -27,6 +27,7 @@ import basic.zBasic.AbstractObjectWithExceptionZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.reflection.ReflectCodeZZZ;
 import basic.zBasic.reflection.ReflectWorkspaceZZZ;
+import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.datatype.calling.ReferenceZZZ;
 import basic.zBasic.util.datatype.character.CharZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
@@ -51,7 +52,23 @@ public class FileEasyZZZ extends AbstractObjectWithExceptionZZZ implements IFile
 		//Zum Verstecken des Konstruktors, sind halt nur static MEthoden
 	}
 
-	
+	public static int computeDirectoryDepth(String sFilePathTotal) throws ExceptionZZZ {
+		int iReturn = -1;
+		main:{
+			if(StringZZZ.isEmpty(sFilePathTotal)){
+				ExceptionZZZ ez  = new ExceptionZZZ("FilePathTotal", iERROR_PARAMETER_MISSING, FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			String[] saDir = StringZZZ.explode(sFilePathTotal, FileEasyZZZ.sDIRECTORY_SEPARATOR);
+			if(ArrayUtilZZZ.isNullOrEmpty(saDir)) {
+				break main;
+			}else {
+				iReturn = saDir.length;
+			}
+		}//end main:
+		return iReturn;		
+	}
 	/** Überprüft, ob unter dem angegebenen pfadnamen "fileName" eine Datei existiert.
 	 *  Merke: Das hat einen anderen Algorithums, als die gleiche Methode mit File-Objekt als Parameter
 	 * @param fileName

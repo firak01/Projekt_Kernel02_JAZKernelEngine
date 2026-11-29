@@ -69,14 +69,27 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-			String sWorkspacePath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
-			System.out.println("sWorkspacePath='" + sWorkspacePath + "'");
-			assertNotNull(sWorkspacePath);
-			
-			//String sProjectPAth 
+			int iValue = ReflectWorkspaceZZZ.computePackageDepth(this);			
+			int iValueExpected = 3; //s. package oben: basic.zBasic.reflection;
+			assertEquals(iValueExpected, iValue);
 						
-//			String sValueExpected = "Project_Kernel02_JAZKernelEngine\\JAZKernelEngine";
-//			assertEquals(sValueExpected, sValue);
+			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputePackageDepth()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+		
+	}
+	
+	public void testComputeWorkspaceDepth() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
+		    System.out.println(sLog);
+		    
+		    //REPO:    C:\1fgl\repo\EclipseOxygen\
+		    //PROJEKT: Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\test\basic\zBasic\reflection\ReflectWorkspaceZZZTest.java
+			int iValue = ReflectWorkspaceZZZ.computeWorkspaceDepth(objConfigTest, this);			
+			int iValueExpected = 6; //s. package oben: basic.zBasic.reflection + 2 für Projektpfad + 1 für den Ordner "test"
+			assertEquals(iValueExpected, iValue);
 						
 			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputePackageDepth()");
 		}catch(ExceptionZZZ ez){
