@@ -103,6 +103,23 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		}
 	}
 	
+	public void computeProjectPath() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
+		    System.out.println(sLog);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		    		    		    			
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+		
+		
+	}
+	
 	public void computeProjectPathTotal() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
@@ -118,6 +135,24 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		}
 	}
 	
+	//###############################################
+	
+	public void computeRepoProjectName() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
+		    System.out.println(sLog);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeRepoProjectName(objConfigTest);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		    		    		    			
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	//##############################################
 	public void computeWorkspaceRunningProjectPath(){
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";

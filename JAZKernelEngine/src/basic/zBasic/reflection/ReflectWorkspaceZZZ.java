@@ -54,7 +54,29 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			String sRepoPath = ReflectWorkspaceZZZ.readRepoPath();
 			if(StringZZZ.isEmpty(sRepoPath)) break main;
 			
-			sReturn = FileEasyZZZ.extract_directory_first_byDirectoryPath(sProjectPathTotal, sRepoPath);
+			String sRemaining = FileEasyZZZ.extract_path_behind_byDirectoryPath(sProjectPathTotal, sRepoPath);
+			
+			//Am Trennzeichen aufteilen
+			String[] saPart = StringZZZ.explode(sRemaining, FileEasyZZZ.sDIRECTORY_SEPARATOR);
+
+				        # Den zusammengesetzten Pfad der übrigen Pfadelemente zurückgeben. 
+				        # Aber wenn src, test, tryout als Pfadteil erscheint ist der Projektpfad komplett
+				        sReturn = '' 
+				        if len(aParts) >= 1:
+				            icount=0
+				            for sPart in aParts:
+				                if(sPart=='src' or sPart=='tryout' or sPart=='test'):
+				                     return sReturn
+				                 
+				                if(icount>=1):
+				                    sReturn = sReturn + "\\" + sPart
+				                else:
+				                    sReturn = sPart
+				                                         
+				                icount+=1
+			
+			
+			//sReturn = FileEasyZZZ.ex
 		}//end main:
 		return sReturn;
 	}
@@ -101,6 +123,22 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 //			    String activeProjectName = activeProject .getName();
 //	}
 	
+	//##############################
+	public static String computeRepoProjectName(IKernelConfigZZZ objConfig) throws ExceptionZZZ {
+		String sReturn = null;
+		main:{
+			//Hole den Gesamtstring
+			//z.B.: C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine
+			String sProjectPathTotal = ReflectWorkspaceZZZ.computeProjectPathTotal(objConfig);
+			if(StringZZZ.isEmpty(sProjectPathTotal)) break main;
+			
+			String sRepoPath = ReflectWorkspaceZZZ.readRepoPath();
+			if(StringZZZ.isEmpty(sRepoPath)) break main;
+			
+			sReturn = FileEasyZZZ.extract_directory_firstBehind_byDirectoryPath(sProjectPathTotal, sRepoPath);
+		}//end main:
+		return sReturn;		
+	}
 	
 	//##############################
 	public static int computeWorkspaceDepth(String sFilePathTotal, String sProjectPath) throws ExceptionZZZ {
