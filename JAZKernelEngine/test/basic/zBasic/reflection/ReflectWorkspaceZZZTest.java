@@ -109,6 +109,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println(sLog);
 		    
 		    String sValue = ReflectWorkspaceZZZ.computeProjectPathTotal(objConfigTest);
+		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
 		    		    		    			
