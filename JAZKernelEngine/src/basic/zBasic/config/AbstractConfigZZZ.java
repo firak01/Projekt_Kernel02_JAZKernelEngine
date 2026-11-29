@@ -17,6 +17,7 @@ import basic.zBasic.util.system.SystemSingletonZZZ;
 import basic.zBasic.util.system.IPrintLevelUserZZZ.PRINTLEVEL;
 import basic.zKernel.AbstractKernelConfigZZZ;
 import basic.zKernel.GetOptZZZ;
+import basic.zKernel.IKernelConfigConstantZZZ;
 import basic.zKernel.IKernelConfigZZZ;
 import basic.zKernel.config.help.IKernelConfigHeaderLineZZZ;
 import basic.zKernel.config.help.IKernelConfigHelpLineZZZ;
@@ -149,6 +150,15 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 		return sReturn;
 	}	
 	
+	
+	@Override
+	public abstract String getProjectDirectoryDefault() throws ExceptionZZZ;
+	
+	@Override
+	public String getProjectDirectory() throws ExceptionZZZ{
+		return this.getProjectDirectoryDefault();
+	}
+	
 	@Override
 	public abstract String getProjectNameDefault() throws ExceptionZZZ;
 
@@ -175,13 +185,7 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 		return sReturn;
 	}	
 	
-	@Override
-	public abstract String getProjectDirectoryDefault() throws ExceptionZZZ;
-	 
-	@Override
-	public String getProjectDirectory() throws ExceptionZZZ{
-		return this.getProjectDirectoryDefault();
-	}
+	
 	
 	@Override
 	public GetOptZZZ getOptObject(){

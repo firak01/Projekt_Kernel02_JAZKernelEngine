@@ -20,7 +20,7 @@ public interface IConfigProjectHelperZZZ extends IConfigProjectZZZ{
 	public String getProjectPathTotal() throws ExceptionZZZ;
 	public String computeProjectPathTotal() throws ExceptionZZZ;
 	
-	public String getCallingProjectPath(); //um den Projektnamen auszurechen, braucht man den Pfad des aufrufenden Projekts. Dann kann man den reinen WorkspacePfad ausrechnen.
-	public void setCallingProjectPath(String sCallingProjectPath);
+	public String getProjectCallingPath(); //um den Projektnamen auszurechen, braucht man den Pfad des aufrufenden Projekts. Dann kann man den reinen WorkspacePfad ausrechnen.
+	public void setProjectCallingPath(String sCallingProjectPath);
 
 }

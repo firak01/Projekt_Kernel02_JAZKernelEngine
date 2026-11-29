@@ -4,5 +4,5 @@ import basic.zBasic.ExceptionZZZ;
 
 public interface ICryptUserZZZ {
 	public ICryptZZZ getCryptAlgorithmType() throws ExceptionZZZ;
-	public void setCryptAlgorithmType(ICryptZZZ objCrypt);
+	public void setCryptAlgorithmType(ICryptZZZ objCrypt) throws ExceptionZZZ;
 }

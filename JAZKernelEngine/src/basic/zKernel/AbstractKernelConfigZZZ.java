@@ -72,7 +72,7 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 	private IKernelConfigSectionEntryZZZ objEntry = null;
 	
 	private ICryptZZZ objCrypt = null;
-	private String sCallingProjectPathTotal = null;//Zum Ausrechnen des Pfads diese Projekts, wenn es aus einem anderen Projekt aus aufgerufen wird.
+	private String sProjectCallingPathTotal = null;//Zum Ausrechnen des Pfads diese Projekts, wenn es aus einem anderen Projekt aus aufgerufen wird.
 	
 	protected volatile LOGLEVEL enumLogLevel = null;
 		
@@ -492,10 +492,20 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 		return this.objCrypt;
 	}
 	@Override
-	public void setCryptAlgorithmType(ICryptZZZ objCrypt) {
+	public void setCryptAlgorithmType(ICryptZZZ objCrypt) throws ExceptionZZZ {
 		this.objCrypt=objCrypt;
 	}
 		
+	
+	@Override
+	public String getProjectNameDefault() throws ExceptionZZZ{
+		return IKernelConfigConstantZZZ.sPROJECT_NAME;
+	}
+	
+	@Override
+	public String getProjectDirectoryDefault() throws ExceptionZZZ {
+		return IKernelConfigConstantZZZ.sPROJECT_DIRECTORY;
+	}
 	
 	//### Aus Interface IKernelConfigProjectHelperZZZ
 	@Override
@@ -519,14 +529,20 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 		String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspaceRunningProjectPath(); //Hole den aktuellen Pfad des gesamten "aktuellen" Projekts
 		
 		//Davon einen ggfs. vorhandenen Aufrufenden Projektpfad abziehen.
-		String sProjectCallingPath = this.getCallingProjectPath();
+		String sProjectCallingPath = this.getProjectCallingPath();
 		String sWorkspacePathPure = StringZZZ.leftback(sWorkspacePath, sProjectCallingPath);
-		sWorkspacePathPure = StringZZZ.stripFileSeparators(sWorkspacePathPure);
+		if(StringZZZ.isEmpty(sWorkspacePathPure)) {
+			sWorkspacePathPure = sWorkspacePath;
+			sReturn = sWorkspacePathPure;
+		}else {
+			sWorkspacePathPure = StringZZZ.stripFileSeparators(sWorkspacePathPure);
+			
+			String sProjectPath = AbstractKernelConfigZZZ.computeProjectPath(this.getProjectDirectory(), this.getProjectName());
+			
+			sReturn = FileEasyZZZ.joinFilePathNameForUrl(sWorkspacePathPure, sProjectPath);
+			sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
+		}
 		
-		String sProjectPath = AbstractKernelConfigZZZ.computeProjectPath(this.getProjectDirectory(), this.getProjectName());
-		
-		sReturn = FileEasyZZZ.joinFilePathNameForUrl(sWorkspacePathPure, sProjectPath);
-		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
 		return sReturn;
 	}
 	
@@ -536,13 +552,13 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 	}
 	
 	@Override
-	public String getCallingProjectPath() {
-		return this.sCallingProjectPathTotal;
+	public String getProjectCallingPath() {
+		return this.sProjectCallingPathTotal;
 	}
 	
 	@Override
-	public void setCallingProjectPath(String sCallingProjectPathTotal) {
-		this.sCallingProjectPathTotal = sCallingProjectPathTotal;
+	public void setProjectCallingPath(String sCallingProjectPathTotal) {
+		this.sProjectCallingPathTotal = sCallingProjectPathTotal;
 	}
 	
 	

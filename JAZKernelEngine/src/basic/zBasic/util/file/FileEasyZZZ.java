@@ -42,6 +42,10 @@ import custom.zKernel.Log;
  * @author lindhaueradmin
  *
  */
+/**
+ * @author Fritz Lindhauer
+ *
+ */
 public class FileEasyZZZ extends AbstractObjectWithExceptionZZZ implements IFileEasyConstantsZZZ{
 	private FileEasyZZZ(){
 		//Zum Verstecken des Konstruktors, sind halt nur static MEthoden
@@ -145,6 +149,28 @@ public static boolean exists(File objFile) throws ExceptionZZZ {
 	}//end main:
 	return bReturn;
 } 
+
+/*
+     Hole das erste Verzeichnis nach dem angegebenen Pfad.
+     
+     Methode liegt auch als Python-Script vor.
+ */
+	public static String extract_directory_first_byDirectoryPath(String sFilePathTotal, String sFilePathPrefix) throws ExceptionZZZ {
+		String sReturn = null;
+		main:{
+	
+			//Gemeinsamen Anfang entfernen
+			String sRemaining = StringZZZ.right(sFilePathTotal, sFilePathPrefix);
+			
+			//Am Trennzeichen aufteilen
+			String sDelimiter=FileEasyZZZ.sDIRECTORY_SEPARATOR;		
+			String[] saRemaining = StringZZZ.explode(sRemaining, sDelimiter);
+			if(saRemaining.length>=2) {
+				sReturn = saRemaining[0];
+			}
+		}//end main:
+	    return sReturn;
+	}
 
 /**Gibt ein File Objekt Datei zurück. Es wird nicht gesucht und auch nicht auf die Existenz geprüft.
  * @param sFilePath

@@ -63,21 +63,55 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		}
 	}//END tearDown
 		
-	public void testComputeWorkspacePath(){
+	
+	public void testComputePackageDepth() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-			String sValue = ReflectWorkspaceZZZ.computeWorkspacePath(objConfigTest);
+			String sWorkspacePath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
+			System.out.println("sWorkspacePath='" + sWorkspacePath + "'");
+			assertNotNull(sWorkspacePath);
+			
+			//String sProjectPAth 
+						
+//			String sValueExpected = "Project_Kernel02_JAZKernelEngine\\JAZKernelEngine";
+//			assertEquals(sValueExpected, sValue);
+						
+			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputePackageDepth()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+		
+	}
+	
+	public void testComputeProjectPath(){
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
+		    System.out.println(sLog);
+		    
+			String sValue = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
 			System.out.println("sValue='" + sValue + "'");
 			assertNotNull(sValue);
-			
-			TODOGOON20261128;//weier den Test ausbauen . ziel ClassLoader für Python!!!
-			String sValueExpected = "";
-			
-			
-			
-			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspacePath()");
+						
+			String sValueExpected = "Project_Kernel02_JAZKernelEngine\\JAZKernelEngine";
+			assertEquals(sValueExpected, sValue);
+						
+			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeProjectPath()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	public void computeProjectPathTotal() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
+		    System.out.println(sLog);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeProjectPathTotal(objConfigTest);
+		    assertNotNull(sValue);
+		    
+		    		    		    			
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
@@ -89,6 +123,26 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println(sLog);
 		    
 		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceRunningProjectPath();
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		    String sValueExpected = "C:\\1fgl\\repo\\EclipseOxygen\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
+		    assertEquals(sValueExpected, sValue);
+		    		    		    			
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	public void computeWorkspacePath() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspacePath(objConfigTest, sProjectPath);
+		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
 		    		    		    			
@@ -96,4 +150,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
 	}
+	
+	
+	
 }//END Class
