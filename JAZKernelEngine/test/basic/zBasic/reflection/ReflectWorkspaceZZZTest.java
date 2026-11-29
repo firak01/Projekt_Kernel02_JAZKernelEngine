@@ -94,7 +94,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			System.out.println("sValue='" + sValue + "'");
 			assertNotNull(sValue);
 						
-			String sValueExpected = "Project_Kernel02_JAZKernelEngine\\JAZKernelEngine";
+			String sValueExpected = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
 			assertEquals(sValueExpected, sValue);
 						
 			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeProjectPath()");
@@ -103,24 +103,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		}
 	}
 	
-	public void computeProjectPath() {
-		try{
-			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
-		    System.out.println(sLog);
-		    
-		    String sValue = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
-		    System.out.println("sValue='" + sValue + "'");
-		    assertNotNull(sValue);
-		    
-		    		    		    			
-		}catch(ExceptionZZZ ez){
-			fail("An exception happend testing: " + ez.getDetailAllLast());
-		}
-		
-		
-	}
-	
-	public void computeProjectPathTotal() {
+	public void testComputeProjectPathTotal() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
@@ -128,12 +111,14 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    String sValue = ReflectWorkspaceZZZ.computeProjectPathTotal(objConfigTest);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
-		    
-		    		    		    			
+  		    	
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeProjectPathTotal()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
+	
 	}
+	
 	
 	//###############################################
 	

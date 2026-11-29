@@ -59,27 +59,27 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			//Am Trennzeichen aufteilen
 			String[] saPart = StringZZZ.explode(sRemaining, FileEasyZZZ.sDIRECTORY_SEPARATOR);
 
-				        # Den zusammengesetzten Pfad der übrigen Pfadelemente zurückgeben. 
-				        # Aber wenn src, test, tryout als Pfadteil erscheint ist der Projektpfad komplett
-				        sReturn = '' 
-				        if len(aParts) >= 1:
-				            icount=0
-				            for sPart in aParts:
-				                if(sPart=='src' or sPart=='tryout' or sPart=='test'):
-				                     return sReturn
-				                 
-				                if(icount>=1):
-				                    sReturn = sReturn + "\\" + sPart
-				                else:
-				                    sReturn = sPart
-				                                         
-				                icount+=1
-			
-			
-			//sReturn = FileEasyZZZ.ex
+			//Den zusammengesetzten Pfad der übrigen Pfadelemente zurückgeben. 
+			//Aber wenn src, test, tryout als Pfadteil erscheint ist der Projektpfad komplett
+			sReturn = ""; 
+			if(saPart.length >= 1) {
+				int iCount=0;
+				
+				for(String sPart : saPart) {
+					if(sPart.equals("src") | sPart.equals("tryout") | sPart.equals("test")) break main;
+				     
+	                if(iCount>=1) {
+	                    sReturn = sReturn + "\\" + sPart;
+	                }else {
+	                    sReturn = sPart;
+	                }                  
+	                iCount++;					
+				}
+			}
 		}//end main:
 		return sReturn;
 	}
+	
 	
 	public static String computeProjectPathTotal(IKernelConfigZZZ objConfig) throws ExceptionZZZ {
 		String sReturn = null;

@@ -184,13 +184,7 @@ public static boolean exists(File objFile) throws ExceptionZZZ {
 	
 			//Gemeinsamen Anfang entfernen
 			String sRemaining = StringZZZ.right(sFilePathTotal, sFilePathPrefix);
-			
-			//Am Trennzeichen aufteilen
-			String sDelimiter=FileEasyZZZ.sDIRECTORY_SEPARATOR;		
-			String[] saRemaining = StringZZZ.explode(sRemaining, sDelimiter);
-			if(saRemaining.length>=1) {
-				sReturn = saRemaining[0];
-			}
+			sReturn = sRemaining;
 		}//end main:
 	    return sReturn;
 	}
