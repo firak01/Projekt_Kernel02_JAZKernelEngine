@@ -36,7 +36,7 @@ public class FileEasyConstantConverterZZZTest extends TestCase{
 	public void testConvertFilePath() {		
 		try {
 			char cDirectorySeparator = IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR;
-			String sWorkspace = FileEasyZZZ.getDirectoryOfExecutionAsString();
+			String sWorkspace = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			
 			String sFilePathIn = null;
 			IFileEasyPathObjectZZZ objPath = null;
@@ -271,7 +271,7 @@ public class FileEasyConstantConverterZZZTest extends TestCase{
 	public void testConvertFilePathAsAbsolute() {		
 		try {
 			char cDirectorySeparator = IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR;
-			String sWorkspace = FileEasyZZZ.getDirectoryOfExecutionAsString();
+			String sWorkspace = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			
 			String sFileDirectorySource="test";
 			String sFileNameSource="ZKernelConfigKernel_test.ini";
@@ -291,7 +291,7 @@ public class FileEasyConstantConverterZZZTest extends TestCase{
 	public void testConvertFilePathWithPlaceholder() {		
 		try {
 			char cDirectorySeparator = IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR;
-			String sWorkspace = FileEasyZZZ.getDirectoryOfExecutionAsString();
+			String sWorkspace = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			
 			String sFilePathIn = null;
 			IFileEasyPathObjectZZZ objPath = null;

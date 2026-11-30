@@ -287,6 +287,44 @@ public static String getDirectoryPathFollowing(String sDirectoryStart, String sF
 	return sReturn;	
 }
 
+/**
+ * @param sDirectoryStart, ein Teil im Gesamtpfad
+ * @param sFilePathTotal, der Gesamtpfad
+ * @return                Rueckgabewert: Alles was hinter dem Teil des Gesamtpfads kommt
+ * @throws ExceptionZZZ
+ */
+public static String getDirectoryPathParent(String sDirectoryStart, int iNumberOfParents) throws ExceptionZZZ{
+	String sReturn = null;
+	main:{
+		if(StringZZZ.isEmpty(sDirectoryStart)) break main;
+		if(iNumberOfParents==0) break main;
+		if(iNumberOfParents<=-1) {
+			ExceptionZZZ ez  = new ExceptionZZZ("Number of parent directories must not be < 0.", iERROR_PARAMETER_VALUE, FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+			throw ez;
+		}
+		
+		//1. Splitten
+		String[] saDirectory = StringZZZ.explode(sDirectoryStart, FileEasyZZZ.sDIRECTORY_SEPARATOR);
+		int iLength = saDirectory.length;
+		
+		//2. Neu zusammenbauen
+		int iIndexMax = iLength-iNumberOfParents-1; //-1 wg. Index
+		if(iIndexMax<0) break main; //Wenn es da kein Elternverzeichnis mehr gibt, null zurückgeben.
+		
+		int iIndex=-1;		
+		for(String sDirectory : saDirectory) {
+			iIndex++;
+			if(iIndex==0) {
+				sReturn = sDirectory;
+			}else {
+				sReturn = sReturn + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectory;
+			}
+			if(iIndex>=iIndexMax) break main;
+		}
+	}//end main:
+	return sReturn;	
+}
+
 
 /**Das Problem mit einfachen java.io.File ist, dass es in .jar Datei nicht funktioniert. 
  *  Darum wird hier per classloader die Ressource geholt.
@@ -394,7 +432,7 @@ public static File searchFileInWorkspace(IKernelConfigZZZ objConfig, String sDir
 		
 //	    String sWorkspaceProjekt = objConfig.getProjectPathTotal();
 //	    String sDirectoryTotal = FileEasyZZZ.joinFilePathNameForWorkspace(sWorkspaceProjekt, sDirectory);		
-	    String sDirectoryTotal = ReflectWorkspaceZZZ.computeWorkspacePath(objConfig, sDirectory);
+	    String sDirectoryTotal = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, sDirectory);
 	    
 	    //Da vorher schon ggfs. ein src-Verzeichnis hinzugefügt worden ist jetzt explizit keines mehr hinzufügen
 		String sFilePath = FileEasyZZZ.joinFilePathNameForUrl(sDirectoryTotal, sFileName);	
@@ -789,7 +827,7 @@ public static File searchDirectory(String sDirectoryIn, boolean bSearchInJar)thr
 		if(FileEasyZZZ.isPathRelative(sDirectory)){
 			//Relative Pfadangabe....
 			//ACHTUNG ENDLOSSCHLEIFE WENN MAN HIER NICHT IN DEN ABSOLUTEN PFAD UMSCHWENKT...				
-			String sDirectoryRoot = FileEasyZZZ.getDirectoryOfExecutionAsString();
+			String sDirectoryRoot = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			sLog = "(2) sDirectoryRoot='" + sDirectoryRoot + "'";
 			Log.printlnDateWithPosition(FileEasyZZZ.class, sLog);
 			
@@ -2702,7 +2740,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 			if(!objConfig.isInIDE()) break main;					    		    
 		
 			//Ziel ist z.B.: C:\1fgl\repo\EclipseOxygen_V01\Projekt_Kernel02_JAZLanguageMarkup\JAZLanguageMarkup\src\ZKernelConfig_HtmlTableHandler.ini			
-			String sFilePath = ReflectWorkspaceZZZ.computeWorkspacePath(objConfig, sFile);		   
+			String sFilePath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, sFile);		   
 			boolean bExists = FileEasyZZZ.existsInWorkspace(sFilePath);
 			if(bExists) {
 				objReturn = new File(sFilePath);
@@ -3042,7 +3080,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	public static String getFileRootPathAbsolute() throws ExceptionZZZ {
 		String sReturn = "";
 		main:{
-			String sDirParent = FileEasyZZZ.getDirectoryOfExecutionAsString();
+			String sDirParent = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			String sDirRoot = FileEasyZZZ.getFileRootPath();
 			
 			sReturn = FileEasyZZZ.joinFilePathName(sDirParent, sDirRoot);	
@@ -3078,7 +3116,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	public static String getFileRootPathAbsoluteForExecutionJava() throws ExceptionZZZ {
 		String sReturn = "";
 		main:{
-			String sDirParent = FileEasyZZZ.getDirectoryOfExecutionAsString();
+			String sDirParent = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			String sDirRoot = FileEasyZZZ.getFileRootPathForExecutionJava();
 			
 			sReturn = FileEasyZZZ.joinFilePathName(sDirParent, sDirRoot);	
@@ -3206,23 +3244,23 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	
 	/** Wenn der Code in Eclipse läuft, wird der Pfad zum Projekt zurückgegeben, z.B.:
 	 * C:\1fgl\repo\EclipseOxygen_V01\Projekt_Kernel02_JAZKernel\JAZKernel
-	 * Wenn der Code z.B. über eine JarDatei und ein startendes Batch - File ausgefürht wird,
-	 * wird der Pfad zu dem Ausfürhenden Verzeichnis ausgegeben, z.B.: 
+	 * Wenn der Code z.B. über eine JarDatei und ein startendes Batch - File ausgeführt wird,
+	 * wird der Pfad zu dem Ausführenden Verzeichnis ausgegeben, z.B.: 
 	 * C:\1fgl\client\OVPN
 	 * 
 	 * @return
 	 * @author Fritz Lindhauer, 22.10.2020, 09:23:23
 	 * @throws ExceptionZZZ 
 	 */
-	public static File getDirectoryOfExecution() throws ExceptionZZZ {
+	public static File computeDirectoryOfExecution() throws ExceptionZZZ {
 		File objReturn = null;
 		main:{
-			String sPathTotal = FileEasyZZZ.getDirectoryOfExecutionAsString();			
+			String sPathTotal = FileEasyZZZ.computeDirectoryOfExecutionAsString();			
 			objReturn = new File(sPathTotal);
 		}
 		return objReturn;		
 	}
-	public static String getDirectoryOfExecutionAsString() throws ExceptionZZZ {
+	public static String computeDirectoryOfExecutionAsString() throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 			//Das aktuelle Verzeichnis herausfinden, z.B. wenn der Code in einem Eclipse Projekt augeführt wird.

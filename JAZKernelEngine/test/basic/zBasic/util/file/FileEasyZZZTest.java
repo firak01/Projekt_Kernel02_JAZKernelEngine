@@ -50,7 +50,7 @@ public class FileEasyZZZTest extends TestCase{
 	public void testJoinFilePathName() {
 		try {
 			String sDirPathTotal=null; 
-			String sWorkspace = FileEasyZZZ.getDirectoryOfExecutionAsString();
+			String sWorkspace = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			
 			
 			//++++++++++++++++++++++++++++++++

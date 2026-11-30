@@ -1,18 +1,7 @@
 package basic.zBasic.reflection;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.jar.JarFile;
-
 import basic.zBasic.ExceptionZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
-import basic.zBasic.util.file.FileArrayEasyZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
-import basic.zBasic.util.file.JarKernelZZZ;
-import basic.zBasic.util.file.jar.JarEasyInCurrentJarZZZ;
-import basic.zBasic.util.file.jar.JarEasyUtilZZZ;
-import basic.zBasic.util.file.jar.JarEasyZZZ;
-import basic.zBasic.util.machine.EnvironmentZZZ;
 import basic.zKernel.KernelConfigZZZ;
 import junit.framework.TestCase;
 
@@ -125,6 +114,10 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
   		    	
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + "\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
+		    assertEquals(sValueExpected, sValue);
+		    
 		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeProjectPathTotal()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
@@ -135,7 +128,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 	
 	//###############################################
 	
-	public void computeRepoFilePath() {
+	public void testComputeRepoFilePath() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
@@ -144,13 +137,17 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + "\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
+		    assertEquals(sValueExpected, sValue);
+		    
 		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepoFilePath()");		    		    			
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
 	}
 	
-	public void computeRepoProjectName() {
+	public void testComputeRepoProjectName() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
@@ -159,6 +156,9 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
+		    String sValueExpected = "Projekt_Kernel02_JAZKernelEngine";
+		    assertEquals(sValueExpected, sValue);
+		    
 		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeProjectName()");		    		    			
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
@@ -166,35 +166,81 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 	}
 	
 	//##############################################
-	public void computeWorkspaceRunningProjectPath(){
+	public void testComputeWorkspaceProjectPathRunning(){
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceRunningProjectPath();
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPathRunning();
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
-		    String sValueExpected = "C:\\1fgl\\repo\\EclipseOxygen\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + "\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
 		    assertEquals(sValueExpected, sValue);
-		    		    		    			
+		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceProjectPathRunning()");		    		    		    			
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
 	}
 	
-	public void computeWorkspacePath() {
+	public void testComputeWorkspaceProjectPath() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
-		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
-		    
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspacePath(objConfigTest, sProjectPath);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfigTest);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
-		    		    		    			
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath;
+		    assertEquals(sValueExpected, sValue); 		    		    		
+		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceProjectPath()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	public void testComputeWorkspaceProjectPath_object() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfigTest, this);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath;
+		    assertEquals(sValueExpected, sValue); 		    		    		
+		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceProjectPath()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	
+	public void computeWorkspaceFilePath_object() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);		    
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
+		    assertEquals(sValueExpected, sValue); 	
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePath()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
@@ -205,13 +251,15 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
-		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
-		    
 		    String sValue = ReflectWorkspaceZZZ.computeWorkspacePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);		    		    
+		    String sValueExpected = sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
+		    assertEquals(sValueExpected, sValue); 	
 		    
-		    		    		    			
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspacePath()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}

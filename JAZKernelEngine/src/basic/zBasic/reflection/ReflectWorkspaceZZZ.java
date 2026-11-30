@@ -31,17 +31,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	 */
 	public static String computeFilePathAbsolut(IKernelConfigZZZ objConfig, Object obj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ {
 		String sReturn = null;
-		main:{
-			if(objConfig==null) {
-		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-		    }
+		main:{			
 			if(obj==null) {
 				ExceptionZZZ ez = new ExceptionZZZ("Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 			}
-			
-			
+						
 			sReturn = ReflectWorkspaceZZZ.computeFilePathAbsolut(objConfig, obj.getClass(), enumSourceFolder);
 		}//end main:
 		return sReturn;		
@@ -49,6 +44,10 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	
 	/** Den verwendeten absoluten Dateipfad für eine Klasse,
 	 *  innerhalb eines Workspace - Repository
+	 *  
+	 *  Ergebnis ist z.B.:
+	 *  C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\test\basic\zBasic\reflection\ReflectWorkspaceZZZTest.java
+	 *		
 	 * @param objConfig
 	 * @param classObj
 	 * @param enumSourceFolder
@@ -58,34 +57,37 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	public static String computeFilePathAbsolut(IKernelConfigZZZ objConfig, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
-			if(objConfig==null) {
-		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-		    }
 			if(classObj==null) {
 				ExceptionZZZ ez = new ExceptionZZZ("Class-Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 			}
 			
+			if(objConfig==null) {
+		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+		    }
+						
 			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
 		    if(objConfig.isInJar() || objConfig.isOnServer()) break main;
 			
-			//TODOGOON20261130; 
-			String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspaceRunningProjectPath();
-			System.out.println(sWorkspacePath);
+
+		    String sRepoPath = ReflectWorkspaceZZZ.readRepoPath();
+		    if(StringZZZ.isEmpty(sRepoPath)) {
+		    	ExceptionZZZ ez = new ExceptionZZZ("Repo Path not configured by environement ZZZ", iERROR_CONFIGURATION_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+		    }
 		    
 			String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfig);
-			System.out.println("sProjectPath='" + sProjectPath + "'");
-			assertNotNull(sProjectPath);
+			if(StringZZZ.isEmpty(sProjectPath)) {
+		    	ExceptionZZZ ez = new ExceptionZZZ("Project Path not configured by environement ZZZ", iERROR_CONFIGURATION_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+		    }
+									
+			String sClassFilePackagePath = ReflectCodeZZZ.getClassFilePackagePath(classObj);
 			
-			//Die Verzeichnisse werden gezählt plus die angegebene Datei selbst.
-			String sFilePathTotal = ReflectCodeZZZ.getClassFilePackagePath(this);//
-			//ReflectCodeZZZ.getClassFilePath(this.getClass());
-			
-			//C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\test\basic\zBasic\reflection\ReflectWorkspaceZZZTest.java
+			String sSourceFolder = enumSourceFolder.name();
 				
-				
-			
+		    sReturn = sRepoPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sSourceFolder +  FileEasyZZZ.sDIRECTORY_SEPARATOR + sClassFilePackagePath;			
 		}//end main:
 		return sReturn;		
 	}
@@ -158,9 +160,18 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	public static String computeProjectPath(IKernelConfigZZZ objConfig) throws ExceptionZZZ{
 		String sReturn = null;
 		main:{
+			if(objConfig==null) {
+		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+		    }
+			
+			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
+		    if(objConfig.isInJar() || objConfig.isOnServer()) break main;
+		    	
+			
 			//Hole den Gesamtstring
 			//z.B.: C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine
-			String sProjectPathTotal = ReflectWorkspaceZZZ.computeProjectPathTotal(objConfig);
+			String sProjectPathTotal = ReflectWorkspaceZZZ.computeProjectPathTotal(objConfig); 
 			if(StringZZZ.isEmpty(sProjectPathTotal)) break main;
 			
 			String sRepoPath = ReflectWorkspaceZZZ.readRepoPath();
@@ -254,11 +265,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	
 	public static String computeRepoFilePath(IKernelConfigZZZ objConfig, Object obj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ {
 		String sReturn = null;
-		main:{
-			if(objConfig==null) {
-		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-		    }
+		main:{			
 			if(obj==null) {
 				ExceptionZZZ ez = new ExceptionZZZ("Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
@@ -271,15 +278,16 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	
 	public static String computeRepoFilePath(IKernelConfigZZZ objConfig, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ {
 		String sReturn = null;
-		main:{
-			if(objConfig==null) {
-		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-		    }
+		main:{			
 			if(classObj==null) {
 				ExceptionZZZ ez = new ExceptionZZZ("Class-Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
 			}
+			
+			if(objConfig==null) {
+		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+		    }
 			
 			sReturn = ReflectWorkspaceZZZ.computeFilePathAbsolut(objConfig, classObj, enumSourceFolder);			
 		}//end main:
@@ -320,7 +328,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	
 	
 	//##############################
-	public static String computeWorkspaceRunningProjectPath() throws ExceptionZZZ {
+	public static String computeWorkspaceProjectPathRunning() throws ExceptionZZZ {
 		String sReturn = null;
 //		try {
 			//Das verwendet Slashe ... ist fuer den WorkspacePath ggfs. nicht gut.
@@ -328,7 +336,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 //			sReturn = workspaceURL.getPath();
 			
 			//siehe auch
-			sReturn = FileEasyZZZ.getDirectoryOfExecutionAsString();
+			sReturn = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			//String sTest2 = FileEasyZZZ.getDirectoryOfSystemClassloaderAsString();
 			
 //			String userDir = System.getProperty("user.dir");
@@ -344,6 +352,44 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	}
 	
 
+	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
+	 *  Das wird aus einer KernelKonfiguration geholt.
+	 *  
+	 *  Merke: Java selbst hat keine Idee von einem Workspace;
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
+	 */
+	public static String computeWorkspacePath(IKernelConfigZZZ objConfig) throws ExceptionZZZ{
+		String sReturn = null;	
+		main:{	
+			if(objConfig==null) {
+		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+		    }
+			
+			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
+		    if(objConfig.isInJar() || objConfig.isOnServer()) break main;
+		    
+			String sDirectoryOfExecution = FileEasyZZZ.computeDirectoryOfExecutionAsString(); //Z.B.: C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine
+			if(StringZZZ.isEmpty(sDirectoryOfExecution)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("No directory of Execution cumputable.", iERROR_RUNTIME,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}	
+			
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfig);	//z.B.: Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine	   
+		    if(StringZZZ.isEmpty(sProjectPath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no project path.", iERROR_CONFIGURATION_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+		    
+		    //Die Anzahl der Verzeichnisse zurückgehen.
+		    int iProjectPathDepth = FileEasyZZZ.computeDirectoryDepth(sProjectPath);
+		    sReturn = FileEasyZZZ.getDirectoryPathParent(sDirectoryOfExecution, iProjectPathDepth);		   
+		}//end main:
+		return sReturn;
+	}
+	
 	
 	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
 	 *  Das wird aus einer KernelKonfiguration geholt.
@@ -353,24 +399,23 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeWorkspacePath(IKernelConfigZZZ objConfig, String sDirectory) throws ExceptionZZZ{
+	public static String computeWorkspaceProjectPath(IKernelConfigZZZ objConfig) throws ExceptionZZZ{
 		String sReturn = null;	
-		main:{
-			if(objConfig==null) {
-		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-		    }
-			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
-		    if(objConfig.isInJar() || objConfig.isOnServer()) break main;
-		    	 
-		    String sWorkspaceProjekt = ReflectWorkspaceZZZ.computeProjectPath(objConfig);
-		    if(StringZZZ.isEmpty(sWorkspaceProjekt)){							
-			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no project path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+		main:{						
+		    String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspacePath(objConfig);
+		    if(StringZZZ.isEmpty(sWorkspacePath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no workspace path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;								
 			}
 		    
-		    String sDirectoryTotal = FileEasyZZZ.joinFilePathNameForWorkspace(sWorkspaceProjekt, sDirectory);
-		    sReturn = sDirectoryTotal;
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfig);		   
+		    if(StringZZZ.isEmpty(sProjectPath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no project path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+		    		    
+		    String sWorkspaceProjectPath = FileEasyZZZ.joinFilePathName(sWorkspacePath, sProjectPath);
+		    sReturn = sWorkspaceProjectPath;
 		}//end main:
 		return sReturn;
 	}
@@ -383,20 +428,110 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
+	public static String computeWorkspaceProjectPath(IKernelConfigZZZ objConfig, String sDirectory) throws ExceptionZZZ{
+		String sReturn = null;	
+		main:{				
+		    String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig);
+		    if(StringZZZ.isEmpty(sWorkspacePath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no workspace path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+		    
+		    String sWorkspaceProjectPath = FileEasyZZZ.joinFilePathNameForWorkspace(sWorkspacePath, sDirectory);
+		    sReturn = sWorkspaceProjectPath;
+		}//end main:
+		return sReturn;
+	}
+	
+	//##############################################################################
+	
+	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
+	 *  Das wird aus einer KernelKonfiguration geholt.
+	 *  
+	 *  Merke: Java selbst hat keine Idee von einem Workspace;
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
+	 */
+	public static String computeWorkspaceProjectPath(IKernelConfigZZZ objConfig, Object obj) throws ExceptionZZZ{
+		String sReturn = null;	
+		main:{						
+			if(obj==null) {
+				ExceptionZZZ ez = new ExceptionZZZ("Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			sReturn = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, obj.getClass());
+		}//end main:
+		return sReturn;
+	}
+	
+	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
+	 *  Das wird aus einer KernelKonfiguration geholt.
+	 *  
+	 *  Merke: Java selbst hat keine Idee von einem Workspace;
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
+	 */
+	public static String computeWorkspaceProjectPath(IKernelConfigZZZ objConfig, Class classObj) throws ExceptionZZZ{
+		String sReturn = null;	
+		main:{						
+		    String sWorkspaceProjectPath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig);
+		    if(StringZZZ.isEmpty(sWorkspaceProjectPath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no workspace project path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+		    
+		    //Vom WorkspaceProjectPath nun das Projekt abziehen
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfig);		   
+		    if(StringZZZ.isEmpty(sProjectPath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no project path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+		    
+		    int iDirectoryDepth = FileEasyZZZ.computeDirectoryDepth(sProjectPath);
+		    String sWorkspacePath = FileEasyZZZ.getDirectoryPathParent(sWorkspaceProjectPath, iDirectoryDepth);
+		    if(StringZZZ.isEmpty(sWorkspacePath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no workspace path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+		    
+		    //nun vom classObj das neue Projektverzeichnis draufrechnen
+		    String sWorkspacePathFromClass = ReflectWorkspaceZZZ.computeWorkspacePath(objConfig, classObj);
+			if(StringZZZ.isEmpty(sWorkspacePathFromClass)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("classObject has no workspace path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+			
+			String sProjectPathFromClass = ReflectWorkspaceZZZ.computeProjectPath(objConfig);		   
+		    if(StringZZZ.isEmpty(sProjectPath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no project path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+		  		    		    
+		    String sWorkspaceProjectPathFromClass = FileEasyZZZ.joinFilePathName(sWorkspacePathFromClass, sProjectPathFromClass);
+		    sReturn = sWorkspaceProjectPath;
+		}//end main:
+		return sReturn;
+	}
+	
+	
+	//##############################################################################
+	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
+	 *  Das wird aus einer KernelKonfiguration geholt.
+	 *  
+	 *  Merke: Java selbst hat keine Idee von einem Workspace;
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
+	 */
 	public static String computeWorkspacePath(IKernelConfigZZZ objConfig, String sDirectory, String sFilename) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{
-			if(objConfig==null) {
-		    	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object", iERROR_PARAMETER_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
-				throw ez;
-		    }
-			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
-		    if(objConfig.isInJar() || objConfig.isOnServer()) break main;
-				 
-		    String sWorkspaceProjekt = ReflectWorkspaceZZZ.computeProjectPath(objConfig);
-		    String sDirectoryTotal = FileEasyZZZ.joinFilePathNameForWorkspace(sWorkspaceProjekt, sDirectory);
-		    String sFilepathTotal = FileEasyZZZ.joinFilePathName(sDirectoryTotal, sFilename);
-		    sReturn = sFilepathTotal;
+		    String sWorkspaceProjectPath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, sDirectory);
+		    String sFilepathTotal = FileEasyZZZ.joinFilePathName(sWorkspaceProjectPath, sFilename);
+		    sReturn = sFilepathTotal;		    
 		}//end main:
 		return sReturn;
 	}
@@ -447,13 +582,67 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ, IReflectWorkspaceZZZ {
 			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
 		    if(objConfig.isInJar() || objConfig.isOnServer()) break main;
 		    	 
-		    String sWorkspaceProjekt = ReflectWorkspaceZZZ.computeProjectPath(objConfig);
-		    if(StringZZZ.isEmpty(sWorkspaceProjekt)){							
-			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no project path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+		    //1. Den Workspace Projekt Pfad
+		    String sWorkspaceProject = ReflectWorkspaceZZZ.computeProjectPath(objConfig);
+		    if(StringZZZ.isEmpty(sWorkspaceProject)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no project path.", iERROR_CONFIGURATION_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;								
 			}
 		    
-		   TODOGOON20261130;
+		    //Nun das Objekt
+		    String sPackagePath = ReflectCodeZZZ.getClassFilePackagePath(classObj);
+		    if(StringZZZ.isEmpty(sPackagePath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("classObject has no package path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+		    
+		    sReturn = sWorkspaceProject + FileEasyZZZ.sDIRECTORY_SEPARATOR + enumSourceFolder.name() + FileEasyZZZ.sDIRECTORY_SEPARATOR + sPackagePath;  
+		}//end main:
+		return sReturn;
+	}
+	
+	
+	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
+	 *  Das wird aus einer KernelKonfiguration geholt.
+	 *  
+	 *  Merke: Java selbst hat keine Idee von einem Workspace;
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
+	 */
+	public static String computeWorkspaceFilePath(IKernelConfigZZZ objConfig, Object obj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+		String sReturn = null;	
+		main:{
+			if(obj==null) {
+				ExceptionZZZ ez = new ExceptionZZZ("Object", iERROR_PARAMETER_MISSING, AbstractKernelLogZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+			
+			sReturn  = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfig, obj.getClass(), enumSourceFolder);  
+		}//end main:
+		return sReturn;
+	}
+	
+	
+	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
+	 *  Das wird aus einer KernelKonfiguration geholt.
+	 *  
+	 *  Merke: Java selbst hat keine Idee von einem Workspace;
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
+	 */
+	public static String computeWorkspaceFilePath(IKernelConfigZZZ objConfig, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+		String sReturn = null;	
+		main:{
+			String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspacePath(objConfig, classObj, enumSourceFolder);
+			if(StringZZZ.isEmpty(sWorkspacePath)){							
+			  	ExceptionZZZ ez = new ExceptionZZZ("classObject has no workspace path.", iERROR_PROPERTY_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;								
+			}
+			
+		    String sRepoPath = ReflectWorkspaceZZZ.readRepoPath();
+		    sReturn = sRepoPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sWorkspacePath;  
 		}//end main:
 		return sReturn;
 	}

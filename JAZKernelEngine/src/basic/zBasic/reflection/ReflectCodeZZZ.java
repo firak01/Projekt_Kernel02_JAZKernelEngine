@@ -1329,10 +1329,10 @@ public class ReflectCodeZZZ  implements IReflectCodeZZZ, IConstantZZZ{
 			String sPackage = classObj.getPackage().getName();
 			String sDirectory = StringZZZ.replace(sPackage,".",FileEasyZZZ.sDIRECTORY_SEPARATOR_WINDOWS);
 			
-			 //NEIN: ENDLOSSCHLEIFE weil darin ebenfalls geloggt wird.
+			//NEIN: ENDLOSSCHLEIFE weil darin ebenfalls geloggt wird.
             //String sFilePathTotal = FileEasyZZZ.joinFilePathName(sDirectory, sFileName);
             //ALSO: Einfacher halten.
-			String sFilePathTotal = sDirectory + StringZZZ.char2String(IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR) + sFileName;
+			String sFilePathTotal = sDirectory + FileEasyZZZ.sDIRECTORY_SEPARATOR + sFileName;
 			
 			sReturn = sFilePathTotal;
 		}//end main:

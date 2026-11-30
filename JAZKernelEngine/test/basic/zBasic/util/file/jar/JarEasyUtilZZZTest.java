@@ -250,7 +250,7 @@ public class JarEasyUtilZZZTest extends TestCase{
 			    objFile = JarEasyUtilZZZ.getCodeLocationJar();
 			    assertNull(objFile);
 			    
-			    objFile = FileEasyZZZ.getDirectoryOfExecution();			    
+			    objFile = FileEasyZZZ.computeDirectoryOfExecution();			    
 			    assertNotNull(objFile);
 			    sLog = ReflectCodeZZZ.getPositionCurrent()+": Directory of Execution = '" + objFile.getAbsolutePath() +"'";
 				System.out.println(sLog);

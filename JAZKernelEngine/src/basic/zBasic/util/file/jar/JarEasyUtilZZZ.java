@@ -322,7 +322,7 @@ public class JarEasyUtilZZZ extends AbstractObjectWithExceptionZZZ implements IJ
 		main:{			
 			objReturn = JarEasyUtilZZZ.getCodeLocationJar();
 			if(objReturn==null) {
-				objReturn = FileEasyZZZ.getDirectoryOfExecution();
+				objReturn = FileEasyZZZ.computeDirectoryOfExecution();
 			}
 		}
 		return objReturn;		

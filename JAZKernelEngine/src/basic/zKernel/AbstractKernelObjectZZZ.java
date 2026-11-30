@@ -7309,7 +7309,7 @@ MeinTestParameter=blablaErgebnis
 						if(objConfig!=null) {
 							//Workaround. Man kann nun objConfig - Pfad versuchen zu nehmen							
 							//Das Ziel, z.B. in einem anderen Projektordner: C:\1fgl\repo\EclipseOxygen_V01\Projekt_Kernel02_JAZLanguageMarkup\JAZLanguageMarkup\src\ZKernelConfig_HtmlTableHandler.ini
-							sFilePath = ReflectWorkspaceZZZ.computeWorkspacePath(objConfig, sFileConfig);
+							sFilePath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, sFileConfig);
 							System.out.println("Ueberschreibe Verzeichnis, nehme Pfad in anderem Projektordnder: '" + sFilePath + "'");							
 							bExists = FileEasyZZZ.exists(sFilePath);
 							if(bExists) {

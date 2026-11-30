@@ -356,7 +356,7 @@ public class ResourceEasyZZZ extends AbstractObjectWithExceptionZZZ implements I
 				
 				sReturn = sDirectoryWorkspace;
 			}else {
-				sDirectoryWorkspace = FileEasyZZZ.getDirectoryOfExecutionAsString();				
+				sDirectoryWorkspace = FileEasyZZZ.computeDirectoryOfExecutionAsString();				
 				sDirectoryWorkspace = sDirectoryWorkspace + IFileEasyConstantsZZZ.sDIRECTORY_SEPARATOR + IFileEasyConstantsZZZ.sDIRECTORY_CONFIG_SOURCEFOLDER + IFileEasyConstantsZZZ.sDIRECTORY_SEPARATOR;
 				System.out.println(ReflectCodeZZZ.getMethodCurrentName()+": Workspace Path found = '" + sDirectoryPath + "'");				
 				sReturn = StringZZZ.right(sDirectoryPath, sDirectoryWorkspace);	
