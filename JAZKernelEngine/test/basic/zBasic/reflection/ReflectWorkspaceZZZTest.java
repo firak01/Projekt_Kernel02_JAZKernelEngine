@@ -135,6 +135,21 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 	
 	//###############################################
 	
+	public void computeRepoFilePath() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
+		    System.out.println(sLog);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeRepoFilePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepoFilePath()");		    		    			
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
 	public void computeRepoProjectName() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
@@ -144,7 +159,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
-		    		    		    			
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeProjectName()");		    		    			
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
@@ -176,6 +191,23 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
 		    
 		    String sValue = ReflectWorkspaceZZZ.computeWorkspacePath(objConfigTest, sProjectPath);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		    		    		    			
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	public void computeWorkspacePath_object() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeProjectPath(objConfigTest);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspacePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
