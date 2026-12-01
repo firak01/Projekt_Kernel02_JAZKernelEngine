@@ -526,7 +526,7 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 	@Override 
 	public String computeProjectPathTotal() throws ExceptionZZZ {
 		String sReturn = null;
-		String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspaceProjectPathRunning(); //Hole den aktuellen Pfad des gesamten "aktuellen" Projekts
+		String sWorkspacePath = ReflectWorkspaceZZZ.computeRepoProjectPathTotalRunning(); //Hole den aktuellen Pfad des gesamten "aktuellen" Projekts
 		
 		//Davon einen ggfs. vorhandenen Aufrufenden Projektpfad abziehen.
 		String sProjectCallingPath = this.getProjectCallingPath();

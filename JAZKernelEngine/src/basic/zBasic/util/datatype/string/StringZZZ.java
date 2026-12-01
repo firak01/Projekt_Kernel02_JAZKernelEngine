@@ -3459,9 +3459,10 @@ null will return false. An empty CharSequence (length()=0) will return false.
 		    • Sonderzeichen absichern: Da sToFind als beliebiger Text von außen übergeben wird, könnte darin zufällig ein Regex-Steuerzeichen wie ein Punkt (.) oder ein Fragezeichen (?) stecken. Mit Pattern.compile(Pattern.quote(sToFind)) stellst du sicher, dass die Methode immer nach dem exakten Text sucht und nicht abstürzt.
 		    • Dollarzeichen beim Ersetzen: Falls im Ersatztext (sReplacement) später einmal ein $-Zeichen vorkommen sollte, wirft replaceAll eine Fehlermeldung, weil es darin eine Regex-Gruppe vermutet. Mit Matcher.quoteReplacement(sReplacement) umgehst du dieses Problem zuverlässig.
 		     */
-			//alt: Pattern p = Pattern.compile("("+sToFind+")\\1");
+			//alt: 
+			Pattern p = Pattern.compile("("+sToFind+")\\1");
 			//neu:
-			Pattern p = Pattern.compile(Pattern.quote("("+sToFind+")\\1"));
+			//Pattern p = Pattern.compile(Pattern.quote("("+sToFind+")\\1"));
 		    Matcher m = p.matcher(str);
 		    bReturn = m.find();
 		}//end main:
@@ -5873,9 +5874,9 @@ plain = matcher.replaceAll("<a href=\"$1\">$1</a>");
 				bGoon = true;
 				for(String sStringToBeStripped:saStringsToBeStripped){
 					if(StringZZZ.startsWithIgnoreCase(sString, sStringToBeStripped)){
-						bGoon = false;
-						sStringWithRemaining = sString;
-						sString = StringZZZ.rightback(sString, sStringToBeStripped.length());
+						bGoon = false;						
+						sStringWithRemaining = sString; //Das wird voher weggesichert, damit 1 Zeichen übrigbleibt.
+						sString = StringZZZ.rightback(sString, sStringToBeStripped.length());						
 					}
 				}				
 			}
@@ -6026,9 +6027,10 @@ plain = matcher.replaceAll("<a href=\"$1\">$1</a>");
 				bGoon = true;
 				for(String sStringToBeStripped:saStringsToBeStripped){
 					if(StringZZZ.endsWithIgnoreCase(sString, sStringToBeStripped)){
-						bGoon = false;
-						sStringRemaining = sString;
+						bGoon = false;			
+						sStringRemaining = sString; //das wird vorher weggesichert. Damit soll mindestens 1 Zeichen übrig bleiben
 						sString = StringZZZ.leftback(sString, sStringToBeStripped.length());
+						
 					}
 				}				
 			}

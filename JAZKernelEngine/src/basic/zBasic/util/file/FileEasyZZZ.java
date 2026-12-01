@@ -3270,6 +3270,29 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 			//Allerdings hat der Pfad ggfs. ein \. am Ende. Dies entfernen
 			String sPathTotal = fileTemp.getAbsolutePath();
 			sReturn = StringZZZ.stripRight(sPathTotal, IFileEasyConstantsZZZ.sDIRECTORY_SEPARATOR + IFileEasyConstantsZZZ.sDIRECTORY_CURRENT);
+			
+			/* Code Snipptes, die verworfen wurden */
+			//try{
+			//Das verwendet Slashe ... ist fuer den WorkspacePath ggfs. nicht gut.
+//				URL workspaceURL = new File(FileEasyZZZ.sDIRECTORY_CURRENT).toURI().toURL();
+//				sReturn = workspaceURL.getPath();
+//			} catch (MalformedURLException e) {
+//			ExceptionZZZ ez  = new ExceptionZZZ("MalformedURLException: " + e.getMessage(), iERROR_PARAMETER_VALUE, FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+//			throw ez;
+//		}
+			
+			
+			//String sTest2 = FileEasyZZZ.getDirectoryOfSystemClassloaderAsString();
+			
+			
+//			String userDir = System.getProperty("user.dir");
+//			Path path = Paths.get(userDir);
+//			String project = path.toString();
+			
+			
+			
+			
+			
 		}
 		return sReturn;	
 		
