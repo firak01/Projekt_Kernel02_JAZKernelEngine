@@ -15,8 +15,8 @@ public interface IKernelConfigConstantZZZ {
 	
 	//#####################################################################
 	//####### Reflektion zum Gesamtprojekt
-	static String sPROJECT_DIRECTORY = "Project_Kernel02_JAZKernelEngine";
-	static String sPROJECT_NAME = "JAZKernelEngine";
+	static String sREPO_PROJECT_NAME = "Project_Kernel02_JAZKernelEngine";
+	static String sECLIPSE_PROJECT_NAME = "JAZKernelEngine";
 	
 	
 	//#####################################################################

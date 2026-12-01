@@ -45,12 +45,12 @@ public class ConfigZZZ extends AbstractKernelConfigZZZ implements IConfigZZZ{
 		return IConfigZZZ.sNUMBER_SYSTEM_DEFAULT;
 }
 	@Override
-	public String getProjectNameDefault() throws ExceptionZZZ{
+	public String getEclipseProjectNameDefault() throws ExceptionZZZ{
 		return IConfigZZZ.sPROJECT_NAME;
 	}
 	
 	@Override
-	public String getProjectDirectoryDefault() throws ExceptionZZZ {
+	public String getRepoProjectNameDefault() throws ExceptionZZZ {
 		return IConfigZZZ.sPROJECT_DIRECTORY;
 	}
 	

@@ -12,8 +12,8 @@ public interface IConfigConstantZZZ {
 	//       Final sind die fuer den Kernel selbst wichtige Konstanten
 
   	//####### Reflektion zum Gesamtprojekt
-  	static String sPROJECT_DIRECTORY = "Project_Kernel02_JAZKernelEngine";
-  	static String sPROJECT_NAME = "JAZKernelEngine";
+  	static String sREPO_PROJECT_NAME = "Project_Kernel02_JAZKernelEngine";
+  	static String sECLIPSE_PROJECT_NAME = "JAZKernelEngine";
 
 	//#####################################################################
 	//####### Konfiguration der Argumgentuebergabe von aussen an das Program (s. GetOptZZZ).

@@ -69,10 +69,10 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 //		USEFORMULA, USEFORMULA_MATH;
 //	}
 	
-	private IKernelConfigSectionEntryZZZ objEntry = null;
+	protected IKernelConfigSectionEntryZZZ objEntry = null;
 	
-	private ICryptZZZ objCrypt = null;
-	private String sProjectCallingPathTotal = null;//Zum Ausrechnen des Pfads diese Projekts, wenn es aus einem anderen Projekt aus aufgerufen wird.
+	protected ICryptZZZ objCrypt = null;
+	
 	
 	protected volatile LOGLEVEL enumLogLevel = null;
 		
@@ -498,33 +498,33 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 		
 	
 	@Override
-	public String getProjectNameDefault() throws ExceptionZZZ{
-		return IKernelConfigConstantZZZ.sPROJECT_NAME;
+	public String getEclipseProjectNameDefault() throws ExceptionZZZ{
+		return IKernelConfigConstantZZZ.sECLIPSE_PROJECT_NAME;
 	}
 	
 	@Override
-	public String getProjectDirectoryDefault() throws ExceptionZZZ {
-		return IKernelConfigConstantZZZ.sPROJECT_DIRECTORY;
+	public String getRepoProjectNameDefault() throws ExceptionZZZ {
+		return IKernelConfigConstantZZZ.sREPO_PROJECT_NAME;
 	}
 	
 	//### Aus Interface IKernelConfigProjectHelperZZZ
 	@Override
-	public String getProjectPath() throws ExceptionZZZ{
-		return this.computeProjectPath();
+	public String getRepoProjectPath() throws ExceptionZZZ{
+		return this.computeRepoProjectPath();
 	}
 	@Override
-	public String computeProjectPath() throws ExceptionZZZ {
-		return AbstractKernelConfigZZZ.computeProjectPath(this.getProjectDirectory(), this.getProjectName());
+	public String computeRepoProjectPath() throws ExceptionZZZ {
+		return AbstractKernelConfigZZZ.computeRepoProjectPath(this.getEclipseProjectName(), this.getRepoProjectName());
 	}
 	
-	public static String computeProjectPath(String sProjektDirectory, String sProjectName) throws ExceptionZZZ {
-		String sReturn = FileEasyZZZ.joinFilePathNameForUrl(sProjektDirectory, sProjectName);
+	public static String computeRepoProjectPath(String sRepoProjektName, String sEclipseProjectName) throws ExceptionZZZ {
+		String sReturn = FileEasyZZZ.joinFilePathNameForUrl(sRepoProjektName, sEclipseProjectName);
 		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
 		return sReturn;
 	}
 	
 	@Override 
-	public String computeProjectPathTotal() throws ExceptionZZZ {
+	public String computeRepoProjectPathTotalRunning() throws ExceptionZZZ {
 		String sReturn = null;
 		String sWorkspacePath = ReflectWorkspaceZZZ.computeRepoProjectPathTotalRunning(); //Hole den aktuellen Pfad des gesamten "aktuellen" Projekts
 		
@@ -537,7 +537,7 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 		}else {
 			sWorkspacePathPure = StringZZZ.stripFileSeparators(sWorkspacePathPure);
 			
-			String sProjectPath = AbstractKernelConfigZZZ.computeProjectPath(this.getProjectDirectory(), this.getProjectName());
+			String sProjectPath = AbstractKernelConfigZZZ.computeRepoProjectPath(this.getEclipseProjectName(), this.getRepoProjectName());
 			
 			sReturn = FileEasyZZZ.joinFilePathNameForUrl(sWorkspacePathPure, sProjectPath);
 			sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
@@ -547,19 +547,11 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 	}
 	
 	@Override
-	public String getProjectPathTotal() throws ExceptionZZZ {
-		return this.computeProjectPathTotal();
+	public String getRepoProjectPathTotalRunning() throws ExceptionZZZ {
+		return this.computeRepoProjectPathTotalRunning();
 	}
 	
-	@Override
-	public String getProjectCallingPath() {
-		return this.sProjectCallingPathTotal;
-	}
 	
-	@Override
-	public void setProjectCallingPath(String sCallingProjectPathTotal) {
-		this.sProjectCallingPathTotal = sCallingProjectPathTotal;
-	}
 	
 	
 	@Override 

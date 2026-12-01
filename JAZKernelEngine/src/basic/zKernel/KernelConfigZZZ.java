@@ -56,12 +56,12 @@ public class KernelConfigZZZ extends AbstractKernelConfigZZZ{
 		return "k:s:f:d:lf:ld:z:";
 	}
 	@Override
-	public String getProjectNameDefault() {
-		return IKernelConfigConstantZZZ.sPROJECT_NAME;
+	public String getEclipseProjectNameDefault() {
+		return IKernelConfigConstantZZZ.sECLIPSE_PROJECT_NAME;
 	}
 	
 	@Override
-	public String getProjectDirectoryDefault() {
-		return IKernelConfigConstantZZZ.sPROJECT_DIRECTORY;
+	public String getRepoProjectNameDefault() {
+		return IKernelConfigConstantZZZ.sREPO_PROJECT_NAME;
 	}
 }

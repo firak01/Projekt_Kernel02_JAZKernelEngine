@@ -34,6 +34,9 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	protected volatile ILogLevelUserZZZ.LOGLEVEL enumLogLevelOverall = null;
 	protected volatile IPrintLevelUserZZZ.PRINTLEVEL enumPrintLevelOverall = null;
 	
+	protected String sRepoProjectName=null; 
+	protected String sEclipseProjectName=null;
+	protected String sProjectCallingPathTotal = null;//Zum Ausrechnen des Pfads diese Projekts, wenn es aus einem anderen Projekt aus aufgerufen wird.
 	
 	public AbstractConfigZZZ() throws ExceptionZZZ{
 		super();//20210403: Das direkte Setzen der Flags wird nun in ObjectZZZ komplett erledigt
@@ -133,6 +136,59 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	//##########
 	
 	
+
+	
+	//### aus IConfigProjectZZZ
+	@Override
+	public abstract String getRepoProjectNameDefault() throws ExceptionZZZ;
+	
+	@Override
+	public String getRepoProjectName() throws ExceptionZZZ{
+		if(StringZZZ.isEmpty(this.sRepoProjectName)) {
+			return this.getRepoProjectNameDefault();
+		}else {
+			return this.sRepoProjectName;
+		}
+	}
+	
+	@Override
+	public void setRepoProjectName(String sRepoProjectName) throws ExceptionZZZ {
+		this.sRepoProjectName = sRepoProjectName;
+	}
+	
+	//++++++++++++++++++++++++++++++++++++++
+	@Override
+	public abstract String getEclipseProjectNameDefault() throws ExceptionZZZ;
+
+	@Override
+	public String getEclipseProjectName() throws ExceptionZZZ{
+		if(StringZZZ.isEmpty(this.sEclipseProjectName)) {
+			return this.getEclipseProjectNameDefault();
+		}else {
+			return this.sEclipseProjectName;
+		}		
+	}
+	
+	 @Override
+    public void setEclipseProjectName(String sEclipseProjectName) throws ExceptionZZZ {
+    	this.sEclipseProjectName = sEclipseProjectName;
+    }
+	
+	 
+	 
+	//+++++++++++++++++++++++++++++++++++++++
+	@Override
+	public String getProjectCallingPath() throws ExceptionZZZ {
+		return this.sProjectCallingPathTotal;
+	}
+	
+	@Override
+	public void setProjectCallingPath(String sCallingProjectPathTotal) throws ExceptionZZZ {
+		this.sProjectCallingPathTotal = sCallingProjectPathTotal;
+	}
+
+	//++++++++++++++++++++++++++++++
+	
 	//### aus IConfigZZZ
 	@Override
 	public String readProjectName() throws ExceptionZZZ {
@@ -144,31 +200,12 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 			
 			sReturn = objOpt.readValue("p");
 			if(sReturn==null){
-				sReturn = this.getProjectNameDefault();
+				sReturn = this.getEclipseProjectNameDefault();
 			}
 		}//end main:		
 		return sReturn;
 	}	
 	
-	
-	@Override
-	public abstract String getProjectDirectoryDefault() throws ExceptionZZZ;
-	
-	@Override
-	public String getProjectDirectory() throws ExceptionZZZ{
-		return this.getProjectDirectoryDefault();
-	}
-	
-	@Override
-	public abstract String getProjectNameDefault() throws ExceptionZZZ;
-
-	@Override
-	public String getProjectName() throws ExceptionZZZ{
-		return this.getProjectNameDefault();
-	}
-	
-	
-	//++++++++++++++++++++++++++++++
 	@Override
 	public String readProjectDirectory() throws ExceptionZZZ {
 		String sReturn = null;
@@ -179,7 +216,7 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 			
 			sReturn = objOpt.readValue("pd");
 			if(sReturn==null){
-				sReturn = this.getProjectDirectoryDefault();
+				sReturn = this.getRepoProjectNameDefault();
 			}
 		}//end main:		
 		return sReturn;
@@ -264,14 +301,14 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 			                                    //zcustom == Anwendungsspezifische Flags
 												//zlocal = Lokale Flags, die dann JSON aehnlich uebergeben werden, berücksichtigen KEINE Vererbungshierarchie
 		IKernelConfigHeaderLineZZZ objHeaderLine=null;
-		objHeaderLine= new KernelConfigHeaderLineZZZ("Argumente für: " + this.getProjectName());
+		objHeaderLine= new KernelConfigHeaderLineZZZ("Argumente für: " + this.getEclipseProjectName());
 		
 		IKernelConfigHelpLineZZZ objHelp=null;
 		objHelp = new KernelConfigHelpLineZZZ();
 		objHelp.setHeaderLine(objHeaderLine);
 		listaReturn.add(objHelp);
 		
-		objHeaderLine= new KernelConfigHeaderLineZZZ("Argumente aus: " + IConfigConstantZZZ.sPROJECT_NAME);				
+		objHeaderLine= new KernelConfigHeaderLineZZZ("Argumente aus: " + IConfigConstantZZZ.sECLIPSE_PROJECT_NAME);				
 		objHelp = new KernelConfigHelpLineZZZ("h","Hilfe","Zeige diese Hilfe der Argumente.");
 		objHelp.setHeaderLine(objHeaderLine);
 		listaReturn.add(objHelp);

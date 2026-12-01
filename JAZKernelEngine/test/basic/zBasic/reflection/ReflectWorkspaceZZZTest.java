@@ -1,5 +1,7 @@
 package basic.zBasic.reflection;
 
+import alternative.test.DummyTestObjectInOtherProjectZZZ;
+import basic.zBasic.DummyTestObjectZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.reflection.IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
@@ -327,8 +329,30 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
 	}
+	public void testComputeWorkspaceProjectPath_objectInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
+		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfigTest, objDummy, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    		   
+		    String sProjectPath = "Projekt_Kernel02_JAZDummy\\JAZDummy";
+		    String sValueExpected = sProjectPath+ FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\alternative\\test\\DummyTestObjectInOtherProjectZZZ.java";
+		    assertEquals(sValueExpected, sValue); 		    		    		
+		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceProjectPath_objectInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
 	
 	
+	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	public void testComputeWorkspaceProjectPathTotal_object() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
@@ -349,6 +373,32 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		}
 	}
 	
+	public void testComputeWorkspaceProjectPathTotal_objectInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
+		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotal(objConfigTest, objDummy, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		      
+		    String sProjectPath = "Projekt_Kernel02_JAZDummy\\JAZDummy";
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR +  sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\alternative\\test\\DummyTestObjectInOtherProjectZZZ.java";
+		    assertEquals(sValueExpected, sValue); 		    		    		
+		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceProjectPath_objectInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	
+	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	public void computeWorkspaceFilePath_object() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
@@ -358,35 +408,86 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    
-		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
-		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		    
+		    String sValueExpected = sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
 		    assertEquals(sValueExpected, sValue); 	
 		    		    		    
-		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePath()");
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePath_object()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
 	}
 	
-	public void computeWorkspacePath_object() {
+	
+	public void computeWorkspaceFilePath_objectInOtherProject() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspacePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
+		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, objDummy, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		    
-		    String sValueExpected = sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		   
+		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\alternative\\test\\DummyTestObjectInOtherProjectZZZ.java";
 		    assertEquals(sValueExpected, sValue); 	
-		    
-		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspacePath()");
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePath_objectInOtherProject()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
 	}
+	
+			
+	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	public void computeWorkspaceFilePathTotal_object() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPathTotal(objConfigTest);		    
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
+		    assertEquals(sValueExpected, sValue); 	
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePath_object()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	
+	public void computeWorkspaceFilePathTotal_objectInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
+		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objConfigTest, objDummy, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\alternative\\test\\DummyTestObjectInOtherProjectZZZ.java";
+		    assertEquals(sValueExpected, sValue); 	
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePath_objectInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	
 	
 	

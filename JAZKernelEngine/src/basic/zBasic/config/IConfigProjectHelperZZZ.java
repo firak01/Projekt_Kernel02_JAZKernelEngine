@@ -14,13 +14,13 @@ import basic.zBasic.ExceptionZZZ;
  */
 public interface IConfigProjectHelperZZZ extends IConfigProjectZZZ{
 	//... dito
-	public String getProjectPath() throws ExceptionZZZ;
-	public String computeProjectPath() throws ExceptionZZZ;
+	public String getRepoProjectPath() throws ExceptionZZZ;
+	public String computeRepoProjectPath() throws ExceptionZZZ;
 	
-	public String getProjectPathTotal() throws ExceptionZZZ;
-	public String computeProjectPathTotal() throws ExceptionZZZ;
+	public String getRepoProjectPathTotalRunning() throws ExceptionZZZ;
+	public String computeRepoProjectPathTotalRunning() throws ExceptionZZZ;
 	
-	public String getProjectCallingPath(); //um den Projektnamen auszurechen, braucht man den Pfad des aufrufenden Projekts. Dann kann man den reinen WorkspacePfad ausrechnen.
-	public void setProjectCallingPath(String sCallingProjectPath);
+	public String getProjectCallingPath() throws ExceptionZZZ; //um den Projektnamen auszurechen, braucht man den Pfad des aufrufenden Projekts. Dann kann man den reinen WorkspacePfad ausrechnen.
+	public void setProjectCallingPath(String sCallingProjectPath) throws ExceptionZZZ;
 
 }

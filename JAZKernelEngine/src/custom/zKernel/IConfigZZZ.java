@@ -1,7 +1,7 @@
 package custom.zKernel;
 
-import static basic.zKernel.IKernelConfigConstantZZZ.sPROJECT_NAME;
-import static basic.zKernel.IKernelConfigConstantZZZ.sPROJECT_DIRECTORY;
+import static basic.zKernel.IKernelConfigConstantZZZ.sECLIPSE_PROJECT_NAME;
+import static basic.zKernel.IKernelConfigConstantZZZ.sREPO_PROJECT_NAME;
 
 public interface IConfigZZZ {
 	//#################################################
