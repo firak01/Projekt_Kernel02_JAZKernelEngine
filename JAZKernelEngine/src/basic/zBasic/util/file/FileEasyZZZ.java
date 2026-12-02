@@ -432,7 +432,7 @@ public static File searchFileInWorkspace(IKernelConfigZZZ objConfig, String sDir
 		
 //	    String sWorkspaceProjekt = objConfig.getProjectPathTotal();
 //	    String sDirectoryTotal = FileEasyZZZ.joinFilePathNameForWorkspace(sWorkspaceProjekt, sDirectory);		
-	    String sDirectoryTotal = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, sDirectory);
+	    String sDirectoryTotal = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfig, sDirectory);
 	    
 	    //Da vorher schon ggfs. ein src-Verzeichnis hinzugefügt worden ist jetzt explizit keines mehr hinzufügen
 		String sFilePath = FileEasyZZZ.joinFilePathNameForUrl(sDirectoryTotal, sFileName);	
@@ -1935,7 +1935,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 				sDirectory = sFilePath;
 			}
 			
-			sReturn = FileEasyZZZ.joinFilePathName(sDirectory, sFileNameIn);
+			sReturn = FileEasyZZZ.joinFilePathName(sDirectory, sFileNameIn); //src voranstellen
 		
 		}//end main:
 		return sReturn;
@@ -1947,7 +1947,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @throws ExceptionZZZ 
 	 */
 	public static String joinFilePathName(String sFilePathIn, String sFileNameIn) throws ExceptionZZZ{
-		return joinFilePathName_(sFilePathIn, sFileNameIn, File.separatorChar, false, false, false, false);
+		return joinFilePathName_(sFilePathIn, sFileNameIn, File.separatorChar, false, false, false, false, true); //src voranstellen
 	}
 	
 	/** Joins any Filepath-String with the Filename. E.g. in the case the filepath has an backslash at the end
@@ -1956,11 +1956,23 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @throws ExceptionZZZ 
 	 */
 	public static String joinFilePathName(String sFilePathIn, String sFileNameIn, boolean bReturnAsRelativePath) throws ExceptionZZZ{
-		return joinFilePathName_(sFilePathIn, sFileNameIn, File.separatorChar, false, false, false, bReturnAsRelativePath);
+		return joinFilePathName_(sFilePathIn, sFileNameIn, File.separatorChar, false, false, false, bReturnAsRelativePath, true); //src voranstellen
+	}
+	
+	public static String joinFilePathName(String sFilePathIn, String sFileNameIn, boolean bReturnAsRelativePath, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{
+		return joinFilePathName_(sFilePathIn, sFileNameIn, File.separatorChar, false, false, false, bReturnAsRelativePath, bPrependWorkspaceSourceFolder); 
 	}
 	
 	public static String joinFilePathName(String sFilePathIn, String sFileNameIn, char cDirectorySeparator) throws ExceptionZZZ{
-		return joinFilePathName_(sFilePathIn, sFileNameIn, cDirectorySeparator, false, false, false, false);
+		return joinFilePathName_(sFilePathIn, sFileNameIn, cDirectorySeparator, false, false, false, false, true); //als absoluter Pfad, src voranstellen
+	}
+	
+	public static String joinFilePathName(String sFilePathIn, String sFileNameIn, char cDirectorySeparator, boolean bReturnAsRelativePath) throws ExceptionZZZ{
+		return joinFilePathName_(sFilePathIn, sFileNameIn, cDirectorySeparator, false, false, false, bReturnAsRelativePath, true); //ggfs. als relativ, src voranstellen
+	}
+		
+	public static String joinFilePathName(String sFilePathIn, String sFileNameIn, char cDirectorySeparator, boolean bReturnAsRelativePath, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{
+		return joinFilePathName_(sFilePathIn, sFileNameIn, cDirectorySeparator, false, false, false, bReturnAsRelativePath, bPrependWorkspaceSourceFolder); //ggfs. als relativ, src ggfs. voranstellen
 	}
 	
 	/** Es wird der lokale Root bei relativen Pfaden nicht vorangestellt.
@@ -1973,7 +1985,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @author Fritz Lindhauer, 05.02.2021, 08:45:42
 	 */
 	public static String joinFilePathNameForRemote(String sFilePathIn, String sFileNameIn) throws ExceptionZZZ{
-		return joinFilePathName_(sFilePathIn, sFileNameIn, File.separatorChar, true, false, false, false);
+		return joinFilePathName_(sFilePathIn, sFileNameIn, File.separatorChar, true, false, false, false, false);
 	}
 	
 	/** Es wird der lokale Root bei relativen Pfaden nicht vorangestellt.
@@ -1988,7 +2000,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @author Fritz Lindhauer, 05.02.2021, 08:47:01
 	 */
 	public static String joinFilePathNameForRemote(String sFilePathIn, String sFileNameIn, char cDirectorySeparator) throws ExceptionZZZ{
-		return joinFilePathName_(sFilePathIn, sFileNameIn, cDirectorySeparator, true, false, false, false);
+		return joinFilePathName_(sFilePathIn, sFileNameIn, cDirectorySeparator, true, false, false, false, false);
 	}
 	
 	/**Den Dateipfad so zusammensetzen wie er für ein Url gueltig ist.
@@ -2016,13 +2028,14 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @author Fritz Lindhauer, 23.05.2023, 20:53:42
 	 */
 	public static String joinFilePathNameForJar(String sFilePathIn, String sFileNameIn) throws ExceptionZZZ{		
-		String sReturn = joinFilePathName_(sFilePathIn, sFileNameIn, JarEasyZZZ.cDIRECTORY_SEPARATOR, false, true, false, false); //Ohne src voranzustellen
+		String sReturn = joinFilePathName_(sFilePathIn, sFileNameIn, JarEasyZZZ.cDIRECTORY_SEPARATOR, false, true, false, false, false); //Ohne src voranzustellen
 		sReturn = JarEasyUtilZZZ.toJarFilePath(sReturn); //Backslash in Slash umwandeln, etc.                    
 		return sReturn;
 	}
 	
 	/**Den Dateipfad so zusammensetzen dass immer der ermittelte ROOT-Pfad, also ggfs. src verwendet wird.
 	 * Slash in Backslash umwandeln, etc.
+	 * Es wird dann als Sourcefolder "src" noch vorangestellt
 	 * 
 	 * @param sFilePathIn
 	 * @param sFileNameIn
@@ -2031,13 +2044,14 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @author Fritz Lindhauer, 23.05.2023, 20:53:42
 	 */
 	public static String joinFilePathNameForWorkspace(String sFilePathIn, String sFileNameIn) throws ExceptionZZZ{		
-		String sReturn = joinFilePathName_(sFilePathIn, sFileNameIn, JarEasyZZZ.cDIRECTORY_SEPARATOR, false, false, true, false); //Ohne src voranzustellen
+		String sReturn = joinFilePathName_(sFilePathIn, sFileNameIn, JarEasyZZZ.cDIRECTORY_SEPARATOR, false, false, true, false, true); //mit src voranzustellen
 		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.                    
 		return sReturn;
 	}
 	
 	/**Den Dateipfad so zusammensetzen dass immer der ermittelte ROOT-Pfad, also ggfs. src verwendet wird.
 	 * Slash in Backslash umwandeln, etc.
+	 * Es wird dann als Sourcefolder "src" noch vorangestellt
 	 * 
 	 * @param sFilePathIn
 	 * @param sFileNameIn
@@ -2046,7 +2060,23 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @author Fritz Lindhauer, 23.05.2023, 20:53:42
 	 */
 	public static String joinFilePathNameForWorkspace(String sFilePathIn, String sFileNameIn, boolean bReturnAsRelativePath) throws ExceptionZZZ{		
-		String sReturn = joinFilePathName_(sFilePathIn, sFileNameIn, JarEasyZZZ.cDIRECTORY_SEPARATOR, false, false, true, true); //Ohne src voranzustellen
+		String sReturn = joinFilePathName_(sFilePathIn, sFileNameIn, JarEasyZZZ.cDIRECTORY_SEPARATOR, false, false, true, bReturnAsRelativePath, true); //mit src voranzustellen
+		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.                    
+		return sReturn;
+	}
+	
+	/**Den Dateipfad so zusammensetzen dass immer der ermittelte ROOT-Pfad, also ggfs. src verwendet wird.
+	 * Slash in Backslash umwandeln, etc.
+	 * Es wird dann als Sourcefolder "src" auf Wunsch vorangestellt
+	 * 
+	 * @param sFilePathIn
+	 * @param sFileNameIn
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 23.05.2023, 20:53:42
+	 */
+	public static String joinFilePathNameForWorkspace(String sFilePathIn, String sFileNameIn, boolean bReturnAsRelativePath, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{		
+		String sReturn = joinFilePathName_(sFilePathIn, sFileNameIn, JarEasyZZZ.cDIRECTORY_SEPARATOR, false, false, true, true, bPrependWorkspaceSourceFolder); //ggfs. src voranzustellen
 		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.                    
 		return sReturn;
 	}
@@ -2060,7 +2090,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 05.02.2021, 08:47:13
 	 */
-	private static String joinFilePathName_(String sFilePathIn, String sFileNameIn, char cDirectorySeparator, boolean bRemote, boolean bUrl, boolean bWorkspace, boolean bReturnAsRelativePath) throws ExceptionZZZ{
+	private static String joinFilePathName_(String sFilePathIn, String sFileNameIn, char cDirectorySeparator, boolean bRemote, boolean bUrl, boolean bWorkspace, boolean bReturnAsRelativePath, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{
 		String sReturn= "";//Merke: Es ist wichtig ob null oder Leerstring. Je nachdem würde eine andere Stelle des Classpath als Root verwendet.
 		main:{
 		String stemp;
@@ -2093,11 +2123,11 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 				 StringZZZ.endsWith(sFilePath, IFileEasyConstantsZZZ.sDIRECTORY_CONFIG_TRYOUTFOLDER) |
 				 StringZZZ.endsWith(sFilePath, IFileEasyConstantsZZZ.sDIRECTORY_CONFIG_SOURCEFOLDER))){
 				
-				sRoot = FileEasyZZZ.getFileRootPath();
-				sFilePath = FileEasyZZZ.joinFilePathName(sFilePath, sRoot, cDirectorySeparator);
+				sRoot = FileEasyZZZ.getFileRootPath(bPrependWorkspaceSourceFolder);
+				sFilePath = FileEasyZZZ.joinFilePathName(sFilePath, sRoot, cDirectorySeparator, bReturnAsRelativePath, bPrependWorkspaceSourceFolder);
 			}
 		} else{
-			 IFileEasyPathObjectZZZ objPath = FileEasyConstantConverterZZZ.convertFilePath(sFilePathIn,cDirectorySeparator, bReturnAsRelativePath);			 		 
+			 IFileEasyPathObjectZZZ objPath = FileEasyConstantConverterZZZ.convertFilePath(sFilePathIn,cDirectorySeparator, bReturnAsRelativePath, bPrependWorkspaceSourceFolder);			 		 
 			 sRoot = objPath.getRootAdditionalComputed();	
 			 if(bReturnAsRelativePath) { //auch wenn der relative Pfad zurueckgegeben wird, ist der PathTotal immer vollstaendiger.
 				 if(FileEasyZZZ.isPathRelative(objPath.getFilePathTotal())){
@@ -2740,7 +2770,7 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 			if(!objConfig.isInIDE()) break main;					    		    
 		
 			//Ziel ist z.B.: C:\1fgl\repo\EclipseOxygen_V01\Projekt_Kernel02_JAZLanguageMarkup\JAZLanguageMarkup\src\ZKernelConfig_HtmlTableHandler.ini			
-			String sFilePath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, sFile);		   
+			String sFilePath = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfig, sFile);		   
 			boolean bExists = FileEasyZZZ.existsInWorkspace(sFilePath);
 			if(bExists) {
 				objReturn = new File(sFilePath);
@@ -3061,12 +3091,28 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @return
 	 */
 	public static String getFileRootPath(){
+		return getFileRootPath_(true);
+	}
+	
+	/** Gibt für Workspace oder WebServer Anwendungen den korrekten Root-Pfad zurück.
+	 *  Ist allerdings nur ein relativer Pfad.
+	 * @return
+	 */
+	public static String getFileRootPath(boolean bPrependWorkspaceSourceFolder){
+		return getFileRootPath_(bPrependWorkspaceSourceFolder);
+	}
+	
+	private static String getFileRootPath_(boolean bPrependWorkspaceSourceFolder){
 		String sReturn = "";
 		main:{
 			if(isOnServer()){
 				sReturn = "";
 			}else{
-				sReturn = IFileEasyConstantsZZZ.sDIRECTORY_CONFIG_SOURCEFOLDER;
+				if(bPrependWorkspaceSourceFolder) {
+					sReturn = IFileEasyConstantsZZZ.sDIRECTORY_CONFIG_SOURCEFOLDER;
+				}else {
+					sReturn = "";
+				}
 			}
 		}//end main:
 		return sReturn;
@@ -3078,16 +3124,23 @@ public static String getNameWithChangedSuffixKeptEnd(String sFileName, String sS
 	 * @throws ExceptionZZZ 
 	 */
 	public static String getFileRootPathAbsolute() throws ExceptionZZZ {
+		return getFileRootPathAbsolute_(true);
+	}
+	
+	public static String getFileRootPathAbsolute(boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ {
+		return getFileRootPathAbsolute_(bPrependWorkspaceSourceFolder);
+	}
+	
+	private static String getFileRootPathAbsolute_(boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ {
 		String sReturn = "";
 		main:{
 			String sDirParent = FileEasyZZZ.computeDirectoryOfExecutionAsString();
 			String sDirRoot = FileEasyZZZ.getFileRootPath();
 			
-			sReturn = FileEasyZZZ.joinFilePathName(sDirParent, sDirRoot);	
+			sReturn = FileEasyZZZ.joinFilePathName(sDirParent, sDirRoot, false, bPrependWorkspaceSourceFolder );	
 		}//end main:
 		return sReturn;
 	}
-	
 	
 	//+++++++++++++++++++++++++++++++++++++++++++++
 	//+++++++++++++++++++++++++++++++++++++++++++++

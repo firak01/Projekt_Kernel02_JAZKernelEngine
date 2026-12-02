@@ -487,7 +487,124 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		}
 	}
 	
-	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	//#############################################################################		
+    //### Verzeichnis und Datei übergeben
+	//##############################################################################
+	public void computeWorkspaceFilePath_filePureInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py
+		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
+		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
+		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    
+		    String sDirectoryPathRelativ = "bat";
+		    String sFileName = "hello.bat";
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, sDirectoryPathRelativ, sFileName);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		   
+		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat"; //pure, d.h. ohne src Folder
+		    assertEquals(sValueExpected, sValue); 	
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePath_filePureInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	public void computeWorkspaceFilePathTotal_filePureInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py
+		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
+		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
+		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    
+		    String sDirectoryPathRelativ = "bat";
+		    String sFileName = "hello.bat";
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objConfigTest, sDirectoryPathRelativ, sFileName);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat";
+		    assertEquals(sValueExpected, sValue); 	
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePathTotal_filePureInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	public void computeWorkspaceFilePath_fileSourceFolderInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py
+		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
+		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
+		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    
+		    String sDirectoryPathRelativ = "bat";
+		    String sFileName = "hello.bat";
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, sDirectoryPathRelativ, sFileName, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.src);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		   
+		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
+		    assertEquals(sValueExpected, sValue); 	
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePath_fileSourceInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	public void computeWorkspaceFilePathTotal_fileSourceFolderInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py
+		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
+		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
+		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    
+		    String sDirectoryPathRelativ = "bat";
+		    String sFileName = "hello.bat";
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objConfigTest, sDirectoryPathRelativ, sFileName, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.src);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
+		    assertEquals(sValueExpected, sValue); 	
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePathTotal_fileSourceInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+
 	
 	
 	
