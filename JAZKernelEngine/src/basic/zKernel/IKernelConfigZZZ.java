@@ -1,19 +1,13 @@
 package basic.zKernel;
 
-import java.util.List;
-
 import basic.zBasic.ExceptionZZZ;
-import basic.zBasic.config.IConfigProjectHelperZZZ;
 import basic.zBasic.config.IConfigZZZ;
-import basic.zKernel.config.help.IKernelConfigHelpLineZZZ;
-import basic.zKernel.flag.IFlagZEnabledZZZ;
-import custom.zKernel.ILogLevelUserZZZ.LOGLEVEL;
 
 /** Interface, welches von KernelConfigZZZ etc. eingebunden wird, um die Default Werte festzulegen.
  * @author lindhauer
  *
  */
-public interface IKernelConfigZZZ extends IKernelConfigConstantZZZ, IConfigZZZ, IConfigProjectHelperZZZ{
+public interface IKernelConfigZZZ extends IKernelConfigConstantZZZ, IConfigZZZ{
 	
 	/**Falls Kein entsprechender Parameter in der Kommandozeile übergeben worden ist, so wird der hier definierte Wert verwendet für den Initialisierung des Kernels
 	* @return
@@ -21,6 +15,8 @@ public interface IKernelConfigZZZ extends IKernelConfigConstantZZZ, IConfigZZZ, 
 	* lindhauer; 25.07.2007 07:20:25
 	 * @throws ExceptionZZZ 
 	 */	
+	public boolean isOptionObjectLoaded() throws ExceptionZZZ;
+	
 	public String readApplicationKey() throws ExceptionZZZ;
 	public String getApplicationKeyDefault();
 	public String readSystemNumber() throws ExceptionZZZ;
@@ -43,12 +39,7 @@ public interface IKernelConfigZZZ extends IKernelConfigConstantZZZ, IConfigZZZ, 
 	//ergänzend zu IKernelLogLevelUserZZZ
 	public String readLogLevel() throws ExceptionZZZ;
 	public LOGLEVEL getLogLevelDefaultEnum() throws ExceptionZZZ;
-	
-	public boolean isOnServer() throws ExceptionZZZ;
-	public boolean isInJar() throws ExceptionZZZ;
-	public boolean isInIDE() throws ExceptionZZZ;
-	public boolean isOptionObjectLoaded() throws ExceptionZZZ;
-	
+
 	public boolean isApplicationKeyDefault(String sApplicationKey) throws ExceptionZZZ;
 	public boolean isSystemNumberDefault(String sSystemNumber) throws ExceptionZZZ;
 	public boolean isPatternStringDefault(String sValue) throws ExceptionZZZ;

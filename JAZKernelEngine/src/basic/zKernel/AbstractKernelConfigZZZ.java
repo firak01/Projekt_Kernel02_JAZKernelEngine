@@ -10,9 +10,9 @@ import com.google.gson.reflect.TypeToken;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IObjectWithExpressionZZZ;
-import basic.zBasic.LogZZZ;
 import basic.zBasic.config.AbstractConfigZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
+import basic.zBasic.reflection.workspace.IProjectZZZ;
 import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.abstractList.HashMapCaseInsensitiveZZZ;
@@ -36,10 +36,6 @@ import basic.zKernel.file.ini.IKernelJsonIniSolverZZZ;
 import basic.zKernel.file.ini.IKernelJsonMapIniSolverZZZ;
 import basic.zKernel.file.ini.IKernelZFormulaIniZZZ;
 import basic.zKernel.file.ini.IKernelZFormulaIni_PathZZZ;
-import custom.zKernel.ILogZZZ;
-import custom.zKernel.Log;
-import custom.zKernel.ILogLevelUserZZZ;
-import custom.zKernel.ILogLevelUserZZZ.LOGLEVEL;
 import custom.zKernel.file.ini.FileIniZZZ;
 
 /**Klasse wertet Kommandozeilenparamter aus, hinsichtlich der zu verwendenden Kernel-Konfiguration
@@ -72,7 +68,6 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 	protected IKernelConfigSectionEntryZZZ objEntry = null;
 	
 	protected ICryptZZZ objCrypt = null;
-	
 	
 	protected volatile LOGLEVEL enumLogLevel = null;
 		
@@ -280,48 +275,7 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 	}
 	
 	
-	/** Heuristische Lösung. 
-	 *  Funktioniert so im Vergleich "Webservice" vs. "Swing Standalone in Eclipse"
-	 * @return
-	 * @author lindhaueradmin, 07.11.2018, 07:26:27
-	 */
-	@Override
-	public boolean isOnServer() throws ExceptionZZZ{
-		boolean bReturn = false;
-		main:{
-			bReturn = FileEasyZZZ.isOnServer();
-		}
-		return bReturn;
-	}
-		
-		
-	/** Ist notwendig, da der Zugriff auf Ressource anders ist,  wenn die Applikation in einer .jar Datei liegt.
-	 * @return
-	 * @author lindhaueradmin, 07.11.2018, 07:26:27
-	 * @throws ExceptionZZZ 
-	 */
-	@Override
-	public boolean isInJar() throws ExceptionZZZ{
-		boolean bReturn = false;
-		main:{
-			bReturn = JarEasyUtilZZZ.isInJar(this.getClass());
-		}
-		return bReturn;
-	}
 	
-	/** Ist notwendig, da der Zugriff auf Ressource anders ist,  wenn die Applikation in einer .jar Datei liegt.
-	 * @return
-	 * @author lindhaueradmin, 07.11.2018, 07:26:27
-	 * @throws ExceptionZZZ 
-	 */
-	@Override
-	public boolean isInIDE() throws ExceptionZZZ{
-		boolean bReturn = false;
-		main:{
-			bReturn = FileEasyZZZ.isInIDE(this.getClass());
-		}
-		return bReturn;
-	}
 	
 	/**Intern wird ein GetOptZZZ-Objekt verwendet, um die Argumente auszuwerten.
 	 *  Hier wird das "isLoaded" - Flag dieses Objekts ausgewertet. 
@@ -496,64 +450,20 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 		this.objCrypt=objCrypt;
 	}
 		
-	
+	//### aus IEclipseProjectZZZ
 	@Override
 	public String getEclipseProjectNameDefault() throws ExceptionZZZ{
 		return IKernelConfigConstantZZZ.sECLIPSE_PROJECT_NAME;
 	}
 	
+	//### aus IRepoProjectZZZ
 	@Override
 	public String getRepoProjectNameDefault() throws ExceptionZZZ {
 		return IKernelConfigConstantZZZ.sREPO_PROJECT_NAME;
 	}
 	
-	//### Aus Interface IKernelConfigProjectHelperZZZ
-	@Override
-	public String getRepoProjectPath() throws ExceptionZZZ{
-		return this.computeRepoProjectPath();
-	}
-	@Override
-	public String computeRepoProjectPath() throws ExceptionZZZ {
-		return AbstractKernelConfigZZZ.computeRepoProjectPath(this.getEclipseProjectName(), this.getRepoProjectName());
-	}
 	
-	public static String computeRepoProjectPath(String sRepoProjektName, String sEclipseProjectName) throws ExceptionZZZ {
-		String sReturn = FileEasyZZZ.joinFilePathNameForUrl(sRepoProjektName, sEclipseProjectName);
-		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
-		return sReturn;
-	}
-	
-	@Override 
-	public String computeRepoProjectPathTotalRunning() throws ExceptionZZZ {
-		String sReturn = null;
-		String sWorkspacePath = ReflectWorkspaceZZZ.computeRepoProjectPathTotalRunning(); //Hole den aktuellen Pfad des gesamten "aktuellen" Projekts
-		
-		//Davon einen ggfs. vorhandenen Aufrufenden Projektpfad abziehen.
-		String sProjectCallingPath = this.getProjectCallingPath();
-		String sWorkspacePathPure = StringZZZ.leftback(sWorkspacePath, sProjectCallingPath);
-		if(StringZZZ.isEmpty(sWorkspacePathPure)) {
-			sWorkspacePathPure = sWorkspacePath;
-			sReturn = sWorkspacePathPure;
-		}else {
-			sWorkspacePathPure = StringZZZ.stripFileSeparators(sWorkspacePathPure);
-			
-			String sProjectPath = AbstractKernelConfigZZZ.computeRepoProjectPath(this.getEclipseProjectName(), this.getRepoProjectName());
-			
-			sReturn = FileEasyZZZ.joinFilePathNameForUrl(sWorkspacePathPure, sProjectPath);
-			sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
-		}
-		
-		return sReturn;
-	}
-	
-	@Override
-	public String getRepoProjectPathTotalRunning() throws ExceptionZZZ {
-		return this.computeRepoProjectPathTotalRunning();
-	}
-	
-	
-	
-	
+	//### aus IKernelConfigZZZ
 	@Override 
 	public String getLogFileName() throws ExceptionZZZ {
 		String sReturn = this.readLogFileName();

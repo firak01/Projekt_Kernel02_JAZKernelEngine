@@ -7,10 +7,14 @@ import java.util.List;
 import basic.zBasic.AbstractObjectWithFlagZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.LogZZZ;
+import basic.zBasic.reflection.workspace.IProjectZZZ;
+import basic.zBasic.reflection.workspace.ProjectZZZ;
 import basic.zBasic.reflection.workspace.ReflectLaunchArgumentZZZ;
 import basic.zBasic.util.datatype.enums.EnumUtilZZZ;
 import basic.zBasic.util.datatype.string.StringArrayZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
+import basic.zBasic.util.file.FileEasyZZZ;
+import basic.zBasic.util.file.jar.JarEasyUtilZZZ;
 import basic.zBasic.util.system.AbstractSystemZZZ;
 import basic.zBasic.util.system.IPrintLevelUserZZZ;
 import basic.zBasic.util.system.SystemSingletonZZZ;
@@ -34,10 +38,12 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	protected volatile ILogLevelUserZZZ.LOGLEVEL enumLogLevelOverall = null;
 	protected volatile IPrintLevelUserZZZ.PRINTLEVEL enumPrintLevelOverall = null;
 	
+	//IProjectUserZZZ
+	protected IProjectZZZ objProject = null;
+	
 	protected String sRepoProjectName=null; 
 	protected String sEclipseProjectName=null;
-	protected String sProjectCallingPathTotal = null;//Zum Ausrechnen des Pfads diese Projekts, wenn es aus einem anderen Projekt aus aufgerufen wird.
-	
+		
 	public AbstractConfigZZZ() throws ExceptionZZZ{
 		super();//20210403: Das direkte Setzen der Flags wird nun in ObjectZZZ komplett erledigt
 		AbstractConfigNew_(null);
@@ -138,7 +144,7 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	
 
 	
-	//### aus IConfigProjectZZZ
+	//### aus IRepoProjectZZZ
 	@Override
 	public abstract String getRepoProjectNameDefault() throws ExceptionZZZ;
 	
@@ -156,7 +162,38 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 		this.sRepoProjectName = sRepoProjectName;
 	}
 	
+	@Override
+	public String getRepoProjectPath() throws ExceptionZZZ {
+		return this.getProject().getRepoProjectPath();
+	}
+
+	@Override
+	public String computeRepoProjectPath() throws ExceptionZZZ {
+		return this.getProject().computeRepoProjectPath();
+	}
+
+	@Override
+	public String getRepoProjectPathTotalRunning() throws ExceptionZZZ {
+		return this.getProject().getRepoProjectPathTotalRunning();
+	}
+
+	@Override
+	public String computeRepoProjectPathTotalRunning() throws ExceptionZZZ {
+		return this.getProject().computeRepoProjectPathTotalRunning();
+	}
+	
+	@Override
+	public String getProjectCallingPath() throws ExceptionZZZ {
+		return this.getProject().getProjectCallingPath();
+	}
+	
+	@Override
+	public void setProjectCallingPath(String sCallingProjectPath) throws ExceptionZZZ {
+		this.getProject().setProjectCallingPath(sCallingProjectPath);
+	}
+	
 	//++++++++++++++++++++++++++++++++++++++
+    //### aus iEclipseProjectZZZ
 	@Override
 	public abstract String getEclipseProjectNameDefault() throws ExceptionZZZ;
 
@@ -174,20 +211,80 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
     	this.sEclipseProjectName = sEclipseProjectName;
     }
 	
-	 
-	 
-	//+++++++++++++++++++++++++++++++++++++++
+	
+	//### aus IProjectUserZZZ
 	@Override
-	public String getProjectCallingPath() throws ExceptionZZZ {
-		return this.sProjectCallingPathTotal;
+	public IProjectZZZ getProject() throws ExceptionZZZ {
+		if(this.objProject==null) {
+			this.objProject = new ProjectZZZ(this.getRepoProjectName(), this.getEclipseProjectName());
+		}
+		return this.objProject;
+	}
+	@Override
+	public void setProject(IProjectZZZ objProject) throws ExceptionZZZ {
+		this.objProject = objProject;
+	}
+	 
+	//### aus IProjectZZZ
+	 /** Heuristische Lösung. 
+	 *  Funktioniert so im Vergleich "Webservice" vs. "Swing Standalone in Eclipse"
+	 * @return
+	 * @author lindhaueradmin, 07.11.2018, 07:26:27
+	 */
+	@Override
+	public boolean isOnServer() throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{
+			bReturn = FileEasyZZZ.isOnServer();
+		}
+		return bReturn;
+	}
+		
+		
+	/** Ist notwendig, da der Zugriff auf Ressource anders ist,  wenn die Applikation in einer .jar Datei liegt.
+	 * @return
+	 * @author lindhaueradmin, 07.11.2018, 07:26:27
+	 * @throws ExceptionZZZ 
+	 */
+	@Override
+	public boolean isInJar() throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{
+			bReturn = JarEasyUtilZZZ.isInJar(this.getClass());
+		}
+		return bReturn;
 	}
 	
+	/** Ist notwendig, da der Zugriff auf Ressource anders ist,  wenn die Applikation in einer .jar Datei liegt.
+	 * @return
+	 * @author lindhaueradmin, 07.11.2018, 07:26:27
+	 * @throws ExceptionZZZ 
+	 */
 	@Override
-	public void setProjectCallingPath(String sCallingProjectPathTotal) throws ExceptionZZZ {
-		this.sProjectCallingPathTotal = sCallingProjectPathTotal;
+	public boolean isInIDE() throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{
+			bReturn = FileEasyZZZ.isInIDE(this.getClass());
+		}
+		return bReturn;
 	}
-
-	//++++++++++++++++++++++++++++++
+	 
+//	//+++++++++++++++++++++++++++++++++++++++
+//	//### aus IConfigProjectZZZ
+//	@Override
+//	public String getProjectCallingPath() throws ExceptionZZZ {
+//		return this.sProjectCallingPathTotal;
+//	}
+//	
+//	@Override
+//	public void setProjectCallingPath(String sCallingProjectPathTotal) throws ExceptionZZZ {
+//		this.sProjectCallingPathTotal = sCallingProjectPathTotal;
+//	}
+//
+//	//++++++++++++++++++++++++++++++
+	
+	
+	
 	
 	//### aus IConfigZZZ
 	@Override

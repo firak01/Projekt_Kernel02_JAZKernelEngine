@@ -1,6 +1,7 @@
 package custom.zKernel;
 
 import basic.zBasic.ExceptionZZZ;
+import basic.zBasic.reflection.workspace.IProjectZZZ;
 import basic.zBasic.util.crypt.code.ICryptZZZ;
 import basic.zKernel.AbstractKernelConfigZZZ;
 import basic.zKernel.file.ini.IKernelEncryptionIniSolverZZZ;
@@ -69,4 +70,5 @@ public class ConfigFGL extends AbstractKernelConfigZZZ{
 	public String getRepoProjectNameDefault() throws ExceptionZZZ {
 		return ConfigFGL.sPROJECT_DIRECTORY;
 	}
+	
 }

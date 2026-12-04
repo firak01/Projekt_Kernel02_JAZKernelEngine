@@ -1,12 +1,13 @@
 package basic.zBasic.reflection;
 
 import alternative.test.DummyTestObjectInOtherProjectZZZ;
-import basic.zBasic.DummyTestObjectZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
-import basic.zBasic.reflection.workspace.IReflectWorkspaceZZZ;
+import basic.zBasic.reflection.workspace.IEclipseProjectZZZ;
+import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
+import basic.zBasic.reflection.workspace.IProjectZZZ;
+import basic.zBasic.reflection.workspace.ProjectZZZ;
 import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
-import basic.zBasic.reflection.workspace.IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import basic.zKernel.KernelConfigZZZ;
 import junit.framework.TestCase;
@@ -137,7 +138,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeRepoFilePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    String sValue = ReflectWorkspaceZZZ.computeRepoFilePath(objConfigTest, this, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
@@ -319,7 +320,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfigTest, this, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
@@ -338,9 +339,9 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println(sLog);
 		    
 		    DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
-		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
-		    objConfigTest.setEclipseProjectName("JAZDummy");
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfigTest, objDummy, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject, objDummy, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    		   
@@ -361,7 +362,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotal(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotal(objConfigTest, this, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
@@ -382,9 +383,9 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println(sLog);
 		    
 		    DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
-		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
-		    objConfigTest.setEclipseProjectName("JAZDummy");
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotal(objConfigTest, objDummy, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotal(objProject, objDummy, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
@@ -407,7 +408,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, this, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
@@ -428,13 +429,13 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println(sLog);
 		    
 		    DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
-		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
-		    objConfigTest.setEclipseProjectName("JAZDummy");
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, objDummy, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, objDummy, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		   
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    		   
 		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\alternative\\test\\DummyTestObjectInOtherProjectZZZ.java";
 		    assertEquals(sValueExpected, sValue); 	
 		    		    		    
@@ -451,7 +452,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, this, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, this, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
@@ -473,13 +474,13 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println(sLog);
 		    
 		    DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
-		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
-		    objConfigTest.setEclipseProjectName("JAZDummy");
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objConfigTest, objDummy, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.test);
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		    
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProject, objDummy, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.test);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\alternative\\test\\DummyTestObjectInOtherProjectZZZ.java";
 		    assertEquals(sValueExpected, sValue); 	
@@ -502,16 +503,15 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
 		    
 		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
-		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
-		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
 		    
 		    String sDirectoryPathRelativ = "bat";
 		    String sFileName = "hello.bat";
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, sDirectoryPathRelativ, sFileName);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, sDirectoryPathRelativ, sFileName);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		   
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    		   
 		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat"; //pure, d.h. ohne src Folder
 		    assertEquals(sValueExpected, sValue); 	
 		    		    		    
@@ -530,16 +530,16 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
 		    
 		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
-		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
-		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		    
 		    
 		    String sDirectoryPathRelativ = "bat";
 		    String sFileName = "hello.bat";
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objConfigTest, sDirectoryPathRelativ, sFileName);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProject, sDirectoryPathRelativ, sFileName);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat";
 		    assertEquals(sValueExpected, sValue); 	
@@ -560,16 +560,15 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
 		    
 		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
-		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
-		    objConfigTest.setEclipseProjectName("JAZDummy");
-		    
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		     
 		    String sDirectoryPathRelativ = "bat";
 		    String sFileName = "hello.bat";
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objConfigTest, sDirectoryPathRelativ, sFileName, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.src);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, sDirectoryPathRelativ, sFileName, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.src);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		   
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    		   
 		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
 		    assertEquals(sValueExpected, sValue); 	
 		    		    		    
@@ -584,20 +583,17 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
 		    System.out.println(sLog);
 		    
-		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py
-		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
-		    
-		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
-		    objConfigTest.setRepoProjectName("Projekt_Kernel02_JAZDummy");
-		    objConfigTest.setEclipseProjectName("JAZDummy");
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py		   
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
 		    
 		    String sDirectoryPathRelativ = "bat";
 		    String sFileName = "hello.bat";
-		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objConfigTest, sDirectoryPathRelativ, sFileName, IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ.src);
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProject, sDirectoryPathRelativ, sFileName, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.src);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
+		    //String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
 		    assertEquals(sValueExpected, sValue); 	
