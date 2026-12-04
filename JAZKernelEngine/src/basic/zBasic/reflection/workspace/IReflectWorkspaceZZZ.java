@@ -1,4 +1,4 @@
-package basic.zBasic.reflection;
+package basic.zBasic.reflection.workspace;
 
 public interface IReflectWorkspaceZZZ {
 	public enum SOURCEFOLDERTYPEZZZ {

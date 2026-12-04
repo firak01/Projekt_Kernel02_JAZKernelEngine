@@ -4,7 +4,7 @@ import basic.zBasic.AbstractObjectReflectableZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IObjectReflectableImplementerZZZ;
 import basic.zBasic.IObjectZZZ;
-import basic.zBasic.reflection.ReflectCodeKernelZZZ;
+import basic.zBasic.reflection.code.ReflectCodeKernelZZZ;
 import basic.zBasic.util.counter.ICounterStrategyZZZ;
 
 /** Klasse, wird in den Testklassen aufgerufen.

@@ -1,4 +1,4 @@
-package basic.zBasic.reflection;
+package basic.zBasic.reflection.workspace;
 
 public class ReflectEnvironmentZZZ {
 	public static final String sJAVA4 = "1.4";

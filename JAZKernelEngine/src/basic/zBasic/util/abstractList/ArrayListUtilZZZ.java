@@ -13,8 +13,8 @@ import java.util.zip.ZipEntry;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IConstantZZZ;
-import basic.zBasic.reflection.ReflectClassZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectClassZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.abstractEnum.IEnumSetMappedStatusLocalZZZ;
 import basic.zBasic.util.abstractEnum.IEnumSetMappedZZZ;
 import basic.zBasic.util.datatype.enums.EnumSetMappedUtilZZZ;

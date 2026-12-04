@@ -2,8 +2,8 @@ package basic.zBasic.util.counter;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.AbstractObjectWithFlagZZZ;
-import basic.zBasic.reflection.ReflectCodeKernelZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectCodeKernelZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.abstractEnum.EnumSetFactoryZZZ;
 import basic.zBasic.util.abstractEnum.IEnumSetFactoryZZZ;
 import basic.zKernel.IKernelZZZ;

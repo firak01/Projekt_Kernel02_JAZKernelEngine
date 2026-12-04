@@ -1,7 +1,9 @@
-package basic.zBasic.reflection;
+package basic.zBasic.reflection.workspace;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IConstantZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
+import basic.zBasic.reflection.workspace.IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import basic.zKernel.AbstractKernelLogZZZ;

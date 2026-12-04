@@ -5,7 +5,7 @@ import java.io.PrintWriter;
 import java.io.Serializable;
 import java.util.StringTokenizer;
 
-import basic.zBasic.reflection.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 
 /** This class handles every exception in the Z-Kernel-Framework.
  * TODO Mapping-Methode, in der aus einem ErrorCode der zugeh�rige Fehelrtext geholt wird. Dieser Fehlertext wird dann vor der �bergebenen Meldung gesetzt.

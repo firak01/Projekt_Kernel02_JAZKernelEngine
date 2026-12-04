@@ -1,4 +1,4 @@
-package basic.zBasic.reflection;
+package basic.zBasic.reflection.code;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;

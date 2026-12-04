@@ -1,8 +1,8 @@
 package basic.zBasic.reflection;
 
 import basic.zBasic.ExceptionZZZ;
-import basic.zBasic.reflection.IReflectCodeZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.IReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import junit.framework.TestCase;
 

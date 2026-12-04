@@ -2,8 +2,8 @@ package basic.zKernel.file.ini;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IObjectWithExpressionZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
-import basic.zBasic.reflection.ReflectUtilZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectUtilZZZ;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.abstractList.HashMapCaseInsensitiveZZZ;
 import basic.zBasic.util.abstractList.Vector3ZZZ;

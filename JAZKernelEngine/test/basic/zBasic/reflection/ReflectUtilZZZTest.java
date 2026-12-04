@@ -3,7 +3,7 @@ package basic.zBasic.reflection;
 import java.lang.reflect.Method;
 
 import basic.zBasic.ExceptionZZZ;
-import basic.zBasic.reflection.ReflectUtilZZZ;
+import basic.zBasic.reflection.code.ReflectUtilZZZ;
 import basic.zBasic.util.machine.EnvironmentZZZ;
 import junit.framework.TestCase;
 

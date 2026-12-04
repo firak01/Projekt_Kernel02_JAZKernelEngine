@@ -1,4 +1,4 @@
-package basic.zBasic.reflection;
+package basic.zBasic.reflection.code;
 
 public interface IReflectCodeZZZ{
 	public static  final int iPOSITION_STACKTRACE_CURRENT = 1;//+1 in der Ermittlung der StacktracePosition (ausgehend von der ...getPositionCurrent... - Methode

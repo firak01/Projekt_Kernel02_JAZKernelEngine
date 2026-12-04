@@ -7,7 +7,7 @@ import basic.zBasic.DummyTestObjecWithDefaultValuesZZZ;
 import basic.zBasic.DummyTestObjectZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IDummyTestObjectZZZ;
-import basic.zBasic.reflection.ReflectClassZZZ;
+import basic.zBasic.reflection.code.ReflectClassZZZ;
 import basic.zBasic.util.abstractList.ArrayListUtilZZZ;
 import basic.zBasic.util.machine.EnvironmentZZZ;
 import junit.framework.TestCase;

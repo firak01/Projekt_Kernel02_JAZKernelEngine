@@ -11,7 +11,7 @@ import basic.zBasic.IObjectWithStatusEnabledZZZ;
 import basic.zBasic.AbstractObjectWithFlagOnStatusLocalListeningZZZ;
 import basic.zBasic.AbstractObjectWithFlagZZZ;
 import basic.zBasic.component.AbstractProgramWithFlagOnStatusLocalListeningZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.abstractEnum.IEnumSetMappedStatusLocalZZZ;
 import basic.zBasic.util.abstractEnum.IEnumSetMappedZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;

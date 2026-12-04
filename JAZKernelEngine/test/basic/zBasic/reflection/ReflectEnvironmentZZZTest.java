@@ -12,8 +12,8 @@ import basic.javagently.Stream;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.AbstractObjectWithFlagZZZ;
 import basic.zBasic.DummyTestObjectWithFlagZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
-import basic.zBasic.reflection.ReflectEnvironmentZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
+import basic.zBasic.reflection.workspace.ReflectEnvironmentZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import basic.zBasic.util.file.txt.parser.FileTextParserZZZ;
 

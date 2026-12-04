@@ -5,7 +5,7 @@ import java.lang.reflect.Modifier;
 import java.security.PrivilegedAction;
 import java.util.ArrayList;
 
-import basic.zBasic.reflection.ReflectClassZZZ;
+import basic.zBasic.reflection.code.ReflectClassZZZ;
 
 /* Beispiel f�r eine Klasse, die in einem priveligierten Teil eine andere Klasse aufruft. Ziel soll es sein die Anspr�che der java.policy Datei zu erf�llten. 
  *  Wichtig: Damit das funktioniert muss es �berhaupt eine java.policy Datei geben. Sie kann vom Inhalt auch leer sein.*/ 

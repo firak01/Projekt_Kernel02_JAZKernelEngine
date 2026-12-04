@@ -1,4 +1,4 @@
-package basic.zBasic.reflection;
+package basic.zBasic.reflection.code;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -16,6 +16,7 @@ import java.util.regex.Pattern;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IConstantZZZ;
+import basic.zBasic.reflection.workspace.ReflectEnvironmentZZZ;
 import basic.zBasic.util.abstractList.ArrayListUtilZZZ;
 import basic.zBasic.util.datatype.longs.LongZZZ;
 import basic.zBasic.util.datatype.string.StringArrayZZZ;

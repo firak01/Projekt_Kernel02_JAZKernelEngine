@@ -5,8 +5,8 @@ import java.util.GregorianCalendar;
 
 import basic.zBasic.DummyTestObjectWithFlagZZZ;
 import basic.zBasic.ExceptionZZZ;
-import basic.zBasic.reflection.ReflectCodeKernelZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectCodeKernelZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.datatype.longs.LongZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.string.formater.IStringFormatZZZ;

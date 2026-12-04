@@ -2,8 +2,8 @@ package basic.zBasic.reflection;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IObjectReflectableZZZ;
-import basic.zBasic.reflection.ReflectCodeKernelZZZ;
-import basic.zBasic.reflection.ReflectCodeZZZ;
+import basic.zBasic.reflection.code.ReflectCodeKernelZZZ;
+import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import junit.framework.TestCase;
 
 /**
