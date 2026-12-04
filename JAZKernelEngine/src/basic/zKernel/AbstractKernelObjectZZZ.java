@@ -20,6 +20,7 @@ import basic.zBasic.IExpressionEnabledZZZ;
 import basic.zBasic.IObjectWithExpressionZZZ;
 import basic.zBasic.IResourceHandlingObjectZZZ;
 import basic.zBasic.formula.ZFormulaIniLineZZZ;
+import basic.zBasic.reflection.IReflectWorkspaceZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.reflection.ReflectCodeZZZ;
 import basic.zBasic.reflection.ReflectWorkspaceZZZ;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
@@ -7309,7 +7310,7 @@ MeinTestParameter=blablaErgebnis
 						if(objConfig!=null) {
 							//Workaround. Man kann nun objConfig - Pfad versuchen zu nehmen							
 							//Das Ziel, z.B. in einem anderen Projektordner: C:\1fgl\repo\EclipseOxygen_V01\Projekt_Kernel02_JAZLanguageMarkup\JAZLanguageMarkup\src\ZKernelConfig_HtmlTableHandler.ini
-							sFilePath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, sFileConfig);
+							sFilePath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objConfig, sFileConfig, SOURCEFOLDERTYPEZZZ.src);
 							System.out.println("Ueberschreibe Verzeichnis, nehme Pfad in anderem Projektordnder: '" + sFilePath + "'");							
 							bExists = FileEasyZZZ.exists(sFilePath);
 							if(bExists) {
