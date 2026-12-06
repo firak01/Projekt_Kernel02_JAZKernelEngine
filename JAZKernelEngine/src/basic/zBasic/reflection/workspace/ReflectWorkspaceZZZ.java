@@ -450,6 +450,28 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		return sReturn;
 	}
 	
+	//##############################
+	/** Entspricht FileEasyZZZ.computeDirectoryOfExecution...
+	 *  Abzüglich des Repository Pfads.
+	 *
+	 * z.B.:
+	 * aus 'C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine'
+	 * wird dann:
+	 *      Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine
+	 * 
+	 * @return
+	 * @throws ExceptionZZZ
+	 */
+	public static String computeWorkspaceProjectPathTotalRunning() throws ExceptionZZZ {
+		String sReturn = null;
+			
+			//siehe auch
+			String sDirectoryOfExecution = ReflectWorkspaceZZZ.computeRepoProjectPathTotalRunning();
+			sReturn = sDirectoryOfExecution;
+			
+		return sReturn;
+	}
+	
 
 	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace.
 	 *  Das wird aus einer KernelKonfiguration geholt.
@@ -574,7 +596,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			}
 		    
 		    //das baut src vor dem Pfad, 
-		    String sWorkspaceProjectPath = FileEasyZZZ.joinFilePathNameForWorkspace(sWorkspacePath, sDirectory, true, false);  //relativ, ohne src vor dem Pfad
+		    String sWorkspaceProjectPath = FileEasyZZZ.joinFilePathNameForWorkspace(sWorkspacePath, sDirectory, true, null);  //relativ, ohne src vor dem Pfad
 		    //String sWorkspaceProjectPath = FileEasyZZZ.joinFilePathName(sWorkspacePath, sDirectory, true, false); //relativ, MIT src vor dem Pfad
 		    sReturn = sWorkspaceProjectPath;
 		}//end main:
@@ -776,7 +798,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		String sReturn = null;	
 		main:{
 		    String sWorkspaceProjectPath = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, sDirectory);
-		    String sFilepathTotal = FileEasyZZZ.joinFilePathName(sWorkspaceProjectPath, sFilename, true, false); //relativ, ohne src voranstellen
+		    String sFilepathTotal = FileEasyZZZ.joinFilePathName(sWorkspaceProjectPath, sFilename, true, null); //relativ, ohne src voranstellen
 		    sReturn = sFilepathTotal;		    
 		}//end main:
 		return sReturn;
@@ -826,7 +848,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		String sReturn = null;	
 		main:{
 		    String sWorkspaceProjectPath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject, sDirectory, enumSourceFolder);
-		    String sFilepathTotal = FileEasyZZZ.joinFilePathName(sWorkspaceProjectPath, sFilename, true, false); //relativ, ohne src vorweg
+		    String sFilepathTotal = FileEasyZZZ.joinFilePathName(sWorkspaceProjectPath, sFilename, true, null); //relativ, ohne src vorweg
 		    sReturn = sFilepathTotal;		    
 		}//end main:
 		return sReturn;
@@ -1035,7 +1057,67 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		return sReturn;
 	}
 	
+	//###############################################################
+	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace, hier als Route mit dem Verweis auf Elternverzeichnisse: \..
+	 *  Das wird aus einer KernelKonfiguration geholt.
+	 *  
+	 *  Merke: Java selbst hat keine Idee von einem Workspace;
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
+	 */
+	public static String computeWorkspaceFileRoute(IProjectZZZ objProject, String sDirectory, String sFileNameIn, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+		String sReturn = null;	
+		main:{			
+		    String sProjectPyzPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
+		    
+		    String sDirectoryPyzSourceFolder = enumSourceFolder.name();
+		    String sDirectoryPyzPathRelativ = sDirectory;
+		    String sFileName = sFileNameIn;
+		    		    
+		    int iProjectPyzPathDepth = ReflectWorkspaceZZZ.computeRepoProjectPathDepth(objProject);
+		    String sRouteToRepo = StringZZZ.repeat(FileEasyZZZ.sDIRECTORY_SEPARATOR + FileEasyZZZ.sDIRECTORY_PARENT,iProjectPyzPathDepth);
+		    String sFileRoute = sRouteToRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPyzPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectoryPyzSourceFolder + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectoryPyzPathRelativ + FileEasyZZZ.sDIRECTORY_SEPARATOR + sFileName;
+		    System.out.println("sFileRoute='" + sFileRoute + "'");
+			
+			
+			sReturn = sFileRoute;
+		}//end main:
+		return sReturn;
+	}
 	
+	/** Der Pfad eines ZKernel-Projekts im Eclipse-Workspace, hier als Route mit dem Verweis auf Elternverzeichnisse: \..
+	 *  Das wird aus einer KernelKonfiguration geholt.
+	 *  
+	 *  Merke: Java selbst hat keine Idee von einem Workspace;
+	 * @return
+	 * @throws ExceptionZZZ
+	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
+	 */
+	public static String computeWorkspaceFileRouteTotal(IProjectZZZ objProject, String sDirectory, String sFileNameIn, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+		String sReturn = null;	
+		main:{			
+		    String sProjectPyzPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
+		    
+		    String sDirectoryPyzSourceFolder = enumSourceFolder.name();
+		    String sDirectoryPyzPathRelativ = sDirectory;
+		    String sFileName = sFileNameIn;
+		    
+		    String sFileRoute = ReflectWorkspaceZZZ.computeWorkspaceFileRoute(objProject, sDirectory, sFileNameIn, enumSourceFolder);
+		    
+		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotalRunning();
+//		    int iProjectPyzPathDepth = ReflectWorkspaceZZZ.computeRepoProjectPathDepth(objProject);
+//		    String sRouteToRepo = StringZZZ.repeat(FileEasyZZZ.sDIRECTORY_SEPARATOR + FileEasyZZZ.sDIRECTORY_PARENT,iProjectPyzPathDepth);
+//		    sFilePathTotal = sFilePathTotal + sRouteToRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPyzPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectoryPyzSourceFolder + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectoryPyzPathRelativ + FileEasyZZZ.sDIRECTORY_SEPARATOR + sFileName;
+//		    System.out.println("sFilePathTotal='" + sFilePathTotal + "'");
+//			
+		    String sFileRouteTotal = sFilePathTotal + sFileRoute;
+			sReturn = sFileRouteTotal;
+		}//end main:
+		return sReturn;
+	}
+	
+	//################################################################
 	/**
 	 * Den verwendeten absoluten Dateipfad für die Klasse eines Objekts,
 	 * innerhalb eines Workspace - Repository

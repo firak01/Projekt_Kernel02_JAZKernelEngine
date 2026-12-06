@@ -8,6 +8,7 @@ import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.reflection.workspace.IProjectZZZ;
 import basic.zBasic.reflection.workspace.ProjectZZZ;
 import basic.zBasic.reflection.workspace.ReflectWorkspaceZZZ;
+import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import basic.zKernel.KernelConfigZZZ;
 import junit.framework.TestCase;
@@ -604,7 +605,120 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		}
 	}
 
+	//++++++++++++++++++++++++++++++++++++++++++++++
+	public void computeWorkspaceFilePathTotal_fileExistsInOtherProject() {
+		//Hole den Pfad und prüfe, ob die Datei tatsächlich dort ist.
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py		   
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		    
+		    String sDirectoryPathRelativ = "bat";
+		    String sFileName = "hello.bat";
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProject, sDirectoryPathRelativ, sFileName, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.src);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		    boolean bExists = FileEasyZZZ.exists(sValue);
+		    assertTrue("Datei hello.bat existiert nicht hier '" + sValue + "'", bExists);
+		   
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFilePathTotal_fileExistsInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
 	
+	//#####################################
+	public void computeWorkspaceFileRoute_fileSourceFolderInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py
+		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		     
+		    String sDirectoryPathRelativ = "bat";
+		    String sFileName = "hello.bat";
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFileRoute(objProject, sDirectoryPathRelativ, sFileName, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.src);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);	
+		    String sRoute = "\\..\\..";
+		    String sValueExpected = sRoute + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
+		    assertEquals(sValueExpected, sValue); 	
+		   		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFileRoute_fileSourceInOtherProject()");
+		    		    		    
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	
+	//++++++++++++++++++++++++++++
+	public void computeWorkspaceFileRouteTotal_fileSourceFolderInOtherProject() {
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py
+		    //DummyTestObjectInOtherProjectZZZ objDummy = new DummyTestObjectInOtherProjectZZZ();
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZDummy\JAZDummy\src\bat\hello.bat
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		     
+		    String sDirectoryPathRelativ = "bat";
+		    String sFileName = "hello.bat";
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFileRouteTotal(objProject, sDirectoryPathRelativ, sFileName, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.src);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		  
+		    String sProjectPath = "Projekt_Kernel02_JAZDummy\\JAZDummy";
+		    String sProjectPathStart = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
+		    String sRoute = "\\..\\..";
+		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();			    
+		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPathStart + sRoute + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
+		    assertEquals(sValueExpected, sValue); 	
+		   		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFileRouteTotal_fileSourceInOtherProject()");
+		    		    		    
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
+	
+	//+++++++++++++++++++++++++++++++++++++++++++++++
+	public void computeWorkspaceFileRouteTotal_fileExistsInOtherProject() {
+		//Hole den Pfad und prüfe, ob die Datei tatsächlich dort ist.
+		try{
+			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";			
+		    System.out.println(sLog);
+		    
+		    //C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Project_PYZKernelEngine\PYZKernelEngine\tryout\pyz\hello.py		   
+		    IProjectZZZ objProject = new ProjectZZZ("Projekt_Kernel02_JAZDummy", "JAZDummy");
+		     
+		    String sDirectoryPathRelativ = "bat";
+		    String sFileName = "hello.bat";
+		    String sValue = ReflectWorkspaceZZZ.computeWorkspaceFileRouteTotal(objProject, sDirectoryPathRelativ, sFileName, IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ.src);
+		    System.out.println("sValue='" + sValue + "'");
+		    assertNotNull(sValue);
+		    
+		    boolean bExists = FileEasyZZZ.exists(sValue);
+		    assertTrue("Datei hello.bat existiert nicht hier '" + sValue + "'", bExists);
+		   
+		    		    		    
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeWorkspaceFileRouteTotal_fileExistsInOtherProject()");
+		}catch(ExceptionZZZ ez){
+			fail("An exception happend testing: " + ez.getDetailAllLast());
+		}
+	}
 	
 	
 }//END Class

@@ -3,6 +3,7 @@ package basic.zBasic.util.file;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.ObjectZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
+import basic.zBasic.reflection.workspace.IEclipseProjectZZZ.SOURCEFOLDERTYPEZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.datatype.xml.XmlUtilZZZ;
 import basic.zKernel.file.ini.KernelZFormulaIni_EmptyZZZ;
@@ -12,39 +13,39 @@ import custom.zKernel.Log;
 public class FileEasyConstantConverterZZZ implements IFileEasyConstantsZZZ {
 	public static IFileEasyPathObjectZZZ convertFilePath(String sFilePathIn) throws ExceptionZZZ {
 		if(FileEasyZZZ.isPathRelative(sFilePathIn)) {
-			return convertFilePathToRelative_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, true);
+			return convertFilePathToRelative_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, SOURCEFOLDERTYPEZZZ.src);
 		}else {
-			return convertFilePathToAbsolute_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, true);
+			return convertFilePathToAbsolute_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, SOURCEFOLDERTYPEZZZ.src);
 		}
 	}
 	public static IFileEasyPathObjectZZZ convertFilePath(String sFilePathIn, char cDirectorySeparator) throws ExceptionZZZ {
 		if(FileEasyZZZ.isPathRelative(sFilePathIn)) {
-			return convertFilePathToRelative_(sFilePathIn,cDirectorySeparator, true);
+			return convertFilePathToRelative_(sFilePathIn,cDirectorySeparator, SOURCEFOLDERTYPEZZZ.src);
 		}else {
-			return convertFilePathToAbsolute_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, true);
+			return convertFilePathToAbsolute_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, SOURCEFOLDERTYPEZZZ.src);
 		}
 	}	
 	public static IFileEasyPathObjectZZZ convertFilePath(String sFilePathIn,boolean bReturnAsRelativePath) throws ExceptionZZZ {
 		if(bReturnAsRelativePath) {
-			return convertFilePathToRelative_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, true);
+			return convertFilePathToRelative_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, SOURCEFOLDERTYPEZZZ.src);
 		}else {
-			return convertFilePathToAbsolute_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, true);
+			return convertFilePathToAbsolute_(sFilePathIn,IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, SOURCEFOLDERTYPEZZZ.src);
 		}
 	}
 	
 	public static IFileEasyPathObjectZZZ convertFilePath(String sFilePathIn, char cDirectorySeparator, boolean bReturnAsRelativePath) throws ExceptionZZZ {
 		if(bReturnAsRelativePath) {
-			return convertFilePathToRelative_(sFilePathIn, cDirectorySeparator, true);
+			return convertFilePathToRelative_(sFilePathIn, cDirectorySeparator, SOURCEFOLDERTYPEZZZ.src);
 		}else {
-			return convertFilePathToAbsolute_(sFilePathIn, cDirectorySeparator, true);
+			return convertFilePathToAbsolute_(sFilePathIn, cDirectorySeparator, SOURCEFOLDERTYPEZZZ.src);
 		}
 	}
 	
-	public static IFileEasyPathObjectZZZ convertFilePath(String sFilePathIn, char cDirectorySeparator, boolean bReturnAsRelativePath, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ {
+	public static IFileEasyPathObjectZZZ convertFilePath(String sFilePathIn, char cDirectorySeparator, boolean bReturnAsRelativePath, SOURCEFOLDERTYPEZZZ enumSourceFolderType) throws ExceptionZZZ {
 		if(bReturnAsRelativePath) {
-			return convertFilePathToRelative_(sFilePathIn, cDirectorySeparator, bPrependWorkspaceSourceFolder);
+			return convertFilePathToRelative_(sFilePathIn, cDirectorySeparator, enumSourceFolderType);
 		}else {
-			return convertFilePathToAbsolute_(sFilePathIn, cDirectorySeparator, bPrependWorkspaceSourceFolder);
+			return convertFilePathToAbsolute_(sFilePathIn, cDirectorySeparator, enumSourceFolderType);
 		}
 	}
 	
@@ -52,20 +53,20 @@ public class FileEasyConstantConverterZZZ implements IFileEasyConstantsZZZ {
 	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	
 	public static IFileEasyPathObjectZZZ convertFilePathToAbsolute(String sFilePathIn) throws ExceptionZZZ {
-		return convertFilePathToAbsolute_(sFilePathIn, IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, true);		
+		return convertFilePathToAbsolute_(sFilePathIn, IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, SOURCEFOLDERTYPEZZZ.src);		
 	}
-	public static IFileEasyPathObjectZZZ convertFilePathToAbsolute(String sFilePathIn, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ {
-		return convertFilePathToAbsolute_(sFilePathIn, IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, bPrependWorkspaceSourceFolder);		
+	public static IFileEasyPathObjectZZZ convertFilePathToAbsolute(String sFilePathIn, SOURCEFOLDERTYPEZZZ enumSourceFolderType) throws ExceptionZZZ {
+		return convertFilePathToAbsolute_(sFilePathIn, IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, enumSourceFolderType);		
 	}
 	
 	public static IFileEasyPathObjectZZZ convertFilePathToAbsolute(String sFilePathIn, char cDirectorySeparator) throws ExceptionZZZ{
-		return convertFilePathToAbsolute_(sFilePathIn, cDirectorySeparator, true);
+		return convertFilePathToAbsolute_(sFilePathIn, cDirectorySeparator, SOURCEFOLDERTYPEZZZ.src);
 	}
-	public static IFileEasyPathObjectZZZ convertFilePathToAbsolute(String sFilePathIn, char cDirectorySeparator,  boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{
-		return convertFilePathToAbsolute_(sFilePathIn, cDirectorySeparator, bPrependWorkspaceSourceFolder);
+	public static IFileEasyPathObjectZZZ convertFilePathToAbsolute(String sFilePathIn, char cDirectorySeparator,  SOURCEFOLDERTYPEZZZ enumSourceFolderType) throws ExceptionZZZ{
+		return convertFilePathToAbsolute_(sFilePathIn, cDirectorySeparator, enumSourceFolderType);
 	}
 	
-	private static IFileEasyPathObjectZZZ convertFilePathToAbsolute_(String sFilePathIn, char cDirectorySeparator, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{
+	private static IFileEasyPathObjectZZZ convertFilePathToAbsolute_(String sFilePathIn, char cDirectorySeparator, SOURCEFOLDERTYPEZZZ enumSourceFolderType) throws ExceptionZZZ{
 		IFileEasyPathObjectZZZ objReturn = new FileEasyPathObjectZZZ(sFilePathIn);
 		String sLog=null;
 		
@@ -157,7 +158,7 @@ public class FileEasyConstantConverterZZZ implements IFileEasyConstantsZZZ {
 							}	
 						}	
 					}else {
-						sReturnRoot = FileEasyZZZ.getFileRootPath(bPrependWorkspaceSourceFolder);
+						sReturnRoot = FileEasyZZZ.getFileRootPath(enumSourceFolderType);
 						sLog="sReturnRoot='"+sReturnRoot+"'";
 						Log.printlnDateWithPosition(FileEasyConstantConverterZZZ.class, sLog);
 						
@@ -198,22 +199,22 @@ public class FileEasyConstantConverterZZZ implements IFileEasyConstantsZZZ {
 	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	
 	public static IFileEasyPathObjectZZZ convertFilePathToRelative(String sFilePathIn) throws ExceptionZZZ{
-		return convertFilePathToRelative_(sFilePathIn, IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, true);
+		return convertFilePathToRelative_(sFilePathIn, IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, SOURCEFOLDERTYPEZZZ.src);
 	
 	}
-	public static IFileEasyPathObjectZZZ convertFilePathToRelative(String sFilePathIn, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{
-		return convertFilePathToRelative_(sFilePathIn, IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, bPrependWorkspaceSourceFolder);
+	public static IFileEasyPathObjectZZZ convertFilePathToRelative(String sFilePathIn, SOURCEFOLDERTYPEZZZ enumSourceFolderType) throws ExceptionZZZ{
+		return convertFilePathToRelative_(sFilePathIn, IFileEasyConstantsZZZ.cDIRECTORY_SEPARATOR, enumSourceFolderType);
 	
 	}
 	
 	public static IFileEasyPathObjectZZZ convertFilePathToRelative(String sFilePathIn, char cDirectorySeparator) throws ExceptionZZZ{
-		return convertFilePathToRelative_(sFilePathIn, cDirectorySeparator, true);
+		return convertFilePathToRelative_(sFilePathIn, cDirectorySeparator, SOURCEFOLDERTYPEZZZ.src);
 	}
-	public static IFileEasyPathObjectZZZ convertFilePathToRelative(String sFilePathIn, char cDirectorySeparator, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{
-		return convertFilePathToRelative_(sFilePathIn, cDirectorySeparator, bPrependWorkspaceSourceFolder);
+	public static IFileEasyPathObjectZZZ convertFilePathToRelative(String sFilePathIn, char cDirectorySeparator, SOURCEFOLDERTYPEZZZ enumSourceFolderType) throws ExceptionZZZ{
+		return convertFilePathToRelative_(sFilePathIn, cDirectorySeparator, enumSourceFolderType);
 	}
 	
-	private static IFileEasyPathObjectZZZ convertFilePathToRelative_(String sFilePathIn, char cDirectorySeparator, boolean bPrependWorkspaceSourceFolder) throws ExceptionZZZ{
+	private static IFileEasyPathObjectZZZ convertFilePathToRelative_(String sFilePathIn, char cDirectorySeparator, SOURCEFOLDERTYPEZZZ enumSourceFolderType) throws ExceptionZZZ{
 		IFileEasyPathObjectZZZ objReturn = new FileEasyPathObjectZZZ(sFilePathIn);
 		
 		//ggfs. ueberfluessige Slashes, etc. entfernen
@@ -303,7 +304,7 @@ public class FileEasyConstantConverterZZZ implements IFileEasyConstantsZZZ {
 							}	
 						}//end if FileEasyZZZ.isOnServer()
 					}else {
-						sReturnRoot = FileEasyZZZ.getFileRootPath(bPrependWorkspaceSourceFolder);
+						sReturnRoot = FileEasyZZZ.getFileRootPath(enumSourceFolderType);
 						System.out.println(ReflectCodeZZZ.getPositionCurrent()+"sReturnRoot='"+sReturnRoot+"'");
 						System.out.println(ReflectCodeZZZ.getPositionCurrent()+"sFilePath='"+sFilePath+"'");
 						if(!StringZZZ.isEmpty(sReturnRoot)) {
