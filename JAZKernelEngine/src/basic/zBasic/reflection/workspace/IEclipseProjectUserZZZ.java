@@ -2,7 +2,7 @@ package basic.zBasic.reflection.workspace;
 
 import basic.zBasic.ExceptionZZZ;
 
-public interface IEclipseProjectZZZ {
+public interface IEclipseProjectUserZZZ {
 	public enum SOURCEFOLDERTYPEZZZ {
 	    src,
 	    test,

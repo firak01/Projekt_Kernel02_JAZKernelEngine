@@ -1,14 +1,12 @@
 package basic.zBasic.reflection.workspace;
 
-import basic.zBasic.AbstractObjectZZZ;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.file.FileEasyZZZ;
 import basic.zBasic.util.file.jar.JarEasyUtilZZZ;
 
-public abstract class AbstractProjectZZZ extends AbstractObjectZZZ implements IProjectZZZ {
-	protected String sEclipseProjectName=null;
-	protected String sRepoProjectName=null;
+public abstract class AbstractProjectZZZ<T> extends AbstractWorkspaceUseObjectZZZ<T> implements IProjectZZZ {
+	private static final long serialVersionUID = 251578043454140225L;
 	protected String sProjectCallingPathTotal = null;//Zum Ausrechnen des Pfads diese Projekts, wenn es aus einem anderen Projekt aus aufgerufen wird.
 
 	
@@ -28,48 +26,32 @@ public abstract class AbstractProjectZZZ extends AbstractObjectZZZ implements IP
 		return true;
 	}
 	
-	//#######################################################
-	//### aus IEclipseProjectZZZ
-	@Override
-	public abstract String getEclipseProjectNameDefault() throws ExceptionZZZ;
-
-	@Override
-	public String getEclipseProjectName() throws ExceptionZZZ {
-		return this.sEclipseProjectName;
+	
+	//#################################
+	//### static
+	public static String computeRepoProjectPath(String sRepoProjektName, String sEclipseProjectName) throws ExceptionZZZ {
+		String sReturn = FileEasyZZZ.joinFilePathNameForUrl(sRepoProjektName, sEclipseProjectName);
+		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
+		return sReturn;
 	}
 
+	
+	//### aus IWorkspaceProjectZZZ
 	@Override
-	public void setEclipseProjectName(String sEclipseProjectName) throws ExceptionZZZ {
-		this.sEclipseProjectName = sEclipseProjectName;
+	public IProjectZZZ createProject() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
 	}
-
-	//### aus IRepoProjectZZZ
-	@Override
-	public abstract String getRepoProjectNameDefault() throws ExceptionZZZ;
-		
-	@Override
-	public String getRepoProjectName() throws ExceptionZZZ {
-		return this.sRepoProjectName;
-	}
-
-	@Override
-	public void setRepoProjectName(String sRepoProjectName) throws ExceptionZZZ {
-		this.sRepoProjectName = sRepoProjectName;
-	}
+	
 	
 	@Override
 	public String getRepoProjectPath() throws ExceptionZZZ{
 		return this.computeRepoProjectPath();
 	}
+
 	@Override
 	public String computeRepoProjectPath() throws ExceptionZZZ {
 		return AbstractProjectZZZ.computeRepoProjectPath(this.getEclipseProjectName(), this.getRepoProjectName());
-	}
-	
-	public static String computeRepoProjectPath(String sRepoProjektName, String sEclipseProjectName) throws ExceptionZZZ {
-		String sReturn = FileEasyZZZ.joinFilePathNameForUrl(sRepoProjektName, sEclipseProjectName);
-		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
-		return sReturn;
 	}
 	
 	@Override 

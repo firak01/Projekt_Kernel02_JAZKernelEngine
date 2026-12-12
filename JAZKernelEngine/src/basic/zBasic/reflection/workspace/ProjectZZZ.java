@@ -12,6 +12,7 @@ public class ProjectZZZ extends AbstractProjectZZZ implements IJazKernelEngineZZ
 		super(sRepoProjectName,sEclipseProjectName);		
 	}
 	
+	
 	@Override
 	public String getEclipseProjectNameDefault() throws ExceptionZZZ {
 		return sECLIPSE_PROJECT_NAME;

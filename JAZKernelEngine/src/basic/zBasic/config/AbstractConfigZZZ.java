@@ -144,7 +144,7 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	
 
 	
-	//### aus IRepoProjectZZZ
+	//### aus IRepoProjectUserZZZ
 	@Override
 	public abstract String getRepoProjectNameDefault() throws ExceptionZZZ;
 	
@@ -167,6 +167,12 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 		return this.getProject().getRepoProjectPath();
 	}
 
+	//### aus IWorkpaceProjectZZZ
+	@Override
+	public IProjectZZZ createProject() throws ExceptionZZZ {
+		return new ProjectZZZ(this.getRepoProjectName(), this.getEclipseProjectName());
+	}
+	
 	@Override
 	public String computeRepoProjectPath() throws ExceptionZZZ {
 		return this.getProject().computeRepoProjectPath();
@@ -216,7 +222,7 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	@Override
 	public IProjectZZZ getProject() throws ExceptionZZZ {
 		if(this.objProject==null) {
-			this.objProject = new ProjectZZZ(this.getRepoProjectName(), this.getEclipseProjectName());
+			this.objProject = this.createProject();
 		}
 		return this.objProject;
 	}
@@ -224,6 +230,7 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	public void setProject(IProjectZZZ objProject) throws ExceptionZZZ {
 		this.objProject = objProject;
 	}
+	
 	 
 	//### aus IProjectZZZ
 	 /** Heuristische Lösung. 

@@ -2,7 +2,7 @@ package basic.zBasic.reflection.workspace;
 
 import basic.zBasic.ExceptionZZZ;
 
-public interface IProjectZZZ extends IEclipseProjectZZZ, IRepoProjectZZZ {
+public interface IProjectZZZ extends IWorkspaceProjectZZZ {
 	
 	public boolean isOnServer() throws ExceptionZZZ;
 	public boolean isInJar() throws ExceptionZZZ;

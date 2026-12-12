@@ -2,11 +2,10 @@ package basic.zBasic.reflection.workspace;
 
 import basic.zBasic.ExceptionZZZ;
 
-public interface IRepoProjectZZZ {
-
-	public String getRepoProjectNameDefault() throws ExceptionZZZ;
-	public String getRepoProjectName() throws ExceptionZZZ;
-	public void setRepoProjectName(String sRepoProjectName) throws ExceptionZZZ;
+public interface IWorkspaceProjectZZZ extends IWorkspaceProjectUserZZZ{
+	
+	
+	public IProjectZZZ createProject() throws ExceptionZZZ;	
 	
 	//... dito
 	public String getRepoProjectPath() throws ExceptionZZZ;
