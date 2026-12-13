@@ -21,12 +21,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * Den verwendeten absoluten Dateipfad für die Klasse eines Objekts,
 	 * innerhalb eines Workspace - Repository
 	 * @param objProject
-	 * @param obj
 	 * @param enumSourceFolder
+	 * @param obj
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeFilePathAbsolut(IProjectZZZ objProject, Object obj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ {
+	public static String computeFilePathAbsolut(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Object obj) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{			
 			if(obj==null) {
@@ -34,7 +34,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 			}
 						
-			sReturn = ReflectWorkspaceZZZ.computeFilePathAbsolut(objProject, obj.getClass(), enumSourceFolder);
+			sReturn = ReflectWorkspaceZZZ.computeFilePathAbsolut(objProject, enumSourceFolder, obj.getClass());
 		}//end main:
 		return sReturn;		
 	}
@@ -47,12 +47,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 *  C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\test\basic\zBasic\reflection\ReflectWorkspaceZZZTest.java
 	 *		
 	 * @param objProject
-	 * @param classObj
 	 * @param enumSourceFolder
+	 * @param classObj
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeFilePathAbsolut(IProjectZZZ objProject, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ {
+	public static String computeFilePathAbsolut(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Class classObj) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 			if(classObj==null) {
@@ -366,12 +366,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		 
 	 * 
 	 * @param objProject
-	 * @param obj
 	 * @param enumSourceFolder
+	 * @param obj
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeRepoFilePath(IProjectZZZ objProject, Object obj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ {
+	public static String computeRepoFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Object obj) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{			
 			if(obj==null) {
@@ -379,7 +379,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 			}
 			
-			sReturn = ReflectWorkspaceZZZ.computeRepoFilePath(objProject, obj.getClass(), enumSourceFolder);
+			sReturn = ReflectWorkspaceZZZ.computeRepoFilePath(objProject, enumSourceFolder, obj.getClass());
 		}//end main:
 		return sReturn;
 	}
@@ -393,12 +393,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		 
 	 * 
 	 * @param objProject
-	 * @param obj
 	 * @param enumSourceFolder
+	 * @param obj
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeRepoFilePath(IProjectZZZ objProject, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ {
+	public static String computeRepoFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Class classObj) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{			
 			if(classObj==null) {
@@ -411,7 +411,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 		    }
 			
-			sReturn = ReflectWorkspaceZZZ.computeFilePathAbsolut(objProject, classObj, enumSourceFolder);			
+			sReturn = ReflectWorkspaceZZZ.computeFilePathAbsolut(objProject, enumSourceFolder, classObj);			
 		}//end main:
 		return sReturn;
 	}
@@ -690,7 +690,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeWorkspaceProjectPath(IProjectZZZ objProject, String sDirectory, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceProjectPath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, String sDirectory) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{						
 		    String sWorkspaceProjectPath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject);
@@ -739,7 +739,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 			}
 			
-			sReturn = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject, obj.getClass(), enumSourceFolder);
+			sReturn = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject, enumSourceFolder, obj.getClass());
 		}//end main:
 		return sReturn;
 	}
@@ -758,7 +758,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeWorkspaceProjectPath(IProjectZZZ objProject, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceProjectPath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Class classObj) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{						
 		    String sWorkspaceProjectPath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject);
@@ -817,7 +817,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 			}
 			
-			sReturn = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotal(objProject, obj.getClass(), enumSourceFolder);
+			sReturn = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotal(objProject, enumSourceFolder, obj.getClass());
 		}//end main:
 		return sReturn;
 	}
@@ -836,10 +836,10 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeWorkspaceProjectPathTotal(IProjectZZZ objProject, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceProjectPathTotal(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Class classObj) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{						
-			sReturn = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject, classObj, enumSourceFolder);
+			sReturn = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject, enumSourceFolder, classObj);
     		String sRepo = ReflectWorkspaceZZZ.readRepoPath();
     		if(StringZZZ.isEmpty(sRepo)) {
     			break main;
@@ -917,10 +917,10 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeWorkspaceFilePath(IProjectZZZ objProject, String sDirectory, String sFilename, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, String sDirectory, String sFilename) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{
-		    String sWorkspaceProjectPath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject, sDirectory, enumSourceFolder);
+		    String sWorkspaceProjectPath = ReflectWorkspaceZZZ.computeWorkspaceProjectPath(objProject, enumSourceFolder, sDirectory);
 		    String sFilepathTotal = FileEasyZZZ.joinFilePathName(sWorkspaceProjectPath, sFilename, true, null); //relativ, ohne src vorweg
 		    sReturn = sFilepathTotal;		    
 		}//end main:
@@ -935,10 +935,10 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeWorkspaceFilePathTotal(IProjectZZZ objProject, String sDirectory, String sFilename, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceFilePathTotal(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, String sDirectory, String sFilename) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{
-		   sReturn = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, sDirectory,  sFilename, enumSourceFolder);	
+		   sReturn = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, enumSourceFolder,  sDirectory, sFilename);	
 		    
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
     		if(StringZZZ.isEmpty(sRepo)) {
@@ -999,12 +999,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 *  Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\src\basic\zBasic\reflection\ReflectWorkspaceZZZ.java
 	 *  	
 	 * @param objProject
-	 * @param obj
 	 * @param enumSourceFolder
+	 * @param obj
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeWorkspaceFilePath(IProjectZZZ objProject, Object obj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Object obj) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{			
 			if(obj==null) {
@@ -1012,7 +1012,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 			}
 						
-		   sReturn = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, obj.getClass(), enumSourceFolder);
+		   sReturn = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, enumSourceFolder, obj.getClass());
 		}//end main:
 		return sReturn;
 	}
@@ -1027,12 +1027,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 *  Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\src\basic\zBasic\reflection\ReflectWorkspaceZZZ.java
 	 *
 	 * @param objProject
-	 * @param classObj
 	 * @param enumSourceFolder
+	 * @param classObj
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeWorkspaceFilePath(IProjectZZZ objProject, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Class classObj) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{
 			if(classObj==null) {
@@ -1081,12 +1081,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 *  C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\test\basic\zBasic\reflection\ReflectWorkspaceZZZTest.java
 	 *  	
 	 * @param objProject
-	 * @param obj
 	 * @param enumSourceFolder
+	 * @param obj
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeWorkspaceFilePathTotal(IProjectZZZ objProject, Object obj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceFilePathTotal(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Object obj) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{
 			if(obj==null) {
@@ -1094,7 +1094,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 			}
 			
-			sReturn  = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProject, obj.getClass(), enumSourceFolder);  
+			sReturn  = ReflectWorkspaceZZZ.computeWorkspaceFilePathTotal(objProject, enumSourceFolder, obj.getClass());  
 		}//end main:
 		return sReturn;
 	}
@@ -1110,15 +1110,15 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 *  C:\HIS-Workspace\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine\test\basic\zBasic\reflection\ReflectWorkspaceZZZTest.java
 	 *
 	 * @param objProject
-	 * @param classObj
 	 * @param enumSourceFolder
+	 * @param classObj
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeWorkspaceFilePathTotal(IProjectZZZ objProject, Class classObj, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceFilePathTotal(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Class classObj) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{
-			String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, classObj, enumSourceFolder);
+			String sWorkspacePath = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, enumSourceFolder, classObj);
 			if(StringZZZ.isEmpty(sWorkspacePath)){							
 			  	ExceptionZZZ ez = new ExceptionZZZ("classObject has no workspace path.", iERROR_PROPERTY_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;								
@@ -1139,7 +1139,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeWorkspaceFileRoute(IProjectZZZ objProject, String sDirectory, String sFileNameIn, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceFileRoute(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, String sDirectory, String sFileNameIn) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{			
 		    String sProjectPyzPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
@@ -1167,7 +1167,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeWorkspaceFileRouteTotal(IProjectZZZ objProject, String sDirectory, String sFileNameIn, SOURCEFOLDERTYPEZZZ enumSourceFolder) throws ExceptionZZZ{
+	public static String computeWorkspaceFileRouteTotal(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, String sDirectory, String sFileNameIn) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{			
 		    String sProjectPyzPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
@@ -1176,7 +1176,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		    String sDirectoryPyzPathRelativ = sDirectory;
 		    String sFileName = sFileNameIn;
 		    
-		    String sFileRoute = ReflectWorkspaceZZZ.computeWorkspaceFileRoute(objProject, sDirectory, sFileNameIn, enumSourceFolder);
+		    String sFileRoute = ReflectWorkspaceZZZ.computeWorkspaceFileRoute(objProject, enumSourceFolder, sDirectory, sFileNameIn);
 		    
 		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotalRunning();
 //		    int iProjectPyzPathDepth = ReflectWorkspaceZZZ.computeRepoProjectPathDepth(objProject);
