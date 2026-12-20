@@ -26,14 +26,11 @@ public class SystemSingletonZZZ<T> extends AbstractSystemZZZ<T>{
     private static boolean INITIALIZED = false;
     
     
- // --- Singleton Instanz ---
+    // --- Singleton Instanz ---
  	//muss als Singleton static sein. //Muss in der Konkreten Manager Klasse definiert sein, da ja unterschiedlich
  	//protected static ILogStringFormatManagerZZZ objLogStringManagerINSTANCE; //muss als Singleton static sein
  	//private static final boolean INITIALIZED = true;// Trick, um Mehrfachinstanzen zu verhindern (optional)
- 	
- 	
-    
-    
+
     //Reflection-Schutz ist eine Hürde, kein Sicherheitsmechanismus.
     //Denn:
     //Field f = AbstractService.class.getDeclaredField("initialized");

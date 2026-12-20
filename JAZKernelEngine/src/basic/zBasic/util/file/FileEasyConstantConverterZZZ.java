@@ -257,7 +257,8 @@ public class FileEasyConstantConverterZZZ implements IFileEasyConstantsZZZ {
 						if(FileEasyZZZ.isOnServer()) {
 							sReturnRoot="";																										
 						}else {							
-							sReturnRoot=IFileEasyConstantsZZZ.sDIRECTORY_CONFIG_SOURCEFOLDER;
+							//sReturnRoot=IFileEasyConstantsZZZ.sDIRECTORY_CONFIG_SOURCEFOLDER;							
+							sReturnRoot = enumSourceFolderType.name();
 						}						
 						sReturnFilePath = StringZZZ.rightback(sFilePath, XmlUtilZZZ.computeTagEmpty()+sDirectorySeparator,false);
 

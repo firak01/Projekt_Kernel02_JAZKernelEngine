@@ -700,14 +700,22 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			}
 		    	    
 		   
-    		String sSourceFolder = enumSourceFolder.name();
-    		if(StringZZZ.isEmpty(sSourceFolder)){							
- 			  	ExceptionZZZ ez = new ExceptionZZZ("class - Object has no source folder.", iERROR_PROPERTY_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
- 				throw ez;								
- 			}
+    		String sSourceFolder = "";
+    		if(objProject.isInJar() || objProject.isOnServer()) {
+    			
+    		}else {
+    			if(enumSourceFolder!=null) {
+	    			sSourceFolder = enumSourceFolder.name();
+		    		if(StringZZZ.isEmpty(sSourceFolder)){							
+		 			  	ExceptionZZZ ez = new ExceptionZZZ("class - Object has no source folder.", iERROR_PROPERTY_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+		 				throw ez;								
+		 			}
+		    		sSourceFolder = sSourceFolder + FileEasyZZZ.sDIRECTORY_SEPARATOR;
+    			}
+    		}
 		    
     		sReturn = sWorkspaceProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR
-    				+ sSourceFolder + FileEasyZZZ.sDIRECTORY_SEPARATOR
+    				+ sSourceFolder 
     				+ sDirectory;
     		
 		}//end main:
@@ -895,7 +903,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	public static String computeWorkspaceFilePathTotal(IProjectZZZ objProject, String sDirectory, String sFilename) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{
-			sReturn  = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, sDirectory, sFilename);  
+			sReturn  = ReflectWorkspaceZZZ.computeWorkspaceFilePath(objProject, null, sDirectory, sFilename);  
 			
     		String sRepo = ReflectWorkspaceZZZ.readRepoPath();
     		if(StringZZZ.isEmpty(sRepo)) {

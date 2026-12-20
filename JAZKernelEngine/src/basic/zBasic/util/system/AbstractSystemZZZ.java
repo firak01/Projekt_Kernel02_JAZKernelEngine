@@ -5,14 +5,14 @@ import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
 import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
-import basic.zBasic.util.system.IPrintLevelUserZZZ.PRINTLEVEL;
+import basic.zBasic.util.machine.EnvironmentZZZ;
+import basic.zBasic.util.machine.IEnvironmentZZZ;
 import basic.zKernel.AbstractKernelLogZZZ;
 import basic.zKernel.IKernelConfigZZZ;
 import basic.zKernel.flag.IFlagZEnabledZZZ;
 import basic.zKernel.flag.event.IEventObjectFlagZsetZZZ;
 import basic.zKernel.flag.event.IListenerObjectFlagZsetZZZ;
 import custom.zKernel.ConfigZZZ;
-import custom.zKernel.ILogLevelUserZZZ;
 import custom.zKernel.ILogLevelUserZZZ.LOGLEVEL;
 
 public abstract class AbstractSystemZZZ<T> extends AbstractObjectWithFlagZZZ<T> implements ISystemZZZ{
@@ -34,6 +34,7 @@ public abstract class AbstractSystemZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	protected volatile IKernelConfigZZZ objConfig = null;   //die Werte für den Applikationskey, Systemnummer, etc.
 	protected volatile IPrintLevelUserZZZ.PRINTLEVEL enumPrintLevelOverall = null; //Wieviel ausgedruckt werden soll 3=Debug All, 0 = NONE;
 	
+	protected volatile IEnvironmentZZZ.OsArchitectureZZZ enumOsArchitectureUsed = null;	
 	
 	//als private deklariert, damit man es nicht so instanzieren kann, sondern die Methode .getInstance() verwenden muss		
 	protected AbstractSystemZZZ() throws ExceptionZZZ{
@@ -61,6 +62,32 @@ public abstract class AbstractSystemZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	
 	
 	//### aus ISystemZZZ
+	
+	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	//++++++++++++++++++++++++++ SYSTEM MEHODEN
+	
+	@Override
+	public IEnvironmentZZZ.OsArchitectureZZZ getOsArchitectureDefault() throws ExceptionZZZ {	
+			return EnvironmentZZZ.getOsArchitectureEnum();		
+	}
+	
+	@Override
+	public IEnvironmentZZZ.OsArchitectureZZZ getOsArchitecture() throws ExceptionZZZ {
+		if(this.enumOsArchitectureUsed==null) {
+			return this.getOsArchitectureDefault();
+		}else {
+			return this.enumOsArchitectureUsed;
+		}
+	}
+	
+	@Override
+	public void setOsArchitecture(IEnvironmentZZZ.OsArchitectureZZZ enumOsArchitecture) throws ExceptionZZZ {
+		this.enumOsArchitectureUsed = enumOsArchitecture;
+	}
+	
+	
+	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	//++++++++++++++++++++++++++ PRINT METHODEN
 	//++++++++++++++ Ohne Zeilenumbruch
 	@Override
 	public boolean print(boolean bPrintOutput, String s) throws ExceptionZZZ{

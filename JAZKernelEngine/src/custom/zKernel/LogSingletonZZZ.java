@@ -6,10 +6,8 @@ import basic.zKernel.AbstractKernelLogZZZ;
 import basic.zKernel.IKernelConfigZZZ;
 
 public class LogSingletonZZZ extends AbstractKernelLogZZZ{
-	private static final long serialVersionUID = 1L;
-	
-	
-	
+	private static final long serialVersionUID = 2497133755749946421L;
+
 	//Merke: Singleton Pattern kann nur in der gleichn Klasse gemacht werden, weil static Methoden nicht abstract sein können.
 	private static LogSingletonZZZ objLogSingleton; //muss als Singleton static sein	
 	

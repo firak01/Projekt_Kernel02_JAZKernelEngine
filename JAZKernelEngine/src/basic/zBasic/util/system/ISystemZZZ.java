@@ -1,6 +1,7 @@
 package basic.zBasic.util.system;
 
 import basic.zBasic.ExceptionZZZ;
+import basic.zBasic.util.machine.IEnvironmentZZZ;
 import basic.zKernel.IKernelConfigUserZZZ;
 import basic.zKernel.flag.event.IListenerObjectFlagZsetZZZ;
 import custom.zKernel.ILogLevelUserZZZ.LOGLEVEL;
@@ -11,9 +12,16 @@ public interface ISystemZZZ extends IListenerObjectFlagZsetZZZ, ISystemEnabledZZ
 	// GETTER / SETTER
 	//############################################################
 	
+	//### Systemumgebungs-Methoden
+	//... die Idee dahinter ist, das man ggfs. für Tests einen andere Umgebung "einstellen" kann.
+	public IEnvironmentZZZ.OsArchitectureZZZ getOsArchitectureDefault() throws ExceptionZZZ;
+	public IEnvironmentZZZ.OsArchitectureZZZ getOsArchitecture() throws ExceptionZZZ;
+	public void setOsArchitecture(IEnvironmentZZZ.OsArchitectureZZZ enumOsArchitecture) throws ExceptionZZZ;
+	
+
 	//############################################################
-	//### Methoden
-	//... wg. möglichem String... ss, der immer hinten stehen muss, muss die Reihenfolge so sein, das String immer hinten steht.
+	//### Print Methoden
+	//... wg. möglichem String... ssXyz, der immer hinten stehen muss, muss die Reihenfolge so sein, das String immer hinten steht.
 	//############################################################
 	public boolean print(boolean bPrintOutput, String s) throws ExceptionZZZ;
 	public boolean print(int iPrintLevel, String s) throws ExceptionZZZ;

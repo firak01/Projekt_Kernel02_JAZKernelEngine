@@ -1,16 +1,12 @@
 package basic.zKernel;
 
-import java.util.Vector;
-
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IObjectWithExpressionZZZ;
-import basic.zBasic.util.abstractList.Vector3ZZZ;
-import basic.zBasic.util.abstractList.VectorDifferenceZZZ;
 import basic.zBasic.util.file.jar.JarEasyUtilZZZ;
-import basic.zKernel.file.ini.IIniTagWithExpressionZZZ;
 
 public class KernelSingletonZZZ extends AbstractKernelObjectZZZ{
-	private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = -715640387758484039L;
+
 	//Merke: Singleton Pattern kann nur in der gleichn Klasse gemacht werden, weil static Methoden nicht abstract sein können.
 	private static KernelSingletonZZZ objKernelSingleton; //muss als Singleton static sein	
 	

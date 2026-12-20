@@ -6,6 +6,7 @@ import java.net.UnknownHostException;
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.IConstantZZZ;
 import basic.zBasic.reflection.code.ReflectCodeZZZ;
+import basic.zBasic.util.datatype.string.StringZZZ;
 
 /**
  *  
@@ -13,7 +14,7 @@ import basic.zBasic.reflection.code.ReflectCodeZZZ;
  * @author Fritz Lindhauer, 23.01.2020, 09:30:25
  * 
  */
-public class EnvironmentZZZ implements IConstantZZZ{
+public class EnvironmentZZZ implements IConstantZZZ, IEnvironmentZZZ{
 	
 	private EnvironmentZZZ(){
 		//zum 'Verstecken" des Konstruktors
@@ -70,5 +71,39 @@ If user.home isn't good enough for you I would suggest choosing a definition of 
 			sReturn = System.getProperty("user.home");			
 		//}
 		return sReturn;
+	}
+	
+	//++++++++++++++++++++++++++++++
+	public static OsArchitectureZZZ getOsArchitectureEnum() throws ExceptionZZZ {
+		if(is64bit()) {
+			return OsArchitectureZZZ.BIT64;
+		}else if(is32bit()) {
+			return OsArchitectureZZZ.BIT32;
+		}else {
+			ExceptionZZZ ez = new ExceptionZZZ("OS Architecture not expected (neither 32 nor 64 bit)", iERROR_RUNTIME, EnvironmentZZZ.class, ReflectCodeZZZ.getPositionCurrent());
+			throw ez;
+		}
+	}
+	
+	public static String getOsArchitecture() throws ExceptionZZZ {
+		return System.getProperty("os.arch");
+	}
+	
+	public static boolean is32bit() throws ExceptionZZZ {
+		boolean bReturn = false;
+		main:{
+			String sArchitecture = EnvironmentZZZ.getOsArchitecture();
+			if(StringZZZ.contains(sArchitecture, "32")) bReturn = true;
+		}
+		return bReturn;
+	}
+	
+	public static boolean is64bit() throws ExceptionZZZ {
+		boolean bReturn = false;
+		main:{
+			String sArchitecture = EnvironmentZZZ.getOsArchitecture();
+			if(StringZZZ.contains(sArchitecture, "64")) bReturn = true;
+		}
+		return bReturn;
 	}
 }
