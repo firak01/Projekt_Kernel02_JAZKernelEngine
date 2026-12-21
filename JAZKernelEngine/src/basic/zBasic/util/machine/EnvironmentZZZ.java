@@ -93,7 +93,7 @@ If user.home isn't good enough for you I would suggest choosing a definition of 
 		boolean bReturn = false;
 		main:{
 			String sArchitecture = EnvironmentZZZ.getOsArchitecture();
-			if(StringZZZ.contains(sArchitecture, "32")) bReturn = true;
+			if(StringZZZ.contains(sArchitecture, "86")) bReturn = true; //x86
 		}
 		return bReturn;
 	}
