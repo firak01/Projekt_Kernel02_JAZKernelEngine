@@ -19,7 +19,7 @@ public class ProjectZZZ extends AbstractProjectZZZ implements IJazKernelEngineZZ
 	}
 
 	@Override
-	public String getRepoProjectNameDefault() throws ExceptionZZZ {
+	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {
 		return sREPO_PROJECT_NAME;
 	}
 }

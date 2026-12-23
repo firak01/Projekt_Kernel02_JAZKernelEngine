@@ -20,7 +20,7 @@ public abstract class AbstractProjectZZZ<T> extends AbstractWorkspaceUseObjectZZ
 	}
 	
 	private boolean AbstractProjectNew_(String sRepoProjectName, String sEclipseProjectName) throws ExceptionZZZ {
-		this.setRepoProjectName(sRepoProjectName);
+		this.setRepositoryProjectName(sRepoProjectName);
 		this.setEclipseProjectName(sEclipseProjectName);
 		
 		return true;
@@ -29,7 +29,7 @@ public abstract class AbstractProjectZZZ<T> extends AbstractWorkspaceUseObjectZZ
 	
 	//#################################
 	//### static
-	public static String computeRepoProjectPath(String sRepoProjektName, String sEclipseProjectName) throws ExceptionZZZ {
+	public static String computeRepositoryProjectPath(String sRepoProjektName, String sEclipseProjectName) throws ExceptionZZZ {
 		String sReturn = FileEasyZZZ.joinFilePathNameForUrl(sRepoProjektName, sEclipseProjectName);
 		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
 		return sReturn;
@@ -45,19 +45,19 @@ public abstract class AbstractProjectZZZ<T> extends AbstractWorkspaceUseObjectZZ
 	
 	
 	@Override
-	public String getRepoProjectPath() throws ExceptionZZZ{
-		return this.computeRepoProjectPath();
+	public String getRepositoryProjectPath() throws ExceptionZZZ{
+		return this.computeRepositoryProjectPath();
 	}
 
 	@Override
-	public String computeRepoProjectPath() throws ExceptionZZZ {
-		return AbstractProjectZZZ.computeRepoProjectPath(this.getEclipseProjectName(), this.getRepoProjectName());
+	public String computeRepositoryProjectPath() throws ExceptionZZZ {
+		return AbstractProjectZZZ.computeRepositoryProjectPath(this.getEclipseProjectName(), this.getRepositoryProjectName());
 	}
 	
 	@Override 
-	public String computeRepoProjectPathTotalRunning() throws ExceptionZZZ {
+	public String computeRepositoryProjectPathTotalRunning() throws ExceptionZZZ {
 		String sReturn = null;
-		String sWorkspacePath = ReflectWorkspaceZZZ.computeRepoProjectPathTotalRunning(); //Hole den aktuellen Pfad des gesamten "aktuellen" Projekts
+		String sWorkspacePath = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotalRunning(); //Hole den aktuellen Pfad des gesamten "aktuellen" Projekts
 		
 		//Davon einen ggfs. vorhandenen Aufrufenden Projektpfad abziehen.
 		String sProjectCallingPath = this.getProjectCallingPath();
@@ -68,7 +68,7 @@ public abstract class AbstractProjectZZZ<T> extends AbstractWorkspaceUseObjectZZ
 		}else {
 			sWorkspacePathPure = StringZZZ.stripFileSeparators(sWorkspacePathPure);
 			
-			String sProjectPath = AbstractProjectZZZ.computeRepoProjectPath(this.getEclipseProjectName(), this.getRepoProjectName());
+			String sProjectPath = AbstractProjectZZZ.computeRepositoryProjectPath(this.getEclipseProjectName(), this.getRepositoryProjectName());
 			
 			sReturn = FileEasyZZZ.joinFilePathNameForUrl(sWorkspacePathPure, sProjectPath);
 			sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
@@ -78,8 +78,8 @@ public abstract class AbstractProjectZZZ<T> extends AbstractWorkspaceUseObjectZZ
 	}
 	
 	@Override
-	public String getRepoProjectPathTotalRunning() throws ExceptionZZZ {
-		return this.computeRepoProjectPathTotalRunning();
+	public String getRepositoryProjectPathTotalRunning() throws ExceptionZZZ {
+		return this.computeRepositoryProjectPathTotalRunning();
 	}
 	
 	//+++++++++++++++++++++++++++++++++++++++

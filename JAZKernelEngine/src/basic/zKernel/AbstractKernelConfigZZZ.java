@@ -458,7 +458,7 @@ public abstract class AbstractKernelConfigZZZ<T> extends AbstractConfigZZZ<T> im
 	
 	//### aus IRepoProjectZZZ
 	@Override
-	public String getRepoProjectNameDefault() throws ExceptionZZZ {
+	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {
 		return IKernelConfigConstantZZZ.sREPO_PROJECT_NAME;
 	}
 	

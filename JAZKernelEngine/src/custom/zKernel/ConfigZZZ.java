@@ -50,7 +50,7 @@ public class ConfigZZZ extends AbstractKernelConfigZZZ implements IConfigZZZ{
 	}
 	
 	@Override
-	public String getRepoProjectNameDefault() throws ExceptionZZZ {
+	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {
 		return IConfigZZZ.sREPO_PROJECT_NAME;
 	}
 	

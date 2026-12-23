@@ -77,30 +77,30 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		
 	}
 	
-	public void testComputeRepoProjectPath(){
+	public void testComputeRepositoryProjectPath(){
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-			String sValue = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
+			String sValue = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);
 			System.out.println("sValue='" + sValue + "'");
 			assertNotNull(sValue);
 						
 			String sValueExpected = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
 			assertEquals(sValueExpected, sValue);
 						
-			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepoProjectPath()");
+			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepositoryProjectPath()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
 	}
 	
-	public void testComputeRepoProjectPathTotal() {
+	public void testComputeRepositoryProjectPathTotal() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeRepoProjectPathTotal(objConfigTest);
+		    String sValue = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotal(objConfigTest);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
   		    	
@@ -108,23 +108,23 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    String sValueExpected = sRepo + "\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
 		    assertEquals(sValueExpected, sValue);
 		    
-		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepoProjectPathTotal()");
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepositoryProjectPathTotal()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
 	
 	}
 	
-	public void testComputeRepoProjectPathDepth() {
+	public void testComputeRepositoryProjectPathDepth() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-			int iValue = ReflectWorkspaceZZZ.computeRepoProjectPathDepth(objConfigTest);			
+			int iValue = ReflectWorkspaceZZZ.computeRepositoryProjectPathDepth(objConfigTest);			
 			int iValueExpected = 2; //s. z.B. Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine;
 			assertEquals(iValueExpected, iValue);
 						
-			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepoProjectPathDepth()");
+			System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepositoryProjectPathDepth()");
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
@@ -139,11 +139,11 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeRepoFilePath(objConfigTest, IEclipseProjectUserZZZ.SOURCEFOLDERTYPEZZZ.test, this);
+		    String sValue = ReflectWorkspaceZZZ.computeRepositoryFilePath(objConfigTest, IEclipseProjectUserZZZ.SOURCEFOLDERTYPEZZZ.test, this);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);		    
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
 		    assertEquals(sValueExpected, sValue); 			    
@@ -154,12 +154,12 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		}			
 	}
 	
-	public void testComputeRepoProjectName() {
+	public void testComputeRepositoryProjectName() {
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeRepoProjectName(objConfigTest);
+		    String sValue = ReflectWorkspaceZZZ.computeRepositoryProjectName(objConfigTest);
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
@@ -173,12 +173,12 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 	}
 	
 	
-	public void testComputeRepoProjectPathTotalRunning(){
+	public void testComputeRepositoryProjectPathTotalRunning(){
 		try{
 			String sLog = ReflectCodeZZZ.getPositionCurrent()+": START ###############################################.";
 		    System.out.println(sLog);
 		    
-		    String sValue = ReflectWorkspaceZZZ.computeRepoProjectPathTotalRunning();
+		    String sValue = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotalRunning();
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
@@ -186,7 +186,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    String sValueExpected = sRepo + "\\Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";
 		    assertEquals(sValueExpected, sValue);
 		    
-		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepoProjectPathTotalRunning()");		    		    		    			
+		    System.out.println("ENDE: ReflectWorkspaceZZZTest.testComputeRepositoryProjectPathTotalRunning()");		    		    		    			
 		}catch(ExceptionZZZ ez){
 			fail("An exception happend testing: " + ez.getDetailAllLast());
 		}
@@ -225,7 +225,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    assertNotNull(sValue);
 		    
 		    String sFilePath = "src\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		      
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);		      
 		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sFilePath;
 		    assertEquals(sValueExpected, sValue); 		    		    		
 		    
@@ -245,7 +245,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    assertNotNull(sValue);
 		    
 		    String sFilePath = "src\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();	    
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sFilePath;
 		    assertEquals(sValueExpected, sValue); 		    		    		
@@ -302,7 +302,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
-		    String sProjectPath = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";//ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
+		    String sProjectPath = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";//ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath;
  
@@ -325,7 +325,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
-		    String sProjectPath = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";//ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
+		    String sProjectPath = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";//ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);
 		    String sValueExpected = sProjectPath+ FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
 		    assertEquals(sValueExpected, sValue); 		    		    		
 		    
@@ -367,7 +367,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		    
-		    String sProjectPath = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";//ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
+		    String sProjectPath = "Projekt_Kernel02_JAZKernelEngine\\JAZKernelEngine";//ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
 		    assertEquals(sValueExpected, sValue); 		    		    		
@@ -413,7 +413,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);		    		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);		    		    
 		    String sValueExpected = sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
 		    assertEquals(sValueExpected, sValue); 	
 		    		    		    
@@ -436,7 +436,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    		   
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		    		   
 		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\alternative\\test\\DummyTestObjectInOtherProjectZZZ.java";
 		    assertEquals(sValueExpected, sValue); 	
 		    		    		    
@@ -457,7 +457,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPathTotal(objConfigTest);		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotal(objConfigTest);		    
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + "\\test\\basic\\zBasic\\reflection\\ReflectWorkspaceZZZTest.java";
 		    assertEquals(sValueExpected, sValue); 	
@@ -481,7 +481,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		    
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "test\\alternative\\test\\DummyTestObjectInOtherProjectZZZ.java";
 		    assertEquals(sValueExpected, sValue); 	
@@ -512,7 +512,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    		   
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		    		   
 		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat"; //pure, d.h. ohne src Folder
 		    assertEquals(sValueExpected, sValue); 	
 		    		    		    
@@ -540,7 +540,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		    
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "bat\\hello.bat";
 		    assertEquals(sValueExpected, sValue); 	
@@ -569,7 +569,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    		   
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		    		   
 		    String sValueExpected = sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
 		    assertEquals(sValueExpected, sValue); 	
 		    		    		    
@@ -593,8 +593,8 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    //String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objConfigTest);
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);
+		    //String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objConfigTest);
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);
 		    String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 		    String sValueExpected = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
 		    assertEquals(sValueExpected, sValue); 	
@@ -649,7 +649,7 @@ public class ReflectWorkspaceZZZTest extends TestCase{
 		    System.out.println("sValue='" + sValue + "'");
 		    assertNotNull(sValue);
 		  
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);	
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);	
 		    String sRoute = "\\..\\..";
 		    String sValueExpected = sRoute + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + "src\\bat\\hello.bat";
 		    assertEquals(sValueExpected, sValue); 	

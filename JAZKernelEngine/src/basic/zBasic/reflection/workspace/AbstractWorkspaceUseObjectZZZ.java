@@ -34,18 +34,18 @@ public abstract class AbstractWorkspaceUseObjectZZZ<T> extends AbstractObjectZZZ
 
 	//### aus IRepoProjectUserZZZ
 	@Override
-	public abstract String getRepoProjectNameDefault() throws ExceptionZZZ;
+	public abstract String getRepositoryProjectNameDefault() throws ExceptionZZZ;
 		
 	@Override
-	public String getRepoProjectName() throws ExceptionZZZ {
+	public String getRepositoryProjectName() throws ExceptionZZZ {
 		if(StringZZZ.isEmpty(this.sRepoProjectName)) {
-			this.sRepoProjectName = this.getRepoProjectNameDefault();
+			this.sRepoProjectName = this.getRepositoryProjectNameDefault();
 		}
 		return this.sRepoProjectName;
 	}
 
 	@Override
-	public void setRepoProjectName(String sRepoProjectName) throws ExceptionZZZ {
+	public void setRepositoryProjectName(String sRepoProjectName) throws ExceptionZZZ {
 		this.sRepoProjectName = sRepoProjectName;
 	}
 	

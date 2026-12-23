@@ -75,7 +75,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 		    }
 		    
-			String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);
+			String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);
 			if(StringZZZ.isEmpty(sProjectPath)) {
 		    	ExceptionZZZ ez = new ExceptionZZZ("Project Path not configured by environement ZZZ", iERROR_CONFIGURATION_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;
@@ -141,13 +141,13 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	
 	//vormals aus AbstractKErnelConfig, bzw. AbstractProjectZZZ
 	/*
-	public static String computeRepoProjectPath(String sRepoProjektName, String sEclipseProjectName) throws ExceptionZZZ {
+	public static String computeRepositoryProjectPath(String sRepoProjektName, String sEclipseProjectName) throws ExceptionZZZ {
 		String sReturn = FileEasyZZZ.joinFilePathNameForUrl(sRepoProjektName, sEclipseProjectName);
 		sReturn = JarEasyUtilZZZ.toFilePath(sReturn); //Slash in Backslash umwandeln, etc.
 		return sReturn;
 	}*/
 	
-	public static String computeRepoProjectPath(String sRepoProjectName, String sEclipseProjectName) throws ExceptionZZZ {
+	public static String computeRepositoryProjectPath(String sRepoProjectName, String sEclipseProjectName) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 			if(StringZZZ.isEmpty(sEclipseProjectName)) {
@@ -163,7 +163,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		return sReturn;
 	}
 	
-	public static String computeRepoProjectPathTotal(String sRepoProjectName, String sEclipseProjectName) throws ExceptionZZZ {
+	public static String computeRepositoryProjectPathTotal(String sRepoProjectName, String sEclipseProjectName) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 			if(StringZZZ.isEmpty(sEclipseProjectName)) {
@@ -171,7 +171,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 		    }
 			
-			String sRepoProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(sRepoProjectName, sEclipseProjectName);
+			String sRepoProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(sRepoProjectName, sEclipseProjectName);
 			
 			String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 			sReturn = sRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sRepoProjectPath;
@@ -188,7 +188,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static int computeRepoProjectPathDepth(IProjectZZZ objProject) throws ExceptionZZZ {
+	public static int computeRepositoryProjectPathDepth(IProjectZZZ objProject) throws ExceptionZZZ {
 		int iReturn = -1;
 		main:{
 			if(objProject==null) {
@@ -198,7 +198,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
 		    if(objProject.isInJar() || objProject.isOnServer()) break main;
 		    
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);
 		    if(StringZZZ.isEmpty(sProjectPath)) break main;
 		    
 		    iReturn = FileEasyZZZ.computeDirectoryDepth(sProjectPath);			
@@ -217,7 +217,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @throws ExceptionZZZ
 	 * @author Fritz Lindhauer, 22.06.2023, 21:02:40
 	 */
-	public static String computeRepoProjectPath(IProjectZZZ objProject) throws ExceptionZZZ{
+	public static String computeRepositoryProjectPath(IProjectZZZ objProject) throws ExceptionZZZ{
 		String sReturn = null;
 		main:{
 			if(objProject==null) {
@@ -231,7 +231,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			
 			//Hole den Gesamtstring
 			//z.B.: C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine
-			String sRepoProjectPathTotal = ReflectWorkspaceZZZ.computeRepoProjectPathTotal(objProject); 
+			String sRepoProjectPathTotal = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotal(objProject); 
 			if(StringZZZ.isEmpty(sRepoProjectPathTotal)) break main;
 			
 			String sRepoPath = ReflectWorkspaceZZZ.readRepoPath();
@@ -276,7 +276,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeRepoProjectPathTotal(IProjectZZZ objProject) throws ExceptionZZZ {
+	public static String computeRepositoryProjectPathTotal(IProjectZZZ objProject) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 			if(objProject==null) {
@@ -286,17 +286,17 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
 		    if(objProject.isInJar() || objProject.isOnServer()) break main;
 			
-		    String sRepoProjectName = objProject.getRepoProjectName();
+		    String sRepoProjectName = objProject.getRepositoryProjectName();
 		    String sEclipseProjectName = objProject.getEclipseProjectName();
 		    if(StringZZZ.isEmpty(sEclipseProjectName) || objProject.getEclipseProjectNameDefault().equals(sEclipseProjectName)){
-		    	sReturn = objProject.getRepoProjectPathTotalRunning();
+		    	sReturn = objProject.getRepositoryProjectPathTotalRunning();
 //		    }
 		    	
 		    //Der RepoProjectName kann leer sein!!!
 //		    if(StringZZZ.isEmpty(sRepoProjectName) & objConfig.getRepoProjectNameDefault().equals(sRepoProjectName){
 //		    	
 		    }else {
-		    	sReturn = ReflectWorkspaceZZZ.computeRepoProjectPathTotal(sRepoProjectName, sEclipseProjectName);
+		    	sReturn = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotal(sRepoProjectName, sEclipseProjectName);
 		    }
 		    		
 			
@@ -339,12 +339,12 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeRepoProjectName(IProjectZZZ objProject) throws ExceptionZZZ {
+	public static String computeRepositoryProjectName(IProjectZZZ objProject) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{
 			//Hole den Gesamtstring
 			//z.B.: C:\1fgl\repo\EclipseOxygen\Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine
-			String sProjectPathTotal = ReflectWorkspaceZZZ.computeRepoProjectPathTotal(objProject);
+			String sProjectPathTotal = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotal(objProject);
 			if(StringZZZ.isEmpty(sProjectPathTotal)) break main;
 			
 			String sRepoPath = ReflectWorkspaceZZZ.readRepoPath();
@@ -371,7 +371,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeRepoFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Object obj) throws ExceptionZZZ {
+	public static String computeRepositoryFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Object obj) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{			
 			if(obj==null) {
@@ -379,7 +379,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;
 			}
 			
-			sReturn = ReflectWorkspaceZZZ.computeRepoFilePath(objProject, enumSourceFolder, obj.getClass());
+			sReturn = ReflectWorkspaceZZZ.computeRepositoryFilePath(objProject, enumSourceFolder, obj.getClass());
 		}//end main:
 		return sReturn;
 	}
@@ -398,7 +398,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeRepoFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Class classObj) throws ExceptionZZZ {
+	public static String computeRepositoryFilePath(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, Class classObj) throws ExceptionZZZ {
 		String sReturn = null;
 		main:{			
 			if(classObj==null) {
@@ -424,7 +424,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	 * @return
 	 * @throws ExceptionZZZ
 	 */
-	public static String computeRepoProjectPathTotalRunning() throws ExceptionZZZ {
+	public static String computeRepositoryProjectPathTotalRunning() throws ExceptionZZZ {
 		String sReturn = null;
 		
 		//siehe auch
@@ -488,7 +488,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
 		    if(objProject.isInJar() || objProject.isOnServer()) break main;
 				
-			int iProjectPathDepth = ReflectWorkspaceZZZ.computeRepoProjectPathDepth(objProject); 		    
+			int iProjectPathDepth = ReflectWorkspaceZZZ.computeRepositoryProjectPathDepth(objProject); 		    
 			int iPackageDepth = ReflectWorkspaceZZZ.computePackageDepth(classObj);
 			
 			iReturn = iPackageDepth + iProjectPathDepth +1; //+1 für den Ordner src / test / tryout
@@ -512,7 +512,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		String sReturn = null;
 			
 			//siehe auch
-			String sDirectoryOfExecution = ReflectWorkspaceZZZ.computeRepoProjectPathTotalRunning();
+			String sDirectoryOfExecution = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotalRunning();
 			
 			String sRepo = ReflectWorkspaceZZZ.readRepoPath();
 			sReturn = FileEasyZZZ.extract_path_behind_byDirectoryPath(sDirectoryOfExecution, sRepo);
@@ -539,7 +539,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		String sReturn = null;
 			
 			//siehe auch
-			String sDirectoryOfExecution = ReflectWorkspaceZZZ.computeRepoProjectPathTotalRunning();
+			String sDirectoryOfExecution = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotalRunning();
 			sReturn = sDirectoryOfExecution;
 			
 		return sReturn;
@@ -575,7 +575,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;								
 			}	
 			
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);	//z.B.: Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine	   
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);	//z.B.: Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine	   
 		    if(StringZZZ.isEmpty(sProjectPath)){							
 			  	ExceptionZZZ ez = new ExceptionZZZ("IProjectZZZ - Object has no project path.", iERROR_CONFIGURATION_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;								
@@ -605,7 +605,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		String sReturn = null;	
 		main:{						
 		    
-		    String sRepoProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		   
+		    String sRepoProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		   
 		    if(StringZZZ.isEmpty(sRepoProjectPath)){							
 			  	ExceptionZZZ ez = new ExceptionZZZ("IKernelConfig - Object has no project path.", iERROR_PROPERTY_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;								
@@ -639,7 +639,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 				throw ez;								
 			}
 		    
-		    String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		   
+		    String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		   
 		    if(StringZZZ.isEmpty(sProjectPath)){							
 			  	ExceptionZZZ ez = new ExceptionZZZ("IProjectZZZ - Object has no project path.", iERROR_PROPERTY_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;								
@@ -1057,7 +1057,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		    if(objProject.isInJar() || objProject.isOnServer()) break main;
 		    	 
 		    //1. Den Workspace Projekt Pfad
-		    String sWorkspaceProject = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);
+		    String sWorkspaceProject = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);
 		    if(StringZZZ.isEmpty(sWorkspaceProject)){							
 			  	ExceptionZZZ ez = new ExceptionZZZ("IProjectZZZ - Object has no project path.", iERROR_CONFIGURATION_MISSING,   ReflectWorkspaceZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;								
@@ -1150,13 +1150,13 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	public static String computeWorkspaceFileRoute(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, String sDirectory, String sFileNameIn) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{			
-		    String sProjectPyzPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
+		    String sProjectPyzPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		    
 		    
 		    String sDirectoryPyzSourceFolder = enumSourceFolder.name();
 		    String sDirectoryPyzPathRelativ = sDirectory;
 		    String sFileName = sFileNameIn;
 		    		    
-		    int iProjectPyzPathDepth = ReflectWorkspaceZZZ.computeRepoProjectPathDepth(objProject);
+		    int iProjectPyzPathDepth = ReflectWorkspaceZZZ.computeRepositoryProjectPathDepth(objProject);
 		    String sRouteToRepo = StringZZZ.repeat(FileEasyZZZ.sDIRECTORY_SEPARATOR + FileEasyZZZ.sDIRECTORY_PARENT,iProjectPyzPathDepth);
 		    String sFileRoute = sRouteToRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPyzPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectoryPyzSourceFolder + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectoryPyzPathRelativ + FileEasyZZZ.sDIRECTORY_SEPARATOR + sFileName;
 		    System.out.println("sFileRoute='" + sFileRoute + "'");
@@ -1178,7 +1178,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 	public static String computeWorkspaceFileRouteTotal(IProjectZZZ objProject, SOURCEFOLDERTYPEZZZ enumSourceFolder, String sDirectory, String sFileNameIn) throws ExceptionZZZ{
 		String sReturn = null;	
 		main:{			
-		    String sProjectPyzPath = ReflectWorkspaceZZZ.computeRepoProjectPath(objProject);		    
+		    String sProjectPyzPath = ReflectWorkspaceZZZ.computeRepositoryProjectPath(objProject);		    
 		    
 		    String sDirectoryPyzSourceFolder = enumSourceFolder.name();
 		    String sDirectoryPyzPathRelativ = sDirectory;
@@ -1187,7 +1187,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 		    String sFileRoute = ReflectWorkspaceZZZ.computeWorkspaceFileRoute(objProject, enumSourceFolder, sDirectory, sFileNameIn);
 		    
 		    String sFilePathTotal = ReflectWorkspaceZZZ.computeWorkspaceProjectPathTotalRunning();
-//		    int iProjectPyzPathDepth = ReflectWorkspaceZZZ.computeRepoProjectPathDepth(objProject);
+//		    int iProjectPyzPathDepth = ReflectWorkspaceZZZ.computeRepositoryProjectPathDepth(objProject);
 //		    String sRouteToRepo = StringZZZ.repeat(FileEasyZZZ.sDIRECTORY_SEPARATOR + FileEasyZZZ.sDIRECTORY_PARENT,iProjectPyzPathDepth);
 //		    sFilePathTotal = sFilePathTotal + sRouteToRepo + FileEasyZZZ.sDIRECTORY_SEPARATOR + sProjectPyzPath + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectoryPyzSourceFolder + FileEasyZZZ.sDIRECTORY_SEPARATOR + sDirectoryPyzPathRelativ + FileEasyZZZ.sDIRECTORY_SEPARATOR + sFileName;
 //		    System.out.println("sFilePathTotal='" + sFilePathTotal + "'");
@@ -1234,7 +1234,7 @@ public class ReflectWorkspaceZZZ implements IConstantZZZ {
 			//Das ist ein Z-Kernel Konzept und funktioniert nur innerhalb der Entwicklungsumgebung
 		    if(objProject.isInJar() || objProject.isOnServer()) break main;
 		    
-			String sProjectPath = ReflectWorkspaceZZZ.computeRepoProjectPathTotal(objProject);	//z.B.: Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine	   
+			String sProjectPath = ReflectWorkspaceZZZ.computeRepositoryProjectPathTotal(objProject);	//z.B.: Projekt_Kernel02_JAZKernelEngine\JAZKernelEngine	   
 		    if(StringZZZ.isEmpty(sProjectPath)){							
 			  	ExceptionZZZ ez = new ExceptionZZZ("IProjectZZZ - Object has no project path.", iERROR_CONFIGURATION_MISSING,   FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
 				throw ez;								

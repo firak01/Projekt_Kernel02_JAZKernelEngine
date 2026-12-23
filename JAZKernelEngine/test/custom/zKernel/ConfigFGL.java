@@ -67,7 +67,7 @@ public class ConfigFGL extends AbstractKernelConfigZZZ{
 		return ConfigFGL.sPROJECT_NAME;
 	}
 	@Override
-	public String getRepoProjectNameDefault() throws ExceptionZZZ {
+	public String getRepositoryProjectNameDefault() throws ExceptionZZZ {
 		return ConfigFGL.sPROJECT_DIRECTORY;
 	}
 	

@@ -61,7 +61,7 @@ public class KernelConfigZZZ extends AbstractKernelConfigZZZ{
 	}
 	
 	@Override
-	public String getRepoProjectNameDefault() {
+	public String getRepositoryProjectNameDefault() {
 		return IKernelConfigConstantZZZ.sREPO_PROJECT_NAME;
 	}
 }

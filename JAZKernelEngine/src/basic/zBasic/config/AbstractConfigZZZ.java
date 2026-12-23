@@ -146,46 +146,46 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	
 	//### aus IRepoProjectUserZZZ
 	@Override
-	public abstract String getRepoProjectNameDefault() throws ExceptionZZZ;
+	public abstract String getRepositoryProjectNameDefault() throws ExceptionZZZ;
 	
 	@Override
-	public String getRepoProjectName() throws ExceptionZZZ{
+	public String getRepositoryProjectName() throws ExceptionZZZ{
 		if(StringZZZ.isEmpty(this.sRepoProjectName)) {
-			return this.getRepoProjectNameDefault();
+			return this.getRepositoryProjectNameDefault();
 		}else {
 			return this.sRepoProjectName;
 		}
 	}
 	
 	@Override
-	public void setRepoProjectName(String sRepoProjectName) throws ExceptionZZZ {
+	public void setRepositoryProjectName(String sRepoProjectName) throws ExceptionZZZ {
 		this.sRepoProjectName = sRepoProjectName;
 	}
 	
 	@Override
-	public String getRepoProjectPath() throws ExceptionZZZ {
-		return this.getProject().getRepoProjectPath();
+	public String getRepositoryProjectPath() throws ExceptionZZZ {
+		return this.getProject().getRepositoryProjectPath();
 	}
 
 	//### aus IWorkpaceProjectZZZ
 	@Override
 	public IProjectZZZ createProject() throws ExceptionZZZ {
-		return new ProjectZZZ(this.getRepoProjectName(), this.getEclipseProjectName());
+		return new ProjectZZZ(this.getRepositoryProjectName(), this.getEclipseProjectName());
 	}
 	
 	@Override
-	public String computeRepoProjectPath() throws ExceptionZZZ {
-		return this.getProject().computeRepoProjectPath();
+	public String computeRepositoryProjectPath() throws ExceptionZZZ {
+		return this.getProject().computeRepositoryProjectPath();
 	}
 
 	@Override
-	public String getRepoProjectPathTotalRunning() throws ExceptionZZZ {
-		return this.getProject().getRepoProjectPathTotalRunning();
+	public String getRepositoryProjectPathTotalRunning() throws ExceptionZZZ {
+		return this.getProject().getRepositoryProjectPathTotalRunning();
 	}
 
 	@Override
-	public String computeRepoProjectPathTotalRunning() throws ExceptionZZZ {
-		return this.getProject().computeRepoProjectPathTotalRunning();
+	public String computeRepositoryProjectPathTotalRunning() throws ExceptionZZZ {
+		return this.getProject().computeRepositoryProjectPathTotalRunning();
 	}
 	
 	@Override
@@ -320,7 +320,7 @@ public abstract class AbstractConfigZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 			
 			sReturn = objOpt.readValue("pd");
 			if(sReturn==null){
-				sReturn = this.getRepoProjectNameDefault();
+				sReturn = this.getRepositoryProjectNameDefault();
 			}
 		}//end main:		
 		return sReturn;
