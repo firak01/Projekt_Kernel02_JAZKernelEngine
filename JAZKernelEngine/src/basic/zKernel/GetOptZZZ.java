@@ -454,6 +454,11 @@ public class GetOptZZZ extends AbstractObjectWithFlagZZZ{
 		}//ENd main
 		return sReturn;
 	}
+	
+	/**Gibt den Wert einer übergebenen Option zurück. 
+	 * @param sOption
+	 * @return
+	 */
 	public String readValue(String sOption){
 		String sReturn = null;
 		main:{
@@ -466,6 +471,25 @@ public class GetOptZZZ extends AbstractObjectWithFlagZZZ{
 		}
 		return sReturn;
 	}
+	
+	
+	/**Gibt zurück, ob solch eine Option im Argumentstring übergeben wurde
+	 * @param sOption
+	 * @return
+	 */
+	public boolean hasOption(String sOption) {
+		boolean bReturn = false;
+		main:{
+			HashMap<String,String> hm = this.getOptionMap();
+			if(hm==null) break main;
+			if(hm.isEmpty()) break main;
+			if(!hm.containsKey(sOption)) break main;
+			
+			bReturn = true;
+		}
+		return bReturn;
+	}
+	
 	public String proofArgument(String sArgumentIn) throws ExceptionZZZ{
 		String sReturn = new String("");
 		main:{
