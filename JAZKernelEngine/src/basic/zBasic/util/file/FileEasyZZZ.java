@@ -1285,27 +1285,41 @@ public static boolean removeFile(File objFile) throws ExceptionZZZ{
 					ExceptionZZZ ez  = new ExceptionZZZ("DirectoryPath", iERROR_PARAMETER_MISSING, null, ReflectCodeZZZ.getMethodCurrentName());
 					throw ez;
 				}
-				File objFile = new File(sDirectoryPath);
-				if(objFile.exists()==false){
+				File objFileDirectory = new File(sDirectoryPath);
+				if(!objFileDirectory.exists()){
 					ExceptionZZZ ez  = new ExceptionZZZ("DirectoryPath='" + sDirectoryPath + "' does not exist.", iERROR_PARAMETER_VALUE, null, ReflectCodeZZZ.getMethodCurrentName());
 					throw ez;
 				}				
-				if(objFile.isDirectory()==false){
-					ExceptionZZZ ez = new ExceptionZZZ("DirectoryPath='" + sDirectoryPath + "' is not a directory.", iERROR_PARAMETER_VALUE, null, ReflectCodeZZZ.getMethodCurrentName());
-					throw ez;
-				}
-				
-				String[] saFile = objFile.list();
-				if(saFile==null){
-					bReturn = true;
-				}else{
-					if(saFile.length>=1){
-						bReturn = false;
-					}else{
-						bReturn = true;
-					}
-				}
+								
+				bReturn = FileEasyZZZ.isDirectoryEmpty(objFileDirectory);
 		}
+		return bReturn;
+	}
+	
+	public static boolean isDirectoryEmpty(File objFileDirectory) throws ExceptionZZZ{
+		boolean bReturn = false;
+		main:{
+			if(objFileDirectory==null) {
+				ExceptionZZZ ez  = new ExceptionZZZ("File Object", iERROR_PARAMETER_MISSING, FileEasyZZZ.class.getName(), ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;				
+			}
+			
+			if(objFileDirectory.isDirectory()==false){
+				ExceptionZZZ ez = new ExceptionZZZ("DirectoryPath='" + objFileDirectory.getAbsolutePath() + "' is not a directory.", iERROR_PARAMETER_VALUE, null, ReflectCodeZZZ.getMethodCurrentName());
+				throw ez;
+			}
+						
+			String[] saFile = objFileDirectory.list();
+			if(saFile==null){
+				bReturn = true;
+			}else{
+				if(saFile.length>=1){
+					bReturn = false;
+				}else{
+					bReturn = true;
+				}
+			}
+		}//end main:
 		return bReturn;
 	}
 	
