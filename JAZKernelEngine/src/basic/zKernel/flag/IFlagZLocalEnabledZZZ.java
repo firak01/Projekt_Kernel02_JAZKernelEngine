@@ -1,7 +1,9 @@
 package basic.zKernel.flag;
+import java.util.EnumSet;
 import java.util.HashMap;
 
 import basic.zBasic.ExceptionZZZ;
+import basic.zKernel.flag.IFlagZEnabledZZZ.FLAGZLOCAL;
 
 /**Dieses Interface stellt Methoden zur Verfügung um "lokale Flags" abzufragen.
  * Das sind Flags, die so speziell sind, das sie in der Klasse direkt abgelegt werden,
@@ -38,6 +40,6 @@ public interface IFlagZLocalEnabledZZZ{
 	public String[] getFlagZLocal(boolean bFlagValueToSearchFor, boolean bLookupExplizitInHashMap) throws ExceptionZZZ; //20180712 - zur Weitergabe der Flags an andere Objekte)
 	public String[] getFlagZLocal() throws ExceptionZZZ;
 	
-	
-
+	//IDEE: BITMASK für lokale Flags (andere machen keinen Sinn, da die Zählung sonst nicht klappt)
+	public EnumSet<FLAGZLOCAL> getFlagZLocalEnumset() throws ExceptionZZZ;
 }
