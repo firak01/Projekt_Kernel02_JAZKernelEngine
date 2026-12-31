@@ -1,6 +1,7 @@
 package basic.zBasic;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Set;
 
@@ -664,11 +665,7 @@ public abstract class AbstractObjectWithFlagZZZ<T> extends AbstractObjectWithExc
 		return bReturn;
 	}
 	
-	
-	
-	
-				
-	
+
 	
 	//##################################################	
 	//### LOCAL FLAGS
@@ -824,6 +821,15 @@ public abstract class AbstractObjectWithFlagZZZ<T> extends AbstractObjectWithExc
 		}//end main:
 		return saReturn;
 	}
+	
+	//++++++++++++++++++++++++++++++++
+	@Override
+	public EnumSet<FLAGZLOCAL> getFlagZLocalEnumset() throws ExceptionZZZ {
+		// TODO Auto-generated method stub
+		return null;
+	}
+	
+	//+++++++++++++++++++++++++++++++++
 			
 	/** DIESE METHODE MUSS IN ALLEN KLASSEN VORHANDEN SEIN - über Vererbung ODER Interface Implementierung -, DIE IHRE FLAGS SETZEN WOLLEN
 	 *  SIE WIRD PER METHOD.INVOKE(....) AUFGERUFEN.

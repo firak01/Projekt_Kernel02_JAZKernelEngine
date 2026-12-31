@@ -7,6 +7,8 @@ import basic.zBasic.util.abstractArray.ArrayUtilZZZ;
 import basic.zBasic.util.datatype.string.StringZZZ;
 import basic.zBasic.util.machine.EnvironmentZZZ;
 import basic.zBasic.util.machine.IEnvironmentZZZ;
+import basic.zBasic.util.machine.IPlatformZZZ;
+import basic.zBasic.util.machine.PlatformZZZ;
 import basic.zKernel.AbstractKernelLogZZZ;
 import basic.zKernel.IKernelConfigZZZ;
 import basic.zKernel.flag.IFlagZEnabledZZZ;
@@ -35,6 +37,7 @@ public abstract class AbstractSystemZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	protected volatile IPrintLevelUserZZZ.PRINTLEVEL enumPrintLevelOverall = null; //Wieviel ausgedruckt werden soll 3=Debug All, 0 = NONE;
 	
 	protected volatile IEnvironmentZZZ.OsArchitectureZZZ enumOsArchitectureUsed = null;	
+	protected volatile IPlatformZZZ.OsNameZZZ enumOsNameUsed = null;
 	
 	//als private deklariert, damit man es nicht so instanzieren kann, sondern die Methode .getInstance() verwenden muss		
 	protected AbstractSystemZZZ() throws ExceptionZZZ{
@@ -83,6 +86,26 @@ public abstract class AbstractSystemZZZ<T> extends AbstractObjectWithFlagZZZ<T> 
 	@Override
 	public void setOsArchitecture(IEnvironmentZZZ.OsArchitectureZZZ enumOsArchitecture) throws ExceptionZZZ {
 		this.enumOsArchitectureUsed = enumOsArchitecture;
+	}
+	
+	//++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+	@Override
+	public IPlatformZZZ.OsNameZZZ getOsNameDefault() throws ExceptionZZZ {	
+			return PlatformZZZ.getOsNameEnum();		
+	}
+	
+	@Override
+	public IPlatformZZZ.OsNameZZZ getOsName() throws ExceptionZZZ {
+		if(this.enumOsNameUsed==null) {
+			return this.getOsNameDefault();
+		}else {
+			return this.enumOsNameUsed;
+		}
+	}
+	
+	@Override
+	public void setOsName(IPlatformZZZ.OsNameZZZ enumOsName) throws ExceptionZZZ {
+		this.enumOsNameUsed = enumOsName;
 	}
 	
 	

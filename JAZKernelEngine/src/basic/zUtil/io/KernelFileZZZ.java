@@ -600,7 +600,7 @@ public class KernelFileZZZ extends FileExpandableZZZ {
 					boolean bReturn = false;
 					main:{
 						if(StringZZZ.isEmpty(sFlagName))break main;
-						bReturn = FlagZHelperZZZ.proofFlagZLocalSetBefore(this, sFlagName);
+						bReturn = FlagZHelperZZZ.proofFlagZCustomSetBefore(this, sFlagName);
 					}
 					return bReturn;
 				}

@@ -2,6 +2,7 @@ package basic.zBasic.util.system;
 
 import basic.zBasic.ExceptionZZZ;
 import basic.zBasic.util.machine.IEnvironmentZZZ;
+import basic.zBasic.util.machine.IPlatformZZZ;
 import basic.zKernel.IKernelConfigUserZZZ;
 import basic.zKernel.flag.event.IListenerObjectFlagZsetZZZ;
 import custom.zKernel.ILogLevelUserZZZ.LOGLEVEL;
@@ -17,6 +18,10 @@ public interface ISystemZZZ extends IListenerObjectFlagZsetZZZ, ISystemEnabledZZ
 	public IEnvironmentZZZ.OsArchitectureZZZ getOsArchitectureDefault() throws ExceptionZZZ;
 	public IEnvironmentZZZ.OsArchitectureZZZ getOsArchitecture() throws ExceptionZZZ;
 	public void setOsArchitecture(IEnvironmentZZZ.OsArchitectureZZZ enumOsArchitecture) throws ExceptionZZZ;
+	
+	public IPlatformZZZ.OsNameZZZ getOsNameDefault() throws ExceptionZZZ;
+	public IPlatformZZZ.OsNameZZZ getOsName() throws ExceptionZZZ;
+	public void setOsName(IPlatformZZZ.OsNameZZZ enumOsName) throws ExceptionZZZ;
 	
 
 	//############################################################

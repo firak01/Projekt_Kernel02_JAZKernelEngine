@@ -89,6 +89,15 @@ If user.home isn't good enough for you I would suggest choosing a definition of 
 		return System.getProperty("os.arch");
 	}
 	
+	public static String getOsName() throws ExceptionZZZ {
+		//siehe auch: PlatformZZZ
+		return System.getProperty("os.name");
+	}
+	
+	public static String getOsVersion() throws ExceptionZZZ {
+		return System.getProperty("os.version");
+	}
+			
 	public static boolean is32bit() throws ExceptionZZZ {
 		boolean bReturn = false;
 		main:{

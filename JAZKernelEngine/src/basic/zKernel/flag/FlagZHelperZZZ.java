@@ -2,6 +2,7 @@ package basic.zKernel.flag;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
@@ -21,6 +22,35 @@ import basic.zBasic.util.datatype.string.StringZZZ;
 public class FlagZHelperZZZ implements IConstantZZZ{
 	public static final String sENUM_NAME = "FLAGZ";
 	
+	
+	//++++++++++++++++++++++++++++++++++++++++++++++++
+	//Generische Methdode für FLAGZLOCAL die Bitmask zu errechnen.
+	public static <E extends Enum<E> & IFlagMaskZZZ> int computeFlagZMask(EnumSet<E> flags) throws ExceptionZZZ {
+	    int result = 0;
+
+	    for (E f : flags) {
+	        result |= f.getMask();
+	    }
+
+	    return result;
+	}
+	
+	//Generische Methdode für FLAGZLOCAL die Bitmask zu errechnen für die Flags, die true sind. 
+	public static <E extends Enum<E> & IFlagMaskZZZ> int computeFlagZLocalSetBeforeMask(IFlagZLocalEnabledZZZ obj, EnumSet<E> flags) throws ExceptionZZZ {
+	    int result = 0;
+
+	    for (E f : flags) {
+	    	
+	    	boolean bFlagIsSet = FlagZHelperZZZ.proofFlagZLocalSetBefore(obj, f.name());
+	    	if(bFlagIsSet) {
+	    		result |= f.getMask();
+	    	}
+	    }
+
+	    return result;
+	}
+	
+	//++++++++++++++++++++++++++++++++++++++++++++++++
 	public static boolean proofFlagZLocalExists(Class<?> cls, String sFlagName) throws ExceptionZZZ {
 		boolean bReturn = false;
 		main:{
@@ -55,7 +85,7 @@ public class FlagZHelperZZZ implements IConstantZZZ{
 		return bReturn;
 	}
 	
-	public static boolean proofFlagZLocalSetBefore(IFlagZCustomEnabledZZZ obj, String sFlagName) throws ExceptionZZZ {
+	public static boolean proofFlagZLocalSetBefore(IFlagZLocalEnabledZZZ obj, String sFlagName) throws ExceptionZZZ {
 		boolean bReturn = false;
 		main:{
 
@@ -70,8 +100,63 @@ public class FlagZHelperZZZ implements IConstantZZZ{
 				}
 				
 				//Hole die HashMap aller gesetzten Flags
-				HashMap<String,Boolean> hmFlag = obj.getHashMapFlagCustom();
+				HashMap<String,Boolean> hmFlag = obj.getHashMapFlagLocal();
 				bReturn = hmFlag.containsKey(sFlagName);
+		}//end main:
+		return bReturn;
+	}
+	
+	/** Jedes Flag muss gesetzt sein
+	 * @param obj
+	 * @param flags
+	 * @return
+	 * @throws ExceptionZZZ
+	 */
+	public static <E extends Enum<E> & IFlagMaskZZZ>  boolean proofFlagZLocalSetBeforeMask(IFlagZLocalEnabledZZZ obj, EnumSet<E> flags) throws ExceptionZZZ {
+		return FlagZHelperZZZ.proofFlagZLocalEverySetBeforeMask(obj, flags);
+	}
+	
+	/** Jedes Flag muss gesetzt sein
+	 * @param obj
+	 * @param flags
+	 * @return
+	 * @throws ExceptionZZZ
+	 */
+	public static <E extends Enum<E> & IFlagMaskZZZ>  boolean proofFlagZLocalEverySetBeforeMask(IFlagZLocalEnabledZZZ obj, EnumSet<E> flags) throws ExceptionZZZ {
+		boolean bReturn = false;
+		main:{
+
+				if(obj==null) {
+					 ExceptionZZZ ez = new ExceptionZZZ( "Object", iERROR_PARAMETER_MISSING, ReflectCodeZZZ.getMethodCurrentName(), ""); 
+					 throw ez;
+				}
+				
+				int iMaskTotal = FlagZHelperZZZ.computeFlagZMask(flags);
+				int iMaskSet   = FlagZHelperZZZ.computeFlagZLocalSetBeforeMask(obj, flags);
+
+				if (iMaskTotal == iMaskSet) bReturn = true;
+		}//end main:
+		return bReturn;
+	}
+	
+	/** Irgendeines der Flags kann gesetzt sein.
+	 * @param obj
+	 * @param flags
+	 * @return
+	 * @throws ExceptionZZZ
+	 */
+	public static <E extends Enum<E> & IFlagMaskZZZ>  boolean proofFlagZLocalAnySetBeforeMask(IFlagZLocalEnabledZZZ obj, EnumSet<E> flags) throws ExceptionZZZ {
+		boolean bReturn = false;
+		main:{
+
+				if(obj==null) {
+					 ExceptionZZZ ez = new ExceptionZZZ( "Object", iERROR_PARAMETER_MISSING, ReflectCodeZZZ.getMethodCurrentName(), ""); 
+					 throw ez;
+				}
+				
+				int iMaskSet   = FlagZHelperZZZ.computeFlagZLocalSetBeforeMask(obj, flags);
+
+				if (iMaskSet > 0 ) bReturn = true;
 		}//end main:
 		return bReturn;
 	}
@@ -438,6 +523,27 @@ public class FlagZHelperZZZ implements IConstantZZZ{
 					break main;
 				}
 			}												
+		}//end main:
+		return bReturn;
+	}
+	
+	public static boolean proofFlagZCustomSetBefore(IFlagZCustomEnabledZZZ obj, String sFlagName) throws ExceptionZZZ {
+		boolean bReturn = false;
+		main:{
+
+				if(obj==null) {
+					 ExceptionZZZ ez = new ExceptionZZZ( "Object", iERROR_PARAMETER_MISSING, ReflectCodeZZZ.getMethodCurrentName(), ""); 
+					 throw ez;
+				}
+				
+				if(StringZZZ.isEmpty(sFlagName)) {
+					ExceptionZZZ ez = new ExceptionZZZ( "FlagString", iERROR_PARAMETER_MISSING, ReflectCodeZZZ.getMethodCurrentName(), ""); 
+					 throw ez;
+				}
+				
+				//Hole die HashMap aller gesetzten Flags
+				HashMap<String,Boolean> hmFlag = obj.getHashMapFlagCustom();
+				bReturn = hmFlag.containsKey(sFlagName);
 		}//end main:
 		return bReturn;
 	}

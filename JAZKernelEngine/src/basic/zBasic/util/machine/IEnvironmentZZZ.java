@@ -4,8 +4,10 @@ public interface IEnvironmentZZZ {
 	
 	//############################################################
 	//Merke: 32bit ist wg. Zahl am Anfang ein ungültiger Name
-		enum OsArchitectureZZZ {
-			BIT32,
-			BIT64
-		}
+	enum OsArchitectureZZZ {
+		BIT32,
+		BIT64
+	}
+	
+	
 }

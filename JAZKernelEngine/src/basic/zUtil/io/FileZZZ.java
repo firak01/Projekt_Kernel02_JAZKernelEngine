@@ -556,7 +556,7 @@ public class FileZZZ extends File implements IConstantZZZ, IObjectZZZ, IFlagZEna
 			boolean bReturn = false;
 			main:{
 				if(StringZZZ.isEmpty(sFlagName))break main;
-				bReturn = FlagZHelperZZZ.proofFlagZLocalSetBefore(this, sFlagName);
+				bReturn = FlagZHelperZZZ.proofFlagZCustomSetBefore(this, sFlagName);
 			}
 			return bReturn;
 		}
