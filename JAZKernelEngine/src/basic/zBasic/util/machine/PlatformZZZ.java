@@ -24,7 +24,15 @@ public class PlatformZZZ implements IConstantZZZ, IPlatformZZZ{
 
 	public static OsNameZZZ getOsNameEnum() throws ExceptionZZZ {
 		if(isWinXP()) {
-			return OsNameZZZ.WinXP;		
+			return OsNameZZZ.WinXP;	
+		}else if(isWin7()) {
+			return OsNameZZZ.Win7;	
+		}else if(isWin8()) {
+			return OsNameZZZ.Win8;	
+		}else if(isWin10()) {
+			return OsNameZZZ.Win10;	
+		}else if(isWin11()) {
+			return OsNameZZZ.Win11;	
 		}else {
 			ExceptionZZZ ez = new ExceptionZZZ("OS Name not expected (neither WinXp nor ...)", iERROR_RUNTIME, PlatformZZZ.class, ReflectCodeZZZ.getPositionCurrent());
 			throw ez;
@@ -57,6 +65,22 @@ public class PlatformZZZ implements IConstantZZZ, IPlatformZZZ{
 	//### Detailierter
 	public static boolean isWinXP() {
 		return osName().equals("Windows XP");
+	}
+	
+	public static boolean isWin7() {
+		return osName().equals("Windows 7");
+	}
+	
+	public static boolean isWin8() {
+		return osName().equals("Windows 8");
+	}
+	
+	public static boolean isWin10() {
+		return osName().equals("Windows 10");
+	}
+	
+	public static boolean isWin11() {
+		return osName().equals("Windows 11");
 	}
 	
 	
