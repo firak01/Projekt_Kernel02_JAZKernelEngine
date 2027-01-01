@@ -1,6 +1,7 @@
 package basic.zBasic.util.system;
 
 import basic.zBasic.ExceptionZZZ;
+import basic.zKernel.KernelSingletonZZZ;
 import custom.zKernel.ILogLevelUserZZZ.LOGLEVEL;
 
 /** Singleton Klasse, für alles was mit System. ... gemacht werden kann.
@@ -41,7 +42,7 @@ public class SystemSingletonZZZ<T> extends AbstractSystemZZZ<T>{
 	
 	
 	//als private deklariert, damit man es nicht so instanzieren kann, sonder die Methode .getInstance() verwenden muss
-	protected SystemSingletonZZZ() throws ExceptionZZZ{
+	private SystemSingletonZZZ() throws ExceptionZZZ{
 		super();
 	}
 	
@@ -61,6 +62,10 @@ public class SystemSingletonZZZ<T> extends AbstractSystemZZZ<T>{
 	}
 	
 	public static ISystemZZZ getNewInstance() throws ExceptionZZZ{
+		if(objSystemINSTANCE==null) {
+			return getInstance();
+		}
+		
 		//Damit wird garantiert einen neue, frische Instanz geholt.
 		//Z.B. bei JUnit Tests ist das notwendig, denn in Folgetests wird mit .getInstance() doch tatsächlich mit dem Objekt des vorherigen Tests gearbeitet.
 		objSystemINSTANCE = new SystemSingletonZZZ();

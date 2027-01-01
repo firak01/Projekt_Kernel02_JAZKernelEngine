@@ -125,6 +125,9 @@ public class KernelSingletonZZZ extends AbstractKernelObjectZZZ{
 	
 	//####################################
 	public static KernelSingletonZZZ getNewInstance() throws ExceptionZZZ{
+		if(objKernelSingleton==null) {
+			return getInstance();
+		}
 		//Damit wird garantiert einen neue, frische Instanz geholt.
 		//Z.B. bei JUnit Tests ist das notwendig, denn in Folgetests wird mit .getInstance() doch tatsächlich mit dem Objekt des vorherigen Tests gearbeitet.
 		
@@ -138,20 +141,36 @@ public class KernelSingletonZZZ extends AbstractKernelObjectZZZ{
 	}
 	
 	public static  KernelSingletonZZZ getNewInstance(IKernelConfigZZZ objConfig, String sFlagControl) throws ExceptionZZZ{
-		return new KernelSingletonZZZ(objConfig, sFlagControl);
+		if(objKernelSingleton==null) {
+			return getInstance(objConfig, sFlagControl);
+		}
+		
+		return objKernelSingleton = new KernelSingletonZZZ(objConfig, sFlagControl);
 	}
 	
 	public static  KernelSingletonZZZ getNewInstance(IKernelConfigZZZ objConfig, String[] saFlagControl) throws ExceptionZZZ{
-		return new KernelSingletonZZZ(objConfig, saFlagControl);
+		if(objKernelSingleton==null) {
+			return getInstance(objConfig, saFlagControl);
+		}
+		
+		return objKernelSingleton = new KernelSingletonZZZ(objConfig, saFlagControl);
 	}
 	
 	public static KernelSingletonZZZ getNewInstance(String sSystemNumber, String sFileConfigPath, String sFileConfigName, String[] saFlagControl ) throws ExceptionZZZ{
+		if(objKernelSingleton==null) {
+			return getInstance(sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
+		}
+		
 		//Verwende hier das Suffix der Klasse als Applicationkey, also ZZZ
-		return new KernelSingletonZZZ("ZZZ", sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);	
+		return objKernelSingleton = new KernelSingletonZZZ("ZZZ", sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);	
 	}
 	
 	public static KernelSingletonZZZ getNewInstance(String sApplicationKey, String sSystemNumber, String sFileConfigPath, String sFileConfigName, String[] saFlagControl ) throws ExceptionZZZ{
-		return new KernelSingletonZZZ(sApplicationKey, sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);	
+		if(objKernelSingleton==null) {
+			return getInstance(sApplicationKey, sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
+		}
+		
+		return objKernelSingleton = new KernelSingletonZZZ(sApplicationKey, sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);	
 	}
 				
 	//#################################
