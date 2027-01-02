@@ -46,7 +46,7 @@ public class SystemSingletonZZZ<T> extends AbstractSystemZZZ<T>{
 		super();
 	}
 	
-	public static synchronized ISystemZZZ getInstance() throws ExceptionZZZ{
+	public static synchronized ISystemZZZ getInstance() throws ExceptionZZZ{		
 		//siehe: https://www.digitalocean.com/community/tutorials/java-singleton-design-pattern-best-practices-examples
 		//Threadsafe sicherstellen, dass nur 1 Instanz geholt wird. Hier doppelter Check mit synchronized, was performanter sein soll als die ganze Methode synchronized zu machen.
 		synchronized(SystemSingletonZZZ.class) {
@@ -54,29 +54,29 @@ public class SystemSingletonZZZ<T> extends AbstractSystemZZZ<T>{
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
 		        }
-				objSystemINSTANCE = getNewInstance();
+				objSystemINSTANCE = new SystemSingletonZZZ();
 				INITIALIZED=true;
 			}
 		}
 		return (ISystemZZZ) objSystemINSTANCE;
 	}
 	
+	/**Damit wird garantiert einen neue, frische Instanz geholt.
+		Z.B. bei JUnit Tests ist das notwendig, denn in Folgetests wird mit .getInstance() doch tatsächlich mit dem Objekt des vorherigen Tests gearbeitet.
+	 * @return
+	 * @throws ExceptionZZZ
+	 */
 	public static ISystemZZZ getNewInstance() throws ExceptionZZZ{
-		if(objSystemINSTANCE==null) {
-			return getInstance();
-		}
-		
-		//Damit wird garantiert einen neue, frische Instanz geholt.
-		//Z.B. bei JUnit Tests ist das notwendig, denn in Folgetests wird mit .getInstance() doch tatsächlich mit dem Objekt des vorherigen Tests gearbeitet.
-		objSystemINSTANCE = new SystemSingletonZZZ();
-		return (ISystemZZZ)objSystemINSTANCE;
+		destroyInstance();
+		return getInstance();
 	}
 	
+	//########################
 	public static synchronized void destroyInstance() throws ExceptionZZZ{
 		objSystemINSTANCE = null;
+		INITIALIZED = false;
 	}
 
-	//########################
 	//Damit können andere Objekte prüfen, ob dieses System initialisiert ist. 
 	//Falls es noch nicht initialisiert ist, können sie dann ggfs. einen anderen Ausgebe-Weg nutzen.
 	public static boolean isInitialized() throws ExceptionZZZ{

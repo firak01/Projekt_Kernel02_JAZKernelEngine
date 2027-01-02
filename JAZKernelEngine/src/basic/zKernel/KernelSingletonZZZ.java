@@ -59,9 +59,15 @@ public class KernelSingletonZZZ extends AbstractKernelObjectZZZ{
 			if(objKernelSingleton == null) {
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
-		        }
-				objKernelSingleton = getNewInstance();
-				INITIALIZED=true;
+		        }				
+				
+				//Verwende hier Config-Objekt mit dem gleichen Suffix der Klasse, also ZZZ		
+				//Das hier nur zu initialisieren ist falsch. Schliesslich kennt man doch den Application-Key
+				//String[] saFlagZ={"init"};
+				//objKernelSingelton = new KernelSingletonZZZ(saFlagZ);	
+				IKernelConfigZZZ objConfig = new KernelConfigZZZ();
+				objKernelSingleton = new KernelSingletonZZZ(objConfig, (String) null);
+				INITIALIZED=true;				
 			}
 		}
 		return objKernelSingleton;	
@@ -74,8 +80,9 @@ public class KernelSingletonZZZ extends AbstractKernelObjectZZZ{
 			if(objKernelSingleton==null){
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
-		        }
-				objKernelSingleton = getNewInstance(objConfig, sFlagControl);
+		        }				
+				objKernelSingleton = new KernelSingletonZZZ(objConfig, sFlagControl);
+				INITIALIZED=true;
 			}
 		}
 		return objKernelSingleton;	
@@ -88,8 +95,9 @@ public class KernelSingletonZZZ extends AbstractKernelObjectZZZ{
 			if(objKernelSingleton==null){
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
-		        }
-				objKernelSingleton = getNewInstance(objConfig, saFlagControl);
+		        }				
+				objKernelSingleton = new KernelSingletonZZZ(objConfig, saFlagControl);
+				INITIALIZED=true;
 			}
 		}
 		return objKernelSingleton;	
@@ -103,7 +111,10 @@ public class KernelSingletonZZZ extends AbstractKernelObjectZZZ{
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
 		        }
-				objKernelSingleton = getNewInstance(sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
+				
+				//Verwende hier das Suffix der Klasse als Applicationkey, also ZZZ
+				objKernelSingleton = new KernelSingletonZZZ("ZZZ", sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
+				INITIALIZED=true;
 			}
 		}
 		return objKernelSingleton;	
@@ -116,64 +127,67 @@ public class KernelSingletonZZZ extends AbstractKernelObjectZZZ{
 			if(objKernelSingleton==null){
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
-		        }
-				objKernelSingleton = getNewInstance(sApplicationKey, sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
+		        }				
+				objKernelSingleton = new KernelSingletonZZZ(sApplicationKey, sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
+				INITIALIZED=true;
 			}
 		}
 		return objKernelSingleton;	
 	}
 	
 	//####################################
+	/** Damit wird garantiert einen neue, frische Instanz geholt.
+		Z.B. bei JUnit Tests ist das notwendig, denn in Folgetests wird mit .getInstance() doch tatsächlich mit dem Objekt des vorherigen Tests gearbeitet.
+		
+	 * @return
+	 * @throws ExceptionZZZ
+	 */
 	public static KernelSingletonZZZ getNewInstance() throws ExceptionZZZ{
-		if(objKernelSingleton==null) {
-			return getInstance();
-		}
-		//Damit wird garantiert einen neue, frische Instanz geholt.
-		//Z.B. bei JUnit Tests ist das notwendig, denn in Folgetests wird mit .getInstance() doch tatsächlich mit dem Objekt des vorherigen Tests gearbeitet.
-		
-		//Das hier nur zu initialisieren ist falsch. Schliesslich kennt man doch den Application-Key
-		//String[] saFlagZ={"init"};
-		//objKernelSingelton = new KernelSingletonZZZ(saFlagZ);	
-		
-		//Verwende hier Config-Objekt mit dem gleichen Suffix der Klasse, also ZZZ
-		IKernelConfigZZZ objConfig = new KernelConfigZZZ();
-		return objKernelSingleton = new KernelSingletonZZZ(objConfig, (String) null);
+		destroyInstance();
+		return getInstance();
 	}
 	
 	public static  KernelSingletonZZZ getNewInstance(IKernelConfigZZZ objConfig, String sFlagControl) throws ExceptionZZZ{
-		if(objKernelSingleton==null) {
-			return getInstance(objConfig, sFlagControl);
-		}
-		
-		return objKernelSingleton = new KernelSingletonZZZ(objConfig, sFlagControl);
+		destroyInstance();
+		return getInstance(objConfig, sFlagControl);		
 	}
 	
 	public static  KernelSingletonZZZ getNewInstance(IKernelConfigZZZ objConfig, String[] saFlagControl) throws ExceptionZZZ{
-		if(objKernelSingleton==null) {
-			return getInstance(objConfig, saFlagControl);
-		}
-		
-		return objKernelSingleton = new KernelSingletonZZZ(objConfig, saFlagControl);
+		destroyInstance();
+		return getInstance(objConfig, saFlagControl);
 	}
 	
 	public static KernelSingletonZZZ getNewInstance(String sSystemNumber, String sFileConfigPath, String sFileConfigName, String[] saFlagControl ) throws ExceptionZZZ{
-		if(objKernelSingleton==null) {
-			return getInstance(sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
-		}
+		destroyInstance();
 		
 		//Verwende hier das Suffix der Klasse als Applicationkey, also ZZZ
-		return objKernelSingleton = new KernelSingletonZZZ("ZZZ", sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);	
+		return getInstance(sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
 	}
 	
 	public static KernelSingletonZZZ getNewInstance(String sApplicationKey, String sSystemNumber, String sFileConfigPath, String sFileConfigName, String[] saFlagControl ) throws ExceptionZZZ{
-		if(objKernelSingleton==null) {
-			return getInstance(sApplicationKey, sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);
-		}
-		
-		return objKernelSingleton = new KernelSingletonZZZ(sApplicationKey, sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);	
+		destroyInstance();
+		return getInstance(sApplicationKey, sSystemNumber, sFileConfigPath, sFileConfigName, saFlagControl);			
 	}
+	
+	//########################
+	public static synchronized void destroyInstance() throws ExceptionZZZ{
+		objKernelSingleton = null;
+		INITIALIZED = false;
+	}
+
+		//Damit können andere Objekte prüfen, ob dieses System initialisiert ist. 
+	//Falls es noch nicht initialisiert ist, können sie dann ggfs. einen anderen Ausgebe-Weg nutzen.
+	public static boolean isInitialized() throws ExceptionZZZ{
+		return INITIALIZED;
+	}
+
+	
+	
 				
-	//#################################
+	//#################################################################
+	//### ...... METHODEN ............
+	//#################################################################
+		
 	public String getFileConfigKernelName() throws ExceptionZZZ{			
 		return super.getFileConfigKernelName();
 	}

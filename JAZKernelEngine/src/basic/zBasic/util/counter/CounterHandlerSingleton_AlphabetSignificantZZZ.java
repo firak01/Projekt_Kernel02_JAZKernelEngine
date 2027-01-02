@@ -47,8 +47,8 @@ public class CounterHandlerSingleton_AlphabetSignificantZZZ {
 				 // optional: Schutz vor Reflection
 		        if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
-		        }
-		        objCounterSingleton = getNewInstance();
+		        }		        
+				objCounterSingleton = new CounterHandlerSingleton_AlphabetSignificantZZZ();
 				INITIALIZED=true;
 			}
 		}
@@ -60,14 +60,32 @@ public class CounterHandlerSingleton_AlphabetSignificantZZZ {
 		return objCounterSingleton;		
 	}
 	
+	/**Damit wird garantiert einen neue, frische Instanz geholt.
+	   Z.B. bei JUnit Tests ist das notwendig, denn in Folgetests wird mit .getInstance() doch tatsächlich mit dem Objekt des vorherigen Tests gearbeitet.
+	 * @return
+	 * @throws ExceptionZZZ
+	 */
 	public static CounterHandlerSingleton_AlphabetSignificantZZZ getNewInstance() throws ExceptionZZZ{
-		//Damit wird garantiert einen neue, frische Instanz geholt.
-		//Z.B. bei JUnit Tests ist das notwendig, denn in Folgetests wird mit .getInstance() doch tatsächlich mit dem Objekt des vorherigen Tests gearbeitet.
-		objCounterSingleton = new CounterHandlerSingleton_AlphabetSignificantZZZ();
+		destroyInstance();
 		return objCounterSingleton;
 	}
 	
+	//########################
+	public static synchronized void destroyInstance() throws ExceptionZZZ{
+		objCounterSingleton = null;
+		INITIALIZED = false;
+	}
 	
+	//Damit können andere Objekte prüfen, ob dieses System initialisiert ist. 
+	//Falls es noch nicht initialisiert ist, können sie dann ggfs. einen anderen Ausgebe-Weg nutzen.
+	public static boolean isInitialized() throws ExceptionZZZ{
+		return INITIALIZED;
+	}
+
+	
+	//#################################################################
+	//### ...... METHODEN ............
+	//#################################################################	
 	public ICounterAlphabetSignificantZZZ getCounterFor() throws ExceptionZZZ{
 		ICounterAlphabetSignificantZZZ objCounter = null;
 		main:{

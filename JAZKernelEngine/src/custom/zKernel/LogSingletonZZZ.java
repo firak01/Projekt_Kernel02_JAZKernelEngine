@@ -58,8 +58,12 @@ public class LogSingletonZZZ extends AbstractKernelLogZZZ{
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
 		        }
-				objLogSingleton = getNewInstance(null, null, (String[]) null);
-				INITIALIZED=true;
+				
+				//Das hier nur zu initialisieren ist falsch.
+				//String[] saFlagZ={"init"};
+				//objKernelSingelton = new KernelSingletonZZZ(saFlagZ);
+				objLogSingleton = new LogSingletonZZZ(null, null, (String[]) null);
+				INITIALIZED=true;				
 			}
 		}
 		return objLogSingleton;	
@@ -73,11 +77,11 @@ public class LogSingletonZZZ extends AbstractKernelLogZZZ{
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
 		        }
+				
 				String[] saFlagControl= new String[1];
-				saFlagControl[0]=sFlagControl;
-	
-				objLogSingleton = getNewInstance(null, null, saFlagControl);//new LogSingletonZZZ(null, null, saFlagControl);
-				INITIALIZED=true;
+				saFlagControl[0]=sFlagControl;	
+				objLogSingleton = new LogSingletonZZZ(null, null, saFlagControl);
+				INITIALIZED=true;				
 			}
 		}
 		return objLogSingleton;	
@@ -90,8 +94,8 @@ public class LogSingletonZZZ extends AbstractKernelLogZZZ{
 			if(objLogSingleton == null) {
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
-		        }	
-				objLogSingleton = getNewInstance(null, null, sFlags);//new LogSingletonZZZ(null, null, sFlags);
+		        }					
+				objLogSingleton = new LogSingletonZZZ(null, null, sFlags);
 				INITIALIZED=true;
 			}
 		}
@@ -105,8 +109,8 @@ public class LogSingletonZZZ extends AbstractKernelLogZZZ{
 			if(objLogSingleton == null) {
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
-		        }
-				objLogSingleton = getNewInstance(sDirectoryPath, sLogFile, (String[]) null);//new LogSingletonZZZ(sDirectoryPath, sLogFile, (String[]) null);
+		        }							
+				objLogSingleton = new LogSingletonZZZ(sDirectoryPath, sLogFile, (String[]) null);
 				INITIALIZED=true;
 			}
 		}
@@ -124,8 +128,8 @@ public class LogSingletonZZZ extends AbstractKernelLogZZZ{
 				
 				String[] saFlag = new String[1];
 				saFlag[0] = sFlag;
-				objLogSingleton = getNewInstance(sDirectoryPath, sLogFile, sFlag);//new LogSingletonZZZ(sDirectoryPath, sLogFile, sFlag);
-				INITIALIZED=true;
+				objLogSingleton = new LogSingletonZZZ(sDirectoryPath, sLogFile, saFlag);
+				INITIALIZED=true;				
 			}
 		}
 		return objLogSingleton;	
@@ -139,8 +143,8 @@ public class LogSingletonZZZ extends AbstractKernelLogZZZ{
 			if(objLogSingleton == null) {
 				if (INITIALIZED) {
 		            throw new ExceptionZZZ(new IllegalStateException("Singleton already initialized"));
-		        }
-				objLogSingleton = getNewInstance(sDirectoryPath, sLogFile, sFlags);//new LogSingletonZZZ(sDirectoryPath, sLogFile, sFlags);
+		        }						
+				objLogSingleton =  new LogSingletonZZZ(sDirectoryPath, sLogFile, sFlags);
 				INITIALIZED=true;
 			}
 		}
@@ -148,15 +152,43 @@ public class LogSingletonZZZ extends AbstractKernelLogZZZ{
 	}
 	
 	//########################
+	public static LogSingletonZZZ getNewInstance() throws ExceptionZZZ{
+		destroyInstance();
+		return getInstance();
+	}
+		
+	public static LogSingletonZZZ getNewInstance(String sFlagControl) throws ExceptionZZZ{
+		destroyInstance();
+		return getInstance(sFlagControl);	
+	}
+	
+	public static LogSingletonZZZ getNewInstance(String... sFlags) throws ExceptionZZZ{
+		destroyInstance();
+		return getInstance(sFlags);
+	}
+	
+	public static LogSingletonZZZ getNewInstance(String sDirectoryPath, String sLogFile) throws ExceptionZZZ{
+		destroyInstance();
+		return getInstance(sDirectoryPath, sLogFile);	
+	}
+	
+	
+	public static LogSingletonZZZ getNewInstance(String sDirectoryPath, String sLogFile, String sFlag) throws ExceptionZZZ{
+		destroyInstance();
+		return getInstance(sDirectoryPath, sLogFile, sFlag);
+	}
+	
 	public static LogSingletonZZZ getNewInstance(String sDirectoryPath, String sLogFile, String... sFlags) throws ExceptionZZZ{
-		//Das hier nur zu initialisieren ist falsch.
-		//String[] saFlagZ={"init"};
-		//objKernelSingelton = new KernelSingletonZZZ(saFlagZ);	
-
-		return new LogSingletonZZZ(sDirectoryPath, sLogFile, sFlags);
+		destroyInstance();
+		return getInstance(sDirectoryPath, sLogFile, sFlags);
 	}
 
 	//########################
+	public static synchronized void destroyInstance() throws ExceptionZZZ{
+		objLogSingleton = null;
+		INITIALIZED = false;
+	}
+		
 	//Damit können andere Objekte prüfen, ob dieses Log initialisiert ist. 
 	//Falls es noch nicht initialisiert ist, können sie dann ggfs. einen anderen Logging-Weg nutzen.
 	public static boolean isInitialized() throws ExceptionZZZ{
